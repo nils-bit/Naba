@@ -1,0 +1,42 @@
+[
+  {
+    "type": "text",
+    "name": "title",
+    "label": "Campaign name",
+    "default": "Off The Record"
+  },
+  {
+    "type": "text",
+    "name": "by_label",
+    "label": "Organiser label",
+    "default": "Arrangerat av"
+  },
+  {
+    "type": "text",
+    "name": "by_name",
+    "label": "Organiser",
+    "default": "Purasu"
+  },
+  {
+    "type": "link",
+    "name": "by_link",
+    "label": "Organiser link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT"
+    ],
+    "default": {
+      "url": {
+        "href": "https://purasu.agency",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false
+    }
+  },
+  {
+    "type": "richtext",
+    "name": "legal",
+    "label": "Legal line",
+    "default": "Purasu — Integritetspolicy: <a href=\"/integritetspolicy\">purasu.agency/integritetspolicy</a>"
+  }
+]

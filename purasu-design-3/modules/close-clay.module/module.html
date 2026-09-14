@@ -1,0 +1,33 @@
+{# Close — the clay field, once, at the end.
+   "section" = design/purasu-home-v3.html:817-826
+   "inset"   = design/landing-template.html:151-161 #}
+{% macro close_body() %}
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}<span>{{ module.kicker }}</span></span>
+  {% endif %}
+  <h2 class="display-xl" style="max-width: 22ch">{{ module.title }}</h2>
+  {% if module.lead %}<div class="pu-lead" style="max-width: 48ch">{{ module.lead }}</div>{% endif %}
+  {% if module.terms %}<div class="pu-body-sm terms">{{ module.terms }}</div>{% endif %}
+  <div class="pu-row" style="gap: var(--space-4); align-items: center; flex-wrap: wrap; justify-content: center">
+    {% if module.cta_text and module.cta_link.url.href %}
+      <a class="pu-btn pu-btn-accent pu-btn-lg" href="{{ module.cta_link.url.href }}"
+         {% if module.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.cta_text }}</a>
+    {% endif %}
+    {% if module.arrow_text and module.arrow_link.url.href %}
+      <a class="pu-link-arrow" href="{{ module.arrow_link.url.href }}"
+         {% if module.arrow_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.arrow_text }}</a>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% if module.wrapper == 'inset' %}
+  <section class="pu-container" style="padding-block: var(--section-y)">
+    <div class="close"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+      {{ close_body() }}
+    </div>
+  </section>
+{% else %}
+  <section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec-band close field-clay">
+    {{ close_body() }}
+  </section>
+{% endif %}

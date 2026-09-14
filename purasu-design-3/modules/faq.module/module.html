@@ -1,0 +1,42 @@
+{# 06 Questions — design/purasu-home-v3.html:798-814.
+   The FAQPage graph below is generated from the same fields the section renders,
+   which is the point: in the reference they were two hand-maintained copies and
+   had already drifted (the last entry carried a trailing comma). #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  {% if module.heading or module.lead %}
+    <div class="sec-head">
+      {% if module.heading %}<h2 class="display-xl">{{ module.heading }}</h2>{% endif %}
+      {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+    </div>
+  {% endif %}
+  <div class="qa sec-row{% if module.stagger %} stagger{% endif %}">
+    {% for q in module.questions %}
+      <div{% if q.anchor %} id="{{ q.anchor }}"{% endif %}>
+        <h3 class="pu-h4">{{ q.q }}</h3>
+        <div class="pu-body-sm">{{ q.a }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if module.emit_schema and module.questions %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for q in module.questions -%}
+    {%- if not loop.first %},{% endif %}
+    {
+      "@type": "Question",
+      "name": {{ q.q|striptags|tojson }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ q.a|striptags|tojson }} }
+    }
+    {%- endfor %}
+  ]
+}
+</script>
+{% endif %}

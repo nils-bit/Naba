@@ -1,0 +1,47 @@
+{# Split hero — design/landing-template.html:32-45, with the byline row from
+   design/off-the-record.html:162-175.
+   The heading is a rich text field so one word can carry the clay accent, and
+   the editor's outer paragraph is stripped: an <h1> may not contain a <p>. #}
+{# regex rather than a literal replace: the rich text editor emits <p style="…">
+   and <p class="…"> too, and a literal strip would leave an invalid <p> inside
+   the <h1>. Paragraph breaks become a space so two paragraphs don't run together.
+   The backslash is doubled because HubL's string lexer requires it; the regex
+   engine still receives a single \s. #}
+{% set title_html = module.title|regex_replace('</p>\\s*<p[^>]*>', ' ')|regex_replace('</?p[^>]*>', '') %}
+<section class="pu-container hero">
+  <div>
+    {% if module.show_crumbs and module.crumbs %}
+      <div class="crumbs">
+{%- for c in module.crumbs -%}
+{%- if not loop.first %}<span>/</span>{% endif -%}
+{%- if c.link.url.href -%}
+<a href="{{ c.link.url.href }}"{% if c.link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ c.label_text }}</a>
+{%- else -%}
+<span style="color: var(--text-secondary)">{{ c.label_text }}</span>
+{%- endif -%}
+{%- endfor -%}
+      </div>
+    {% endif %}
+    <h1>{{ title_html }}</h1>
+  </div>
+  <div class="pu-stack" style="gap: var(--space-5)">
+    {% if module.lead %}<div class="pu-lead">{{ module.lead }}</div>{% endif %}
+    {% if module.byline %}
+      <div class="byline">
+{%- for b in module.byline -%}
+<span{% if b.is_seats %} class="seats"{% endif %}>{{ b.text }}</span>
+{%- endfor -%}
+      </div>
+    {% endif %}
+    <div class="pu-row" style="gap: var(--space-3)">
+      {% if module.cta_primary_text and module.cta_primary_link.url.href %}
+        <a class="pu-btn pu-btn-primary" href="{{ module.cta_primary_link.url.href }}"
+           {% if module.cta_primary_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.cta_primary_text }}</a>
+      {% endif %}
+      {% if module.cta_secondary_text and module.cta_secondary_link.url.href %}
+        <a class="pu-btn pu-btn-secondary" href="{{ module.cta_secondary_link.url.href }}"
+           {% if module.cta_secondary_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.cta_secondary_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,122 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "questions"
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "06"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Questions"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Questions about working with Purasu"
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "Straight answers. If yours isn't here, it takes thirty minutes to ask."
+  },
+  {
+    "type": "boolean",
+    "name": "emit_schema",
+    "label": "Emit FAQPage structured data",
+    "help_text": "Leave on for the page that owns these answers. Turn off if the same FAQ is repeated on another page, so only one page claims them.",
+    "display": "toggle",
+    "default": true
+  },
+  {
+    "type": "boolean",
+    "name": "stagger",
+    "label": "Reveal on scroll",
+    "help_text": "Cards fade in as they scroll into view. The home page does this; the landing and campaign references do not.",
+    "display": "toggle",
+    "default": true
+  },
+  {
+    "type": "group",
+    "name": "questions",
+    "label": "Questions",
+    "occurrence": {
+      "min": 0,
+      "max": 20,
+      "sorting_label_field": "q",
+      "default": 8
+    },
+    "default": [
+      {
+        "anchor": "faq-cost",
+        "q": "How much does an audit cost?",
+        "a": "€2,500. It ends with a written plan you own outright. Hire us and the fee comes off your first invoice. Engagements start at €5,000."
+      },
+      {
+        "anchor": "faq-platforms",
+        "q": "Which platforms do you work with?",
+        "a": "HubSpot, Salesforce, Lime CRM and Upsales. The rules we write are platform-agnostic."
+      },
+      {
+        "anchor": "faq-not",
+        "q": "What don't you do?",
+        "a": "No performance marketing or paid ads, no standalone SEO, no website builds. We take eight clients at a time and don't recommend projects under 100 hours; below that, the work rarely survives contact with the organisation."
+      },
+      {
+        "anchor": "faq-ai",
+        "q": "Do you work with AI?",
+        "a": "Yes, in the order that makes it work. AI in a CRM runs on the system's definitions of who is a customer, a lead, or about to leave. We remove and fix those first, then switch on AI features, agents and enrichment where they carry a decision someone actually makes. AI on top of System Bloat moves the confusion faster."
+      },
+      {
+        "anchor": "faq-system-bloat",
+        "q": "What is System Bloat?",
+        "a": "System Bloat is the accumulation of process steps, fields, reports and dead records in a CRM over years, because nobody's job was ever taking things out."
+      },
+      {
+        "anchor": "faq-duration",
+        "q": "How long does an audit take?",
+        "a": "Three to four weeks from access to written plan. A rebuild that follows runs three to six months, with removals agreed one at a time so nothing disappears without a name on it."
+      },
+      {
+        "anchor": "faq-data",
+        "q": "What happens to our data during the audit?",
+        "a": "It stays in your system. We work in your CRM under a named user, with a data processing agreement signed before access. We read stage history, field usage and report logs, and export nothing. Records are only deleted after a retention rule is written down and signed by you, in line with GDPR."
+      },
+      {
+        "anchor": "faq-adoption",
+        "q": "Will our sales reps hate this?",
+        "a": "Usually the opposite. Reps stop logging when the pipeline asks for things nobody uses. Every removal is agreed in a room with sales in it, and the stages that stay are the ones they already use to make a decision. Fewer fields, fewer clicks, one forecast. Adoption is the result we're measured on, not a training module at the end."
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "anchor",
+        "label": "Anchor id",
+        "help_text": "Lets a single answer be linked to directly.",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "q",
+        "label": "Question",
+        "default": ""
+      },
+      {
+        "type": "richtext",
+        "name": "a",
+        "label": "Answer",
+        "default": ""
+      }
+    ]
+  }
+]

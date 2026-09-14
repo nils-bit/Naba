@@ -1,0 +1,72 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": ""
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "01"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "What we hear"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Three sentences we hear in the first meeting."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "One sentence on what those three have in common."
+  },
+  {
+    "type": "group",
+    "name": "quotes",
+    "label": "Quotes",
+    "occurrence": {
+      "min": 0,
+      "max": 6,
+      "sorting_label_field": "quote",
+      "default": 3
+    },
+    "default": [
+      {
+        "quote": "“A quoted sentence, as said.”",
+        "body_text": "Two sentences on the mechanism behind it. Then stop."
+      },
+      {
+        "quote": "“A second quoted sentence.”",
+        "body_text": "Two sentences on the mechanism behind it. Then stop."
+      },
+      {
+        "quote": "“A third quoted sentence.”",
+        "body_text": "Two sentences on the mechanism behind it. Then stop."
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "quote",
+        "label": "Quote",
+        "help_text": "As said. Curly quotes.",
+        "default": ""
+      },
+      {
+        "type": "richtext",
+        "name": "body_text",
+        "label": "Mechanism",
+        "default": ""
+      }
+    ]
+  }
+]

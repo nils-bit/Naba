@@ -1,0 +1,152 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": ""
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "03"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "What comes out"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Numbers from the work, not from a claim."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "Say where the numbers come from. Anonymised is fine; invented is not."
+  },
+  {
+    "type": "group",
+    "name": "rows",
+    "label": "Plate rows",
+    "occurrence": {
+      "min": 0,
+      "max": 8,
+      "sorting_label_field": "label",
+      "default": 3
+    },
+    "default": [
+      {
+        "from": "11",
+        "to": "7",
+        "label_text": "Thing counted"
+      },
+      {
+        "from": "150",
+        "to": "8",
+        "label_text": "Thing counted"
+      },
+      {
+        "from": "92",
+        "to": "24",
+        "label_text": "Thing counted"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "What was counted",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "from",
+        "label": "Before",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "to",
+        "label": "After",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "out_label",
+    "label": "Comes-out label",
+    "default": "Comes out"
+  },
+  {
+    "type": "group",
+    "name": "out_items",
+    "label": "Comes out",
+    "occurrence": {
+      "min": 0,
+      "max": 10,
+      "sorting_label_field": "text",
+      "default": 3
+    },
+    "default": [
+      {
+        "text": "An item that leaves"
+      },
+      {
+        "text": "An item that leaves"
+      },
+      {
+        "text": "An item that leaves"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Item",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "stays_label",
+    "label": "Stays label",
+    "default": "Stays, with an owner"
+  },
+  {
+    "type": "group",
+    "name": "stays_items",
+    "label": "Stays",
+    "occurrence": {
+      "min": 0,
+      "max": 10,
+      "sorting_label_field": "text",
+      "default": 3
+    },
+    "default": [
+      {
+        "text": "An item that stays"
+      },
+      {
+        "text": "An item that stays"
+      },
+      {
+        "text": "An item that stays"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Item",
+        "default": ""
+      }
+    ]
+  }
+]

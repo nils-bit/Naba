@@ -1,0 +1,5 @@
+{
+  "label": "Ticker",
+  "help_text": "The strip of things that came out. Anonymised, real. Loops for 60s; js/site.js duplicates the row so the loop is seamless.",
+  "is_available_for_new_content": true
+}

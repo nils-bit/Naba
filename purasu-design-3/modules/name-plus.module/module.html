@@ -1,0 +1,17 @@
+{# The name — design/purasu-home-v3.html:621-636 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  <div class="name reveal">
+    <div class="name-jp" lang="ja">{{ module.jp }}<small lang="en">{{ module.jp_gloss }}</small></div>
+    <div class="pu-stack" style="gap: var(--space-4)">
+      <h2 class="display-xl" style="max-width: 18ch">{{ module.heading }}</h2>
+      {% if module.lead %}<div class="pu-lead" style="max-width: 46ch">{{ module.lead }}</div>{% endif %}
+      <div class="sum" aria-label="{{ module.sum.aria_label }}">
+        <span><s>{{ module.sum.a }}</s><span class="lbl">{{ module.sum.a_label }}</span></span>
+        <span class="op">{{ module.sum.op_1 }}</span>
+        <span>{{ module.sum.b }}<span class="lbl">{{ module.sum.b_label }}</span></span>
+        <span class="op">{{ module.sum.op_2 }}</span>
+        <span>{{ module.sum.c }}<span class="lbl">{{ module.sum.c_label }}</span></span>
+      </div>
+    </div>
+  </div>
+</section>

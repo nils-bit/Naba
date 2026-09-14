@@ -1,0 +1,51 @@
+{# Nav — sticky, two floating pills, one ink CTA.
+   "full"    = design/purasu-home-v3.html:512-530
+   "minimal" = design/off-the-record.html:154-159 — wordmark left, one quiet link
+               right, and the grid collapsed to two columns.
+   The .in/.in-down arrival classes and the --d delays are part of the design's
+   load sequence; keep them. #}
+{% set minimal = module.variant == 'minimal' %}
+<header class="nav"{% if minimal %} style="grid-template-columns: 1fr auto"{% endif %}>
+
+  <a class="pu-logo in in-down" href="{{ module.brand_link.url.href|default('/', true) }}" style="--d: 0ms"
+     {% if module.brand_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>
+    <span class="pu-mark" aria-hidden="true"></span>{{ module.brand }}
+  </a>
+
+  {% if not minimal and module.menu_items %}
+    <nav class="pill nav-links in in-down" id="nav-links" style="--d: 100ms">
+      {% for item in module.menu_items %}
+        {% if item.label_text %}
+          <a href="{{ item.link.url.href|default('#', true) }}"
+             {% if item.link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ item.label_text }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  <div class="pill nav-act in in-down" style="--d: 200ms">
+
+    {% if not minimal %}
+      {% if module.menu_items %}
+        <button type="button" class="menu-btn" id="menu-btn"
+                aria-expanded="false" aria-controls="nav-links"
+                data-label-closed="{{ module.menu_label }}"
+                data-label-open="{{ module.menu_label_open }}">{{ module.menu_label }}</button>
+      {% endif %}
+      {% if module.show_lang and module.lang_items %}
+        <div class="lang" role="group" aria-label="Language">
+          {% for l in module.lang_items %}
+            <a href="{{ l.url_path }}" lang="{{ l.lang_attr }}"
+               {% if request.path == l.url_path %}aria-current="true"{% endif %}>{{ l.code }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+
+    {% if module.cta_text and module.cta_link.url.href %}
+      <a {% if not minimal %}class="solid" {% endif %}href="{{ module.cta_link.url.href }}"
+         {% if module.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.cta_text }}</a>
+    {% endif %}
+
+  </div>
+</header>

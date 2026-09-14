@@ -1,0 +1,144 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "services"
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "02"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "What we do"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Three sentences we hear on every first call."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "Each one points at one layer of your system. Here is what comes out of each."
+  },
+  {
+    "type": "group",
+    "name": "layers",
+    "label": "Layers",
+    "occurrence": {
+      "min": 1,
+      "max": 4,
+      "sorting_label_field": "label",
+      "default": 3
+    },
+    "default": [
+      {
+        "link_text": "Read more ↗",
+        "link": {
+          "url": {
+            "href": "/services/data",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "quote": "“Marketing and sales count leads differently.”",
+        "out_label": "What comes out",
+        "out_body": "Duplicate fields, free-text where a list belongs, records nobody has touched in two years.",
+        "label_text": "Data & rules",
+        "body_text": "Both read the same records and neither believes them. We write the four definitions the system must answer in a minute (who's a customer, who's a lead, who's leaving, who needs nurturing) once, and enforce them with validation instead of memory."
+      },
+      {
+        "link_text": "Read more ↗",
+        "link": {
+          "url": {
+            "href": "/services/crm",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "quote": "“Reps don't trust the pipeline, so they don't log.”",
+        "out_label": "What comes out",
+        "out_body": "Stages no deal ever leaves, the same stage under two names, workflows that fire and nobody notices.",
+        "label_text": "Process",
+        "body_text": "A pipeline a seller can describe out loud is one they use. Each stage carries only the information that stage needs. Eleven becomes seven, and the forecast starts coming from the CRM."
+      },
+      {
+        "link_text": "Read more ↗",
+        "link": {
+          "url": {
+            "href": "/services/reporting",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "quote": "“The board number is built in Excel on Friday.”",
+        "out_label": "What comes out · what goes on",
+        "out_body": "Out: the Friday export, the shadow spreadsheet, the copied dashboard. On, last: AI agents and enrichment, where they carry a decision someone makes.",
+        "label_text": "Reporting & connections",
+        "body_text": "One source, and the eight reports someone actually opens. A hundred and fifty become eight. Connecting two systems is how you delete the third."
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Layer label",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "link_text",
+        "label": "Link text",
+        "default": "Read more ↗"
+      },
+      {
+        "type": "link",
+        "name": "link",
+        "label": "Link",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT"
+        ],
+        "default": {
+          "url": {
+            "href": "#",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        }
+      },
+      {
+        "type": "text",
+        "name": "quote",
+        "label": "The sentence",
+        "default": ""
+      },
+      {
+        "type": "richtext",
+        "name": "body_text",
+        "label": "Body",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "out_label",
+        "label": "What-comes-out label",
+        "default": "What comes out"
+      },
+      {
+        "type": "richtext",
+        "name": "out_body",
+        "label": "What comes out",
+        "default": ""
+      }
+    ]
+  }
+]

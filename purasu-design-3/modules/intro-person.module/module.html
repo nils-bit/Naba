@@ -1,0 +1,13 @@
+{# Introduction — design/off-the-record.html:271-284 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="two sec-row" style="margin-top: var(--space-5)">
+    <div class="pu-stack" style="gap: var(--space-4)">
+      <h2 class="display-xl" style="max-width: 14ch">{{ module.heading }}</h2>
+      {% if module.label_text %}<span class="pu-label">{{ module.label_text }}</span>{% endif %}
+    </div>
+    <div class="prose pu-body" style="color: var(--text-secondary)">{{ module.body_text }}</div>
+  </div>
+</section>

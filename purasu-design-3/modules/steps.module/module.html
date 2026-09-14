@@ -1,0 +1,19 @@
+{# Steps — design/landing-template.html:63-76 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+  </div>
+  <div class="steps sec-row"{% if module.columns != 'auto' %} style="grid-template-columns: repeat({{ module.columns }}, 1fr)"{% endif %}>
+    {% for s in module.steps %}
+      <div class="step">
+        <span class="n">{{ s.n }}</span>
+        <div class="pu-h4">{{ s.title }}</div>
+        <div class="pu-body-sm">{{ s.body_text }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,62 @@
+[
+  {
+    "type": "group",
+    "name": "theme_settings",
+    "label": "Purasu Design 3",
+    "help_text": "The design system's token values live in css/main.css and are deliberately not editable here. Only the handful of decisions below are exposed — changing anything else means changing the design system.",
+    "children": [
+      {
+        "type": "color",
+        "name": "surface_page",
+        "label": "Page ground",
+        "help_text": "Warm near-white. The whole system lives on this.",
+        "default": {
+          "color": "#fbfaf8",
+          "opacity": 100
+        }
+      },
+      {
+        "type": "color",
+        "name": "surface_accent",
+        "label": "Accent — clay",
+        "help_text": "The single brand accent. Appears once per view: one button, or one eyebrow, or one link. Not all three.",
+        "default": {
+          "color": "#8c3a22",
+          "opacity": 100
+        }
+      },
+      {
+        "type": "color",
+        "name": "surface_accent_2",
+        "label": "Counterweight — pine",
+        "help_text": "The cool counterweight. One pine field per page, for the quotes.",
+        "default": {
+          "color": "#1f4b45",
+          "opacity": 100
+        }
+      },
+      {
+        "type": "font",
+        "name": "font_display",
+        "label": "Display font",
+        "help_text": "Set large and tight. Substitution flagged: Instrument Serif stands in until licensed brand faces arrive.",
+        "default": {
+          "font": "Instrument Serif",
+          "fallback": "'Times New Roman', serif",
+          "font_set": "GOOGLE"
+        }
+      },
+      {
+        "type": "font",
+        "name": "font_sans",
+        "label": "Body font",
+        "help_text": "Everything that is not display type. Substitution flagged: Geist stands in for a neutral Swiss-adjacent grotesk.",
+        "default": {
+          "font": "Geist",
+          "fallback": "ui-sans-serif, system-ui, sans-serif",
+          "font_set": "GOOGLE"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "pricing"
+  },
+  {
+    "type": "choice",
+    "name": "wrapper",
+    "label": "Wrapper",
+    "help_text": "\"Section\" is the home page form: the clay panel is the section itself. \"Inset\" is the landing form: the panel sits inside a normal container. Same panel either way.",
+    "display": "select",
+    "multiple": false,
+    "choices": [
+      [
+        "section",
+        "Section (home)"
+      ],
+      [
+        "inset",
+        "Inset (landing)"
+      ]
+    ],
+    "default": "section"
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "07"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Where to start"
+  },
+  {
+    "type": "text",
+    "name": "title",
+    "label": "Heading",
+    "default": "An audit you'd still own if you never called us again."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "€2,500, ending in a written plan for your team, another agency, or us. Hire us and it comes off your first invoice. Thirty minutes to see if it's worth doing; if it isn't, we'll say so."
+  },
+  {
+    "type": "richtext",
+    "name": "terms",
+    "label": "Terms line",
+    "default": "Payment upfront. Cancel within five days for a full refund. Data processing agreement signed before access. Delivered as a PDF and a workshop. <a href=\"/audit-terms\" style=\"color: inherit\">Audit terms</a>."
+  },
+  {
+    "type": "text",
+    "name": "cta_text",
+    "label": "CTA label",
+    "default": "Book 30 minutes about the audit"
+  },
+  {
+    "type": "link",
+    "name": "cta_link",
+    "label": "CTA link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "EMAIL_ADDRESS"
+    ],
+    "default": {
+      "url": {
+        "href": "https://calendly.com/nils-w/30min",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": true
+    }
+  },
+  {
+    "type": "text",
+    "name": "arrow_text",
+    "label": "Arrow link",
+    "default": "Not ready? One email a month on reducing clutter"
+  },
+  {
+    "type": "link",
+    "name": "arrow_link",
+    "label": "Arrow link URL",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "BLOG"
+    ],
+    "default": {
+      "url": {
+        "href": "/writing#subscribe",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false
+    }
+  }
+]

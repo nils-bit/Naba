@@ -1,0 +1,10 @@
+{# The number — design/purasu-home-v3.html:726-732 #}
+{% set bleed_src = module.image.src or get_asset_url('../../images/light-shelf.jpg') %}
+<section class="bleed">
+  <img src="{{ bleed_src }}" alt="{{ module.image.alt }}"
+       {% if module.image.loading %}loading="{{ module.image.loading }}"{% endif %}>
+  <div class="pu-container bleed-grid" style="position: relative; z-index: 1; padding-block: var(--space-9) var(--space-8)">
+    {% if module.number %}<div class="big-n">{{ module.number }}</div>{% endif %}
+    <div class="pu-lead bleed-text" style="max-width: 34ch">{{ module.text }}</div>
+  </div>
+</section>

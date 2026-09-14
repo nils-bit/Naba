@@ -1,0 +1,214 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Purasu Design 3 — Off The Record
+-->
+<!DOCTYPE html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>window._hsq = window._hsq || []; window._hsq.push(['doNotTrack', { track: true }]);</script>
+
+  {{ standard_header_includes }}
+
+  {% set gf_sans = theme.theme_settings.font_sans.font|default('Geist', true)|replace(' ', '+') %}
+  {% set gf_display = theme.theme_settings.font_display.font|default('Instrument Serif', true)|replace(' ', '+') %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_sans }}:wght@300;400;500;600;700&family={{ gf_display }}&family=Geist+Mono:wght@400;500&display=swap">
+
+  {{ require_css(get_asset_url('../css/main.css')) }}
+  {{ require_css(get_asset_url('../css/hubspot.css')) }}
+  {{ require_css(get_asset_url('../css/otr.css')) }}
+
+  <style>
+    :root {
+      --surface-page: {{ theme.theme_settings.surface_page.color }};
+      --surface-accent: {{ theme.theme_settings.surface_accent.color }};
+      --surface-accent-2: {{ theme.theme_settings.surface_accent_2.color }};
+      --font-display: "{{ theme.theme_settings.font_display.font }}", {{ theme.theme_settings.font_display.fallback }};
+      --font-sans: "{{ theme.theme_settings.font_sans.font }}", {{ theme.theme_settings.font_sans.fallback }};
+    }
+  </style>
+
+  {# The event graph. Kept in the template rather than generated from the
+     register module, because it describes the event while the module describes
+     the booking; when the date changes both have to move together. #}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Event",
+      "@id": "https://purasu.agency/off-the-record-september#event",
+      "name": "Off The Record — nätverkssamtal för marknadschefer",
+      "description": "Ett virtuellt nätverkssamtal för marknadschefer. Max 12 platser, Chatham House-regler, inga presentationer och inga säljsamtal. Sextio minuter i mindre breakout rooms om tre till fyra personer.",
+      "startDate": "2026-09-25T08:30:00+02:00",
+      "endDate": "2026-09-25T09:30:00+02:00",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "inLanguage": "sv-SE",
+      "maximumAttendeeCapacity": 12,
+      "isAccessibleForFree": true,
+      "location": {
+        "@type": "VirtualLocation",
+        "name": "Zoom",
+        "url": "https://purasu.agency/off-the-record-september"
+      },
+      "image": "https://purasu.agency/hubfs/otr-seats.png",
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "Marknadschefer — CMO, Head of Marketing, VP Marketing"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "SEK",
+        "availability": "https://schema.org/InStock",
+        "url": "https://purasu.agency/off-the-record-september#register",
+        "validFrom": "2026-09-08T00:00:00+02:00"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Purasu AB",
+        "url": "https://purasu.agency",
+        "email": "hej@purasu.se"
+      },
+      "performer": {
+        "@type": "Person",
+        "name": "Stefan Avivson",
+        "url": "https://mister-raw.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://purasu.agency/off-the-record-september#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Vad kostar det att delta i Off The Record?", "acceptedAnswer": { "@type": "Answer", "text": "Det är helt kostnadsfritt. Off The Record är inte ett säljevent, utan ett samtal Purasu bjuder på." } },
+        { "@type": "Question", "name": "Hur lång tid tar Off The Record?", "acceptedAnswer": { "@type": "Answer", "text": "Sextio minuter, från 08:30 till 09:30. Samtalet börjar och slutar i tid, så att det ryms i en morgon." } },
+        { "@type": "Question", "name": "Hur många deltar i Off The Record?", "acceptedAnswer": { "@type": "Answer", "text": "Max 12 personer. Gruppen hålls liten med flit, så att alla hinner komma till tals och samtalet förblir personligt." } },
+        { "@type": "Question", "name": "Spelas Off The Record in?", "acceptedAnswer": { "@type": "Answer", "text": "Nej. Inget spelas in och inget delas vidare. Samtalet hålls under Chatham House-regler, så att alla kan prata fritt." } },
+        { "@type": "Question", "name": "Måste jag ha kameran på?", "acceptedAnswer": { "@type": "Answer", "text": "Det är inget krav, men vi ser gärna att du har den på. Samtalet blir både varmare och enklare när deltagarna ser varandra." } },
+        { "@type": "Question", "name": "Vad förväntas av mig som deltagare?", "acceptedAnswer": { "@type": "Answer", "text": "Bara att du dyker upp och är närvarande. Ingen förberedelse, inga slides och inga prestationer." } },
+        { "@type": "Question", "name": "Hur ofta hålls Off The Record?", "acceptedAnswer": { "@type": "Answer", "text": "Löpande under året. Nästa tillfällen är 25 september, 23 oktober och 27 november 2026, alla 08:30–09:30 på Zoom." } }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<a href="#main" style="position:absolute; left:var(--gutter); top:-100px; z-index:60; padding:10px 14px; background:var(--n-950); color:var(--n-25); border-radius:9px; text-decoration:none" onfocus="this.style.top='14px'" onblur="this.style.top='-100px'">Hoppa till innehåll</a>
+
+{% module "nav" path="../modules/global-nav.module", label="Nav",
+          variant="minimal", cta_text="Säkra din plats",
+          cta_link={"url": {"href": "#register", "type": "EXTERNAL"}, "open_in_new_tab": false} %}
+
+<main id="main">
+  {% dnd_area "main_content" label="Page" %}
+
+    {% dnd_section %}
+      {% dnd_module "landing_hero", path="../modules/landing-hero.module", offset=0, width=12,
+                    title='Äntligen ett möte du inte behöver <em style="font-style: normal; color: var(--text-accent)">prestera</em> på.',
+                    lead="Off The Record är ett virtuellt nätverksevent för marknadschefer som vill prata på riktigt.",
+                    crumbs=[{"label_text": "Off The Record"}],
+                    byline=[{"text": "Fredag 25 september 2026, 08:30–09:30"},
+                            {"text": "Max 12 platser, först till kvarn", "is_seats": true},
+                            {"text": "Arrangerat av Purasu AB, kommunikationsbyrå för marknadschefer"}],
+                    cta_primary_text="Säkra din plats",
+                    cta_primary_link={"url": {"href": "#register", "type": "EXTERNAL"}, "open_in_new_tab": false},
+                    cta_secondary_text="Vad är Off The Record?",
+                    cta_secondary_link={"url": {"href": "#koncept", "type": "EXTERNAL"}, "open_in_new_tab": false} %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "image_band", path="../modules/image-band.module", offset=0, width=12,
+                    rule_top=false, tight=true, show_quote=true,
+                    quote={"text": "<p>Första gången på länge som jag sagt något jag inte hade sagt på ett vanligt event.</p>",
+                           "cite": "CMO, SaaS-bolag"} %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "prose_section", path="../modules/prose-section.module", offset=0, width=12,
+                    kicker_number="01", kicker="Bakgrund",
+                    heading="Nätverkande som tar mer än det ger",
+                    body_text="<p>De flesta nätverksevent följer samma mönster. Du presenterar dig, lyssnar på en keynote och byter visitkort. Du åker hem och undrar vad du egentligen fick ut av det.</p><p>Som marknadschef förväntas du alltid vara på. Alltid ha svaren. Alltid leverera. Det finns sällan ett forum där du kan vara ärlig om vad som faktiskt är svårt, utan att det kostar dig trovärdighet.</p>" %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "steps", path="../modules/steps.module", offset=0, width=12,
+                    kicker_number="02", kicker="Reglerna", columns="3",
+                    heading="Tre regler, inga fler", section_id="",
+                    lead="De gäller alla i rummet, varje gång.",
+                    steps=[{"n": "01", "title": "Chatham House",
+                            "body_text": "Det som sägs i rummet stannar i rummet. Inget spelas in och inget delas vidare."},
+                           {"n": "02", "title": "Inga säljsamtal",
+                            "body_text": "Inga presentationer, inga slides, inga sponsrade budskap. Det är en av grundreglerna."},
+                           {"n": "03", "title": "Max 12 platser",
+                            "body_text": "Vi håller gruppen liten med flit, så att alla hinner komma till tals."}] %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "prose_section_2", path="../modules/prose-section.module", offset=0, width=12,
+                    kicker_number="03", kicker="Målgrupp",
+                    heading="Vem är det till för?",
+                    body_text="<p>Off The Record riktar sig till dig som är CMO, Head of Marketing eller VP Marketing, med budget- och personalansvar och med ett genuint intresse av att utbyta erfarenheter med andra på samma nivå.</p><p>Det spelar ingen roll om du jobbar på ett startup eller ett börsbolag. Det som räknas är att du är villig att bidra med ärlighet och nyfikenhet, inte att du har alla svar.</p>" %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "facts", path="../modules/facts.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "dates", path="../modules/dates.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "concept_pine", path="../modules/concept-pine.module", offset=0, width=12,
+                    body_text="<p>Off The Record är ett litet, avgränsat samtal för marknadschefer. Inga presentationer, inga slides, inga sponsrade budskap. Bara ett öppet samtal om frågor som faktiskt spelar roll.</p><p>Vi väljer ut ett litet antal deltagare med liknande bakgrund och ansvar. Samtalet är under Chatham House-regler. Det som sägs i rummet stannar i rummet.</p><p>Så här går det till: vi börjar med en kort introduktion på max 5 minuter. Sedan delas ni in i mindre breakout rooms om 3 till 4 personer, där det riktiga samtalet sker. Grupperna roterar under sessionens 60 minuter, så att du hinner möta flera nya ansikten. Inga säljsamtal. Det är en av grundreglerna.</p><p>Efter sessionen får du en kort sammanfattning och kontaktuppgifter till dem du pratat med, så att samtalen kan fortsätta efter eventet.</p>" %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "intro_person", path="../modules/intro-person.module", offset=0, width=12,
+                    body_text='<p>Den här gången inleds samtalet av Stefan Avivson, även känd som <a href="https://mister-raw.com/" rel="noopener" target="_blank">Mister Raw</a>. Han är grundare, rådgivare och författare, och dokumenterar de råa kommersiella sanningarna bakom traction, försäljning, kapitalanskaffning, ledarskap och mänsklig kommunikation. Ingen coach och ingen guru, utan någon som faktiskt har stått mitt i hetluften. Vem som håller introduktionen roterar mellan tillfällena, så att olika röster får sätta tonen.</p><p>Introduktionen är max 5 minuter. Sedan är ordet ert.</p>' %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "faq", path="../modules/faq.module", offset=0, width=12,
+                    section_id="faq", kicker_number="08", kicker="FAQ",
+                    heading="Vanliga frågor", emit_schema=false, stagger=false,
+                    lead="Har du fler frågor? Hör av dig, vi svarar gärna.",
+                    questions=[{"q": "Vad kostar det?", "a": "Det är helt kostnadsfritt. Off The Record är inte ett säljevent, utan ett samtal vi bjuder på."},
+                               {"q": "Hur lång tid tar det?", "a": "Sextio minuter, från 08:30 till 09:30. Vi börjar och slutar i tid, så att det enkelt ryms i en morgon."},
+                               {"q": "Hur många är vi?", "a": "Max 12 personer. Vi håller gruppen liten med flit, så att alla hinner komma till tals och samtalet förblir personligt."},
+                               {"q": "Spelas eventet in?", "a": "Nej. Inget spelas in och inget delas vidare. Vi håller oss till Chatham House-regler, så att alla kan prata fritt."},
+                               {"q": "Måste jag ha kameran på?", "a": "Det är inget krav, men vi ser gärna att du har den på. Samtalet blir både varmare och enklare när vi ser varandra."},
+                               {"q": "Vad förväntas av mig?", "a": "Bara att du dyker upp och är närvarande. Ingen förberedelse, inga slides och inga prestationer. Kom som du är."},
+                               {"q": "Hur ofta hålls Off The Record?", "a": "Vi återkommer med nya tillfällen löpande under året. Missar du det här dyker det snart upp ett nytt, och du är alltid välkommen tillbaka."}] %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "register", path="../modules/register.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+
+{% module "footer" path="../modules/campaign-footer.module", label="Footer" %}
+
+<script src="{{ get_asset_url('../js/site.js') }}" defer></script>
+<script src="{{ get_asset_url('../js/otr.js') }}" defer></script>
+{{ standard_footer_includes }}
+</body>
+</html>

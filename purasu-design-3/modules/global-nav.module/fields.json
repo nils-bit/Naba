@@ -1,0 +1,234 @@
+[
+  {
+    "type": "choice",
+    "name": "variant",
+    "label": "Variant",
+    "help_text": "\"Full\" is the site nav: menu, language switch and an ink CTA. \"Minimal\" is the campaign nav: wordmark on the left, one quiet link on the right.",
+    "display": "select",
+    "multiple": false,
+    "choices": [
+      [
+        "full",
+        "Full (site)"
+      ],
+      [
+        "minimal",
+        "Minimal (campaign)"
+      ]
+    ],
+    "default": "full"
+  },
+  {
+    "type": "text",
+    "name": "brand",
+    "label": "Wordmark",
+    "help_text": "No logo file was supplied, so the wordmark is set in the display face. Supply a real mark and it replaces this in one place.",
+    "default": "Purasu"
+  },
+  {
+    "type": "link",
+    "name": "brand_link",
+    "label": "Wordmark link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT"
+    ],
+    "default": {
+      "url": {
+        "href": "/",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false
+    }
+  },
+  {
+    "type": "group",
+    "name": "menu_items",
+    "label": "Menu",
+    "occurrence": {
+      "min": 0,
+      "max": 7,
+      "sorting_label_field": "label",
+      "default": 5
+    },
+    "default": [
+      {
+        "link": {
+          "url": {
+            "href": "#services",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "label_text": "What we do"
+      },
+      {
+        "link": {
+          "url": {
+            "href": "#process",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "label_text": "Three ways in"
+      },
+      {
+        "link": {
+          "url": {
+            "href": "#cases",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "label_text": "Cases"
+      },
+      {
+        "link": {
+          "url": {
+            "href": "/writing",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "label_text": "Writing"
+      },
+      {
+        "link": {
+          "url": {
+            "href": "#pricing",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "label_text": "Audit & pricing"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Label",
+        "default": ""
+      },
+      {
+        "type": "link",
+        "name": "link",
+        "label": "Link",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "EMAIL_ADDRESS"
+        ],
+        "default": {
+          "url": {
+            "href": "#",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        }
+      }
+    ],
+    "visibility": {
+      "controlling_field": "variant",
+      "operator": "EQUAL",
+      "controlling_value_regex": "full"
+    }
+  },
+  {
+    "type": "text",
+    "name": "menu_label",
+    "label": "Mobile menu button — closed",
+    "help_text": "Under 960px the links collapse behind this button.",
+    "default": "Menu",
+    "visibility": {
+      "controlling_field": "variant",
+      "operator": "EQUAL",
+      "controlling_value_regex": "full"
+    }
+  },
+  {
+    "type": "text",
+    "name": "menu_label_open",
+    "label": "Mobile menu button — open",
+    "default": "Close",
+    "visibility": {
+      "controlling_field": "variant",
+      "operator": "EQUAL",
+      "controlling_value_regex": "full"
+    }
+  },
+  {
+    "type": "boolean",
+    "name": "show_lang",
+    "label": "Show language switch",
+    "display": "toggle",
+    "default": false,
+    "help_text": "Off until the /sv/ and /da/ translations exist. Turning it on before then ships two links to 404s in the header of every page on this theme.",
+    "visibility": {
+      "controlling_field": "variant",
+      "operator": "EQUAL",
+      "controlling_value_regex": "full"
+    }
+  },
+  {
+    "type": "group",
+    "name": "lang_items",
+    "label": "Languages",
+    "help_text": "Add one row per language variant that actually exists. Until the multi-language group is built these must stay empty — a language switch pointing at a missing page is worse than no switch.",
+    "visibility": {
+      "controlling_field": "show_lang",
+      "operator": "EQUAL",
+      "controlling_value_regex": "true"
+    },
+    "occurrence": {
+      "min": 0,
+      "max": 6,
+      "sorting_label_field": "code",
+      "default": 0
+    },
+    "default": [],
+    "children": [
+      {
+        "type": "text",
+        "name": "code",
+        "label": "Label",
+        "default": "EN"
+      },
+      {
+        "type": "text",
+        "name": "lang_attr",
+        "label": "lang attribute",
+        "default": "en"
+      },
+      {
+        "type": "text",
+        "name": "url_path",
+        "label": "Path",
+        "default": "/"
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "cta_text",
+    "label": "CTA label",
+    "default": "Book 30 minutes"
+  },
+  {
+    "type": "link",
+    "name": "cta_link",
+    "label": "CTA link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "EMAIL_ADDRESS"
+    ],
+    "default": {
+      "url": {
+        "href": "https://calendly.com/nils-w/30min",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": true
+    }
+  }
+]

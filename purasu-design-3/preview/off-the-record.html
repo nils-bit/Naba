@@ -1,0 +1,371 @@
+<!-- Local fidelity check for the Off The Record template. Body is the handoff
+     design verbatim; only CSS is swapped for the theme's built files. The JS is
+     left inline here because the theme version is driven by data- attributes the
+     module writes, which this static copy does not carry. -->
+<!-- @dsCard group="Marketing site" viewport="1280x820" subtitle="Event landing: Off The Record, rebuilt on Design 3 from the HubSpot page" name="Off The Record — event landing" -->
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off The Record — ett möte du inte behöver prestera på</title>
+<meta name="description" content="Off The Record är ett virtuellt nätverksevent för marknadschefer som vill prata på riktigt. Fredag 25 september 2026, 08:30–09:30. Max 12 platser. Gratis.">
+<meta property="og:title" content="Off The Record — ett möte du inte behöver prestera på">
+<meta property="og:description" content="Ett virtuellt nätverksevent för marknadschefer. 25 september 2026, 08:30–09:30. Max 12 platser.">
+<meta property="og:url" content="https://offtherecord.purasu.se">
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#5980a6"/><text x="100" y="118" font-family="Barlow Condensed, sans-serif" font-size="72" font-weight="600" fill="#f2f2f3" text-anchor="middle">OTR</text></svg>
+</template>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Event",
+      "@id": "https://purasu.agency/off-the-record-september#event",
+      "name": "Off The Record — nätverkssamtal för marknadschefer",
+      "description": "Ett virtuellt nätverkssamtal för marknadschefer. Max 12 platser, Chatham House-regler, inga presentationer och inga säljsamtal. Sextio minuter i mindre breakout rooms om tre till fyra personer.",
+      "startDate": "2026-09-25T08:30:00+02:00",
+      "endDate": "2026-09-25T09:30:00+02:00",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "inLanguage": "sv-SE",
+      "maximumAttendeeCapacity": 12,
+      "isAccessibleForFree": true,
+      "location": {
+        "@type": "VirtualLocation",
+        "name": "Zoom",
+        "url": "https://purasu.agency/off-the-record-september"
+      },
+      "image": "https://purasu.agency/hubfs/otr-seats.png",
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "Marknadschefer — CMO, Head of Marketing, VP Marketing"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "SEK",
+        "availability": "https://schema.org/InStock",
+        "url": "https://purasu.agency/off-the-record-september#register",
+        "validFrom": "2026-09-08T00:00:00+02:00"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Purasu AB",
+        "url": "https://purasu.agency",
+        "email": "hej@purasu.se"
+      },
+      "performer": {
+        "@type": "Person",
+        "name": "Stefan Avivson",
+        "url": "https://mister-raw.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://purasu.agency/off-the-record-september#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Vad kostar det att delta i Off The Record?", "acceptedAnswer": { "@type": "Answer", "text": "Det är helt kostnadsfritt. Off The Record är inte ett säljevent, utan ett samtal Purasu bjuder på." } },
+        { "@type": "Question", "name": "Hur lång tid tar Off The Record?", "acceptedAnswer": { "@type": "Answer", "text": "Sextio minuter, från 08:30 till 09:30. Samtalet börjar och slutar i tid, så att det ryms i en morgon." } },
+        { "@type": "Question", "name": "Hur många deltar i Off The Record?", "acceptedAnswer": { "@type": "Answer", "text": "Max 12 personer. Gruppen hålls liten med flit, så att alla hinner komma till tals och samtalet förblir personligt." } },
+        { "@type": "Question", "name": "Spelas Off The Record in?", "acceptedAnswer": { "@type": "Answer", "text": "Nej. Inget spelas in och inget delas vidare. Samtalet hålls under Chatham House-regler, så att alla kan prata fritt." } },
+        { "@type": "Question", "name": "Måste jag ha kameran på?", "acceptedAnswer": { "@type": "Answer", "text": "Det är inget krav, men vi ser gärna att du har den på. Samtalet blir både varmare och enklare när deltagarna ser varandra." } },
+        { "@type": "Question", "name": "Vad förväntas av mig som deltagare?", "acceptedAnswer": { "@type": "Answer", "text": "Bara att du dyker upp och är närvarande. Ingen förberedelse, inga slides och inga prestationer." } },
+        { "@type": "Question", "name": "Hur ofta hålls Off The Record?", "acceptedAnswer": { "@type": "Answer", "text": "Löpande under året. Nästa tillfällen är 25 september, 23 oktober och 27 november 2026, alla 08:30–09:30 på Zoom." } }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/hubspot.css">
+<link rel="stylesheet" href="../css/otr.css">
+</head>
+<body>
+
+<header class="nav" style="grid-template-columns: 1fr auto">
+  <a class="pu-logo" href="https://purasu.agency"><span class="pu-mark" aria-hidden="true"></span>Purasu</a>
+  <div class="pill nav-act">
+    <a href="#register">Säkra din plats</a>
+  </div>
+</header>
+
+<main>
+<section class="pu-container hero">
+  <div>
+    <div class="crumbs"><span style="color: var(--text-secondary)">Off The Record</span></div>
+    <h1>Äntligen ett möte du inte behöver <em style="font-style: normal; color: var(--text-accent)">prestera</em> på.</h1>
+  </div>
+  <div class="pu-stack" style="gap: var(--space-5)">
+    <p class="pu-lead">Off The Record är ett virtuellt nätverksevent för marknadschefer som vill prata på riktigt.</p>
+    <div class="byline"><span>Fredag 25 september 2026, 08:30–09:30</span><span class="seats">Max 12 platser, först till kvarn</span><span>Arrangerat av Purasu AB, kommunikationsbyrå för marknadschefer</span></div>
+    <div class="pu-row" style="gap: var(--space-3)">
+      <a class="pu-btn pu-btn-primary" href="#register">Säkra din plats</a>
+      <a class="pu-btn pu-btn-secondary" href="#koncept">Vad är Off The Record?</a>
+    </div>
+  </div>
+</section>
+
+<section class="pu-container" style="padding-bottom: var(--space-6)">
+  <div class="band"><img src="../images/otr-seats.jpg" alt="Tolv namnskyltar med nedåtvända kort på en linneduk" loading="lazy"></div>
+  <blockquote class="said" style="margin: var(--space-7) 0 0">
+    <p>Första gången på länge som jag sagt något jag inte hade sagt på ett vanligt event.</p>
+    <cite>CMO, SaaS-bolag</cite>
+  </blockquote>
+</section>
+
+<!-- 01 Bakgrund -->
+<section class="pu-container sec">
+  <span class="kicker"><b>01</b>Bakgrund</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Nätverkande som tar mer än det ger</h2>
+    <div class="prose pu-body" style="color: var(--text-secondary)">
+      <p>De flesta nätverksevent följer samma mönster. Du presenterar dig, lyssnar på en keynote och byter visitkort. Du åker hem och undrar vad du egentligen fick ut av det.</p>
+      <p>Som marknadschef förväntas du alltid vara på. Alltid ha svaren. Alltid leverera. Det finns sällan ett forum där du kan vara ärlig om vad som faktiskt är svårt, utan att det kostar dig trovärdighet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pu-container sec">
+  <span class="kicker"><b>02</b>Reglerna</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Tre regler, inga fler</h2>
+    <p class="pu-body" style="color: var(--text-secondary)">De gäller alla i rummet, varje gång.</p>
+  </div>
+  <div class="steps sec-row" style="grid-template-columns: repeat(3, 1fr)">
+    <div class="step"><span class="n">01</span><div class="pu-h4">Chatham House</div><p class="pu-body-sm">Det som sägs i rummet stannar i rummet. Inget spelas in och inget delas vidare.</p></div>
+    <div class="step"><span class="n">02</span><div class="pu-h4">Inga säljsamtal</div><p class="pu-body-sm">Inga presentationer, inga slides, inga sponsrade budskap. Det är en av grundreglerna.</p></div>
+    <div class="step"><span class="n">03</span><div class="pu-h4">Max 12 platser</div><p class="pu-body-sm">Vi håller gruppen liten med flit, så att alla hinner komma till tals.</p></div>
+  </div>
+</section>
+
+<!-- 03 Målgrupp -->
+<section class="pu-container sec">
+  <span class="kicker"><b>03</b>Målgrupp</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Vem är det till för?</h2>
+    <div class="prose pu-body" style="color: var(--text-secondary)">
+      <p>Off The Record riktar sig till dig som är CMO, Head of Marketing eller VP Marketing, med budget- och personalansvar och med ett genuint intresse av att utbyta erfarenheter med andra på samma nivå.</p>
+      <p>Det spelar ingen roll om du jobbar på ett startup eller ett börsbolag. Det som räknas är att du är villig att bidra med ärlighet och nyfikenhet, inte att du har alla svar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Praktiskt -->
+<section class="pu-container sec">
+  <span class="kicker"><b>04</b>Praktiskt</span>
+  <div class="facts sec-row" style="margin-top: var(--space-6)">
+    <div class="fact"><span class="pu-label">Datum</span><span class="v">Fredag 25 september</span><span class="pu-caption">2026</span></div>
+    <div class="fact"><span class="pu-label">Tid</span><span class="v">08:30–09:30</span><span class="pu-caption">Ca 60 minuter</span></div>
+    <div class="fact"><span class="pu-label">Format</span><span class="v">Zoom</span><span class="pu-caption">Länk skickas vid bekräftad anmälan</span></div>
+    <div class="fact"><span class="pu-label">Kostnad</span><span class="v">Gratis</span></div>
+    <div class="fact"><span class="pu-label">Antal platser</span><span class="v">Max 12 platser</span><span class="pu-caption">Vi håller gruppen liten med flit</span></div>
+    <div class="fact"><span class="pu-label">Målgrupp</span><span class="v">Marknadschefer</span><span class="pu-caption">CMO, Head of Marketing, VP Marketing m.fl.</span></div>
+    <div class="fact fact-wide"><span class="pu-label">Efteråt</span><span class="v">Sammanfattning och kontaktuppgifter</span><span class="pu-caption">Du får en kort sammanfattning av samtalet och kontaktuppgifter till dem du pratat med, så att samtalen kan fortsätta efter eventet.</span></div>
+  </div>
+</section>
+
+<section class="pu-container sec">
+  <span class="kicker"><b>05</b>Kommande tillfällen</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Passar inte den 25:e?</h2>
+    <p class="pu-body" style="color: var(--text-secondary)">Vi håller Off The Record löpande. Anmäl dig till det tillfälle som passar, eller hör av dig så lägger vi dig på listan för nästa.</p>
+  </div>
+  <ul class="dates sec-row" style="margin-top: var(--space-6)">
+    <li class="is-next"><span>Fredag 25 september 2026</span><em>Öppen för anmälan</em></li>
+    <li><span>Fredag 23 oktober 2026</span><a href="#register" data-pick="2026-10-23">Anmäl dig</a></li>
+    <li><span>Fredag 27 november 2026</span><a href="#register" data-pick="2026-11-27">Anmäl dig</a></li>
+  </ul>
+  <p class="pu-caption" style="margin-top: var(--space-5)">Alla tillfällen är 08:30–09:30 på Zoom, med max 12 platser.</p>
+</section>
+
+<!-- 06 Koncept -->
+<section class="field-pine" id="koncept">
+ <div class="pu-container" style="padding-block: var(--section-y)">
+  <span class="kicker"><b>06</b>Koncept</span>
+  <div class="concept-grid" style="margin-top: var(--space-5)">
+    <div class="pu-stack" style="gap: var(--space-7)">
+      <h2 class="display-xl" style="max-width: 14ch">Vad är Off The Record?</h2>
+      <p class="closing">Äkta samtal. Inga filter.</p>
+    </div>
+    <div class="prose pu-body">
+      <div class="photo" style="margin-bottom: var(--space-6)"><img src="../images/otr-groups.jpg" alt="Tre mindre grupper av kaffekoppar på en linneduk" loading="lazy"></div>
+      <p>Off The Record är ett litet, avgränsat samtal för marknadschefer. Inga presentationer, inga slides, inga sponsrade budskap. Bara ett öppet samtal om frågor som faktiskt spelar roll.</p>
+      <p>Vi väljer ut ett litet antal deltagare med liknande bakgrund och ansvar. Samtalet är under Chatham House-regler. Det som sägs i rummet stannar i rummet.</p>
+      <p>Så här går det till: vi börjar med en kort introduktion på max 5 minuter. Sedan delas ni in i mindre breakout rooms om 3 till 4 personer, där det riktiga samtalet sker. Grupperna roterar under sessionens 60 minuter, så att du hinner möta flera nya ansikten. Inga säljsamtal. Det är en av grundreglerna.</p>
+      <p>Efter sessionen får du en kort sammanfattning och kontaktuppgifter till dem du pratat med, så att samtalen kan fortsätta efter eventet.</p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 07 Introduktion -->
+<section class="pu-container sec">
+  <span class="kicker"><b>07</b>Introduktion</span>
+  <div class="two sec-row" style="margin-top: var(--space-5)">
+    <div class="pu-stack" style="gap: var(--space-4)">
+      <h2 class="display-xl" style="max-width: 14ch">Den här gången: Stefan Avivson</h2>
+      <span class="pu-label">Mister Raw · Grundare, rådgivare, författare</span>
+    </div>
+    <div class="prose pu-body" style="color: var(--text-secondary)">
+      <p>Den här gången inleds samtalet av Stefan Avivson, även känd som <a href="https://mister-raw.com/" rel="noopener" target="_blank">Mister Raw</a>. Han är grundare, rådgivare och författare, och dokumenterar de råa kommersiella sanningarna bakom traction, försäljning, kapitalanskaffning, ledarskap och mänsklig kommunikation. Ingen coach och ingen guru, utan någon som faktiskt har stått mitt i hetluften. Vem som håller introduktionen roterar mellan tillfällena, så att olika röster får sätta tonen.</p>
+      <p>Introduktionen är max 5 minuter. Sedan är ordet ert.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FAQ -->
+<section class="pu-container sec" id="faq">
+  <span class="kicker"><b>08</b>FAQ</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Vanliga frågor</h2>
+    <p class="pu-body" style="color: var(--text-secondary)">Har du fler frågor? Hör av dig, vi svarar gärna.</p>
+  </div>
+  <div class="qa sec-row">
+    <div><h3 class="pu-h4">Vad kostar det?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">Det är helt kostnadsfritt. Off The Record är inte ett säljevent, utan ett samtal vi bjuder på.</p></div>
+    <div><h3 class="pu-h4">Hur lång tid tar det?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">Sextio minuter, från 08:30 till 09:30. Vi börjar och slutar i tid, så att det enkelt ryms i en morgon.</p></div>
+    <div><h3 class="pu-h4">Hur många är vi?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">Max 12 personer. Vi håller gruppen liten med flit, så att alla hinner komma till tals och samtalet förblir personligt.</p></div>
+    <div><h3 class="pu-h4">Spelas eventet in?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">Nej. Inget spelas in och inget delas vidare. Vi håller oss till Chatham House-regler, så att alla kan prata fritt.</p></div>
+    <div><h3 class="pu-h4">Måste jag ha kameran på?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">Det är inget krav, men vi ser gärna att du har den på. Samtalet blir både varmare och enklare när vi ser varandra.</p></div>
+    <div><h3 class="pu-h4">Vad förväntas av mig?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">Bara att du dyker upp och är närvarande. Ingen förberedelse, inga slides och inga prestationer. Kom som du är.</p></div>
+    <div><h3 class="pu-h4">Hur ofta hålls Off The Record?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">Vi återkommer med nya tillfällen löpande under året. Missar du det här dyker det snart upp ett nytt, och du är alltid välkommen tillbaka.</p></div>
+  </div>
+</section>
+
+<!-- 09 Anmälan -->
+<section class="pu-container" style="padding-block: var(--section-y)" id="register">
+  <div class="close" style="align-items: stretch; text-align: left">
+    <div class="register">
+      <div class="pu-stack" style="gap: var(--space-5)">
+        <span class="kicker"><b>09</b>Anmälan</span>
+        <h2 class="display-xl" style="max-width: 12ch">Säkra din plats</h2>
+        <span class="seats">Max 12 platser, först till kvarn</span>
+        <p class="pu-lead" style="max-width: 40ch">Fredag 25 september 2026, 08:30–09:30 på Zoom.</p>
+        <p class="pu-body-sm terms" style="max-width: 44ch">Vi säljer aldrig dina uppgifter. Direkt efter anmälan får du kalenderinbjudan här på sidan, och Zoom-länken i bekräftelsemejlet. Läs vår integritetspolicy på <a href="https://purasu.agency/integritetspolicy">purasu.agency/integritetspolicy</a></p>
+      </div>
+      <div class="form-card" id="otr-form">
+        <h3>Anmäl dig</h3>
+        <form id="otr-reg" novalidate>
+          <div class="f-grid">
+            <div class="f-field"><label for="f-fn">Förnamn<i>*</i></label><input id="f-fn" name="firstname" type="text" autocomplete="given-name" required></div>
+            <div class="f-field"><label for="f-ln">Efternamn<i>*</i></label><input id="f-ln" name="lastname" type="text" autocomplete="family-name" required></div>
+            <div class="f-field span2"><label for="f-em">Jobbmejl<i>*</i></label><input id="f-em" name="email" type="email" autocomplete="email" placeholder="namn@foretag.se" required><span class="f-err" id="f-em-err"></span></div>
+            <div class="f-field"><label for="f-co">Företag</label><input id="f-co" name="company" type="text" autocomplete="organization"></div>
+            <div class="f-field"><label for="f-ti">Titel</label><input id="f-ti" name="jobtitle" type="text" autocomplete="organization-title" placeholder="CMO"></div>
+            <div class="f-field span2"><label for="f-dt">Vilket tillfälle?<i>*</i></label><select id="f-dt" name="otr_tillfalle" required>
+              <option value="2026-09-25">Fredag 25 september 2026</option>
+              <option value="2026-10-23">Fredag 23 oktober 2026</option>
+              <option value="2026-11-27">Fredag 27 november 2026</option>
+            </select></div>
+            <label class="f-consent" for="f-ok"><input id="f-ok" type="checkbox" required><span>Jag vill få en bekräftelse med Zoom-länk och information om kommande tillfällen. Läs vår <a href="https://purasu.agency/integritetspolicy">integritetspolicy</a>.</span></label>
+            <button type="submit">Säkra din plats</button>
+          </div>
+        </form>
+        <p class="f-note">Fem fält, trettio sekunder. Vi hör av oss samma dag.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pu-container foot-otr">
+  <span style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary)">Off The Record</span>
+  <span><span class="pu-label" style="margin-right: 10px">Arrangerat av</span><a href="https://purasu.agency">Purasu</a></span>
+  <span style="color: var(--text-muted)">Purasu — Integritetspolicy: <a href="https://purasu.agency/integritetspolicy">purasu.agency/integritetspolicy</a></span>
+</footer>
+
+<script>
+  /* One source of truth for the event, so the calendar entry can never drift
+     from the copy on the page. Times are UTC; 08:30 CEST = 06:30Z. */
+  var EVENT = {
+    title: 'Off The Record — Purasu',
+    start: '20260925T063000Z',
+    end:   '20260925T073000Z',
+    location: 'Zoom (länk skickas vid bekräftad anmälan)',
+    details: 'Ett virtuellt nätverkssamtal för marknadschefer. Max 12 platser, Chatham House-regler, inga säljsamtal. Arrangerat av Purasu AB. Zoom-länken kommer i bekräftelsemejlet.'
+  };
+  function gcalUrl() {
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(EVENT.title)
+      + '&dates=' + EVENT.start + '/' + EVENT.end
+      + '&details=' + encodeURIComponent(EVENT.details)
+      + '&location=' + encodeURIComponent(EVENT.location)
+      + '&ctz=Europe/Stockholm';
+  }
+  function icsUrl() {
+    var ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Purasu//Off The Record//SV',
+      'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      'UID:otr-20260925-0830@purasu.se',
+      'DTSTAMP:' + EVENT.start,
+      'DTSTART:' + EVENT.start,
+      'DTEND:' + EVENT.end,
+      'SUMMARY:' + EVENT.title,
+      'DESCRIPTION:' + EVENT.details.replace(/,/g, '\\,'),
+      'LOCATION:' + EVENT.location.replace(/,/g, '\\,'),
+      'ORGANIZER;CN=Purasu:mailto:hej@purasu.se',
+      'STATUS:CONFIRMED', 'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  }
+  /* Picking a date in the list preselects it in the form, so the later
+     sessions are real conversion paths and not decoration. */
+  [].forEach.call(document.querySelectorAll('[data-pick]'), function (a) {
+    a.addEventListener('click', function () {
+      var sel = document.getElementById('f-dt');
+      if (sel) sel.value = a.getAttribute('data-pick');
+    });
+  });
+
+  (function () {
+    var form = document.getElementById('otr-reg'), card = document.getElementById('otr-form');
+    var ENDPOINT = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/25112424/3f6d2b1f-a542-4e8d-ab8a-2affef472bfe';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var em = document.getElementById('f-em'), err = document.getElementById('f-em-err');
+      if (!em.checkValidity()) {
+        em.setAttribute('aria-invalid', 'true');
+        err.textContent = 'Skriv en giltig mejladress.';
+        em.focus();
+        return;
+      }
+      em.removeAttribute('aria-invalid'); err.textContent = '';
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Skickar…';
+      var fields = [];
+      ['firstname', 'lastname', 'email', 'company', 'jobtitle', 'otr_tillfalle'].forEach(function (n) {
+        var v = form.elements[n] && form.elements[n].value.trim();
+        if (v) fields.push({ name: n, value: v });
+      });
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: fields,
+          context: { pageUri: location.href, pageName: document.title },
+          legalConsentOptions: { consent: { consentToProcess: true, text: 'Jag godkänner att Purasu behandlar mina uppgifter.' } }
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        card.classList.add('f-done');
+        card.innerHTML = '<h3>Toppen – du är anmäld!</h3>' +
+          '<p class="pu-body" style="color: var(--text-secondary)">Håll koll på mejlen. Vi skickar en bekräftelse med Zoom-länk inom kort.</p>' +
+          '<div class="cal">' +
+            '<a href="' + gcalUrl() + '" target="_blank" rel="noopener">Lägg till i Google Calendar</a>' +
+            '<a href="' + icsUrl() + '" download="off-the-record-25-sep-2026.ics">Ladda ner .ics</a>' +
+          '</div>' +
+          '<p class="f-note">Outlook, Apple Calendar och andra läser .ics-filen.</p>';
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = 'Säkra din plats';
+        err.textContent = 'Något gick fel. Mejla hej@purasu.se och vi bokar din plats.';
+      });
+    });
+  })();
+</script>
+</body>
+</html>

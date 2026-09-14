@@ -1,0 +1,118 @@
+/* Purasu Design 3 — long-form: articles, the writing index, and case pages.
+   ---------------------------------------------------------------------------
+   NOT from the handoff. `purasu-writing.html` and `purasu-article*.html` are
+   referenced by design/MARKETING-KIT-README.md but were never delivered, and
+   tokens/marketing.css has no .article, .prose or .writing rules. This file is
+   the missing grammar, built only from tokens already in the system and reusing
+   its existing conventions verbatim where they exist:
+
+     - list markers copy .lists li::before  (mono "+", muted; clay en-dash for .out)
+     - blockquote copies the .said treatment from the Off The Record page
+     - numbers use .plate / .plate-row / .from / .to unchanged from marketing.css
+     - measure is --measure (62ch), per DESIGN-SYSTEM.md "body at 17/1.6 capped
+       to a 62-character measure"
+
+   No new colours, faces or spacing values. If the designer later ships the real
+   article pages, diff against this and replace it.
+   -------------------------------------------------------------------------- */
+
+/* ---- Article header ------------------------------------------------------ */
+.article-head { padding-top: var(--space-9); padding-bottom: var(--space-7); }
+.article-head h1 { max-width: 20ch; margin-top: var(--space-5); }
+.article-head .pu-lead { max-width: 52ch; margin-top: var(--space-5); }
+.article-meta {
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-6); padding-top: var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-mono); font-size: var(--size-label);
+  letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted);
+}
+
+/* ---- Article body -------------------------------------------------------- */
+/* One column at the system measure. Long-form gets --space-5 between paragraphs
+   rather than the --space-4 used in the tighter .prose blocks on landing pages. */
+.article-body { max-width: var(--measure); font-size: var(--size-body); line-height: var(--lh-body); }
+.article-body > * + * { margin-top: var(--space-5); }
+.article-body h2 {
+  font-family: var(--font-display); font-size: var(--size-display-3);
+  line-height: var(--lh-display); letter-spacing: var(--ls-display);
+  margin-top: var(--space-8); text-wrap: balance;
+}
+.article-body h3 {
+  font-size: var(--size-h3); line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading); font-weight: var(--weight-medium);
+  margin-top: var(--space-7);
+}
+.article-body h4 { font-size: var(--size-h4); font-weight: var(--weight-medium); margin-top: var(--space-6); }
+.article-body ul, .article-body ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.article-body li { padding-left: 20px; position: relative; }
+.article-body ul > li::before { content: "+"; position: absolute; left: 0; font-family: var(--font-mono); color: var(--text-muted); }
+.article-body ol { counter-reset: a; }
+.article-body ol > li { padding-left: 30px; counter-increment: a; }
+.article-body ol > li::before {
+  content: counter(a, decimal-leading-zero); position: absolute; left: 0;
+  font-family: var(--font-mono); font-size: var(--size-label);
+  letter-spacing: var(--ls-label); color: var(--text-muted);
+}
+.article-body blockquote { display: grid; gap: var(--space-4); margin-block: var(--space-7); max-width: 34ch; }
+.article-body blockquote p {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.1; letter-spacing: var(--ls-display); text-wrap: pretty;
+}
+.article-body blockquote cite {
+  font-style: normal; font-family: var(--font-mono); font-size: var(--size-label);
+  letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted);
+}
+.article-body img { width: 100%; height: auto; border-radius: var(--radius-lg); }
+.article-body figure { margin: var(--space-7) 0; }
+.article-body figcaption { margin-top: var(--space-3); font-size: var(--size-caption); color: var(--text-muted); }
+.article-body hr { height: 1px; background: var(--border-hairline); border: 0; margin-block: var(--space-8); }
+.article-body code {
+  font-family: var(--font-mono); font-size: 0.9em;
+  background: var(--surface-sunken); padding: 2px 6px; border-radius: var(--radius-sm);
+}
+.article-body pre {
+  font-family: var(--font-mono); font-size: var(--size-body-sm); line-height: 1.55;
+  background: var(--surface-sunken); border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md); padding: var(--space-5); overflow-x: auto;
+}
+.article-body pre code { background: none; padding: 0; }
+.article-body table { width: 100%; border-collapse: collapse; font-size: var(--size-body-sm); }
+.article-body th, .article-body td { text-align: left; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border-hairline); }
+.article-body th { font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); font-weight: var(--weight-regular); }
+
+/* ---- Writing index ------------------------------------------------------- */
+/* One hairline-separated row per post: title left, date right. The lattice
+   grammar DESIGN-SYSTEM.md asks for, rather than a wall of cards. */
+.posts { display: flex; flex-direction: column; }
+.post-row {
+  display: grid; grid-template-columns: 1fr auto; gap: var(--space-5);
+  align-items: baseline; padding-block: var(--space-6);
+  border-top: 1px solid var(--border-hairline);
+}
+.post-row:last-child { border-bottom: 1px solid var(--border-hairline); }
+.post-row a { text-decoration: none; color: inherit; }
+.post-row a:hover { color: var(--text-accent); }
+.post-title { font-family: var(--font-display); font-size: clamp(1.6rem, 2.1vw, 2.1rem); line-height: 1.1; letter-spacing: var(--ls-display); text-wrap: balance; }
+.post-excerpt { margin-top: var(--space-3); font-size: var(--size-body-sm); color: var(--text-secondary); max-width: 62ch; }
+.post-date { font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.pager { display: flex; gap: var(--space-4); align-items: center; margin-top: var(--space-8); font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.pager [aria-current] { color: var(--text-accent); }
+
+/* ---- Case page ----------------------------------------------------------- */
+.case-head { padding-top: var(--space-9); padding-bottom: var(--space-7); }
+.case-head h1 { max-width: 18ch; margin-top: var(--space-5); }
+.case-head .pu-lead { max-width: 52ch; margin-top: var(--space-5); }
+/* The client strip: who they are, in the mono voice client names are always set in. */
+.case-facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-5);
+  margin-top: var(--space-7); padding-top: var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+}
+.case-fact { display: flex; flex-direction: column; gap: var(--space-2); }
+.case-fact .v { font-family: var(--font-display); font-size: var(--size-h3); line-height: 1.1; }
+
+@media (max-width: 767px) {
+  .post-row { grid-template-columns: 1fr; gap: var(--space-3); }
+  .article-body { max-width: none; }
+}

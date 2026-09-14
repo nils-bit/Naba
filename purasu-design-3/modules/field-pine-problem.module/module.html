@@ -1,0 +1,19 @@
+{# 01 The problem — design/purasu-home-v3.html:604-618 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="field-pine">
+ <div class="pu-container" style="padding-block: var(--section-y)">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    <div class="pu-stack" style="gap: var(--space-4)">
+      {% if module.lead %}<div class="pu-lead">{{ module.lead }}</div>{% endif %}
+      {% if module.body_text %}<div class="pu-body">{{ module.body_text }}</div>{% endif %}
+      {% if module.link_text and module.link.url.href %}
+        <a class="pu-link-arrow" href="{{ module.link.url.href }}" style="align-self: flex-start"
+           {% if module.link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.link_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+ </div>
+</section>

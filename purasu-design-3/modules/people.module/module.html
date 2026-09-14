@@ -1,0 +1,68 @@
+{# 05 Who you get — design/purasu-home-v3.html:767-790.
+   The two shipped portraits fall back by position so the module renders
+   correctly before anyone opens the editor. Anyone added beyond the first two
+   picks their own photo; these placeholders are meant to be replaced. #}
+{% set portrait_fallbacks = ['../../images/portrait-nils.jpg', '../../images/portrait-matheus.jpg'] %}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+  </div>
+
+  <div class="two sec-row">
+    <div>
+      <div class="people stagger" style="margin-top: 0">
+        {% for p in module.people %}
+          {% set photo_src = p.photo.src %}
+          {% if not photo_src and loop.index0 < 2 %}
+            {% set photo_src = get_asset_url(portrait_fallbacks[loop.index0]) %}
+          {% endif %}
+          <div class="person">
+            {% if photo_src %}<img src="{{ photo_src }}" alt="{{ p.photo.alt|default(p.full_name, true) }}">{% endif %}
+            <span class="pu-h4">{{ p.full_name }}</span>
+            <span class="pu-body-sm" style="color: var(--text-secondary)">{{ p.role }}</span>
+            {% if p.link_text and p.link.url.href %}
+              <a href="{{ p.link.url.href }}" rel="noopener"
+                 {% if p.link.open_in_new_tab %}target="_blank"{% endif %}>{{ p.link_text }}</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="lists" style="border-top: 0; padding-top: 0">
+      {% if module.dont_items %}
+        <div>
+          <div class="pu-label">{{ module.dont_label }}</div>
+          <ul class="out">{% for i in module.dont_items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+      {% if module.need_items %}
+        <div>
+          <div class="pu-label">{{ module.need_label }}</div>
+          <ul>{% for i in module.need_items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if module.clients %}
+    <div class="sec-row" aria-label="Clients" style="padding-top: var(--space-6); border-top: 1px solid var(--border-hairline)">
+      {% if module.clients_label %}
+        <span class="pu-label" style="color: var(--text-muted)">{{ module.clients_label }}</span>
+      {% endif %}
+      <div class="clients-wrap"><div class="clients-row" id="clients-row">
+{%- for c in module.clients -%}
+<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.client_name }}</a>
+{%- endfor -%}
+      </div></div>
+      <div class="clients-nav">
+        <button type="button" id="clients-prev" aria-label="{{ module.clients_prev_label }}">←</button>
+        <button type="button" id="clients-next" aria-label="{{ module.clients_next_label }}">→</button>
+      </div>
+    </div>
+  {% endif %}
+</section>

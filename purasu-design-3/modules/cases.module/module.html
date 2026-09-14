@@ -1,0 +1,58 @@
+{# 04 Cases — design/purasu-home-v3.html:736-764 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+  </div>
+
+  {% if module.cases %}
+    <div class="cases sec-row stagger">
+      {% for c in module.cases %}
+        <div class="case">
+          {% if c.client %}<div class="pu-label">{{ c.client }}</div>{% endif %}
+          <div class="pu-h4">{{ c.title }}</div>
+          {% if c.body_text %}<div class="pu-body-sm">{{ c.body_text }}</div>{% endif %}
+          {% if c.outcome %}
+            <div class="case-out"><b>{{ c.outcome_label }}</b>{{ c.outcome }}</div>
+          {% endif %}
+          {% if c.from and c.to %}
+            <div class="case-n"><span class="from">{{ c.from }}</span><span class="to">{{ c.to }}</span></div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if module.show_checks %}
+    <div class="checks reveal">
+      <div>
+        {% if module.checks.label_text %}
+          <span class="pu-label" style="color: var(--text-muted)">{{ module.checks.label_text }}</span>
+        {% endif %}
+        <h3 class="offer-title" style="margin-top: var(--space-3); max-width: 24ch">{{ module.checks.title }}</h3>
+        {% if module.checks.body_text %}
+          <div class="pu-body" style="margin-top: var(--space-3); color: var(--text-secondary); max-width: 52ch">{{ module.checks.body_text }}</div>
+        {% endif %}
+        {% if module.checks.items %}
+          <ol>
+            {% for i in module.checks.items %}<li><span>{{ i.n }}</span>{{ i.text }}</li>{% endfor %}
+          </ol>
+        {% endif %}
+      </div>
+      <div class="pu-stack" style="gap: var(--space-4)">
+        {% if module.checks.aside %}<div class="pu-body">{{ module.checks.aside }}</div>{% endif %}
+        {% if module.checks.cta_text and module.checks.cta_link.url.href %}
+          <a class="pu-btn pu-btn-primary" href="{{ module.checks.cta_link.url.href }}" style="align-self: flex-start"
+             {% if module.checks.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.checks.cta_text }}</a>
+        {% endif %}
+        {% if module.checks.arrow_text and module.checks.arrow_link.url.href %}
+          <a class="pu-link-arrow" href="{{ module.checks.arrow_link.url.href }}" style="align-self: flex-start"
+             {% if module.checks.arrow_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.checks.arrow_text }}</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</section>

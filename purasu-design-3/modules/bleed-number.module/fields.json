@@ -1,0 +1,27 @@
+[
+  {
+    "type": "image",
+    "name": "image",
+    "label": "Image",
+    "help_text": "Square when full-bleed, graded to the system temperature. No people.",
+    "responsive": true,
+    "default": {
+      "src": "",
+      "alt": "An empty shelf with the marks of many objects that used to stand there, one cup remaining",
+      "loading": "lazy"
+    }
+  },
+  {
+    "type": "text",
+    "name": "number",
+    "label": "The number",
+    "help_text": "One number per page, up to 16rem. A fraction, a count or a ratio.",
+    "default": "¾"
+  },
+  {
+    "type": "richtext",
+    "name": "text",
+    "label": "Text",
+    "default": "of the contacts in the last CRM we opened hadn't been touched in two years. Nothing was deleted until the retention rule was written down and signed."
+  }
+]

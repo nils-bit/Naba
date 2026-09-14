@@ -1,0 +1,82 @@
+{# Hero — design/purasu-home-v3.html:538-594.
+   The audit object (.obj) is fixed markup. js/hero-audit.js addresses #steps li and
+   #stages li[data-out] by index to run the 11 -> 7 reduction, so the five steps
+   and the eleven stages are not fields: editing them in the page editor would
+   desynchronise the choreography. Change them here, in the module, and update
+   js/hero-audit.js in the same commit. #}
+<section class="pu-container-wide hero">
+
+  {% if module.kicker %}
+    <span class="kicker in in-up" style="--d: 250ms">{{ module.kicker }}</span>
+  {% endif %}
+
+  <h1 class="in in-up" style="--d: 300ms">{{ module.title }}</h1>
+
+  {% if module.lead %}
+    <div class="pu-lead in in-up" style="--d: 500ms">{{ module.lead }}</div>
+  {% endif %}
+
+  <div class="pu-row in in-up" style="gap: var(--space-3); --d: 700ms">
+    {% if module.cta_primary_text and module.cta_primary_link.url.href %}
+      <a class="pu-btn pu-btn-primary pu-btn-lg" href="{{ module.cta_primary_link.url.href }}"
+         {% if module.cta_primary_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.cta_primary_text }}</a>
+    {% endif %}
+    {% if module.cta_secondary_text and module.cta_secondary_link.url.href %}
+      <a class="pu-btn pu-btn-secondary pu-btn-lg" href="{{ module.cta_secondary_link.url.href }}"
+         {% if module.cta_secondary_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.cta_secondary_text }}</a>
+    {% endif %}
+  </div>
+
+  {% if module.note %}
+    <p class="pu-body-sm in in-up" style="--d: 800ms; color: var(--text-muted); margin-top: calc(var(--space-3) * -1)">{{ module.note }}</p>
+  {% endif %}
+
+  <div class="hero-track"><div class="hero-stage">
+  <div class="obj in in-scale" id="obj" style="--d: 900ms" aria-label="A CRM pipeline being reduced from eleven stages to seven">
+    <div class="obj-bar">
+      <div class="obj-dots"><i></i><i></i><i></i></div>
+      <span class="pu-label">Reduction audit · Pipeline</span>
+      <span class="pu-label" id="obj-status" style="color: var(--text-accent)">Running</span>
+    </div>
+    <div class="pane">
+      <div class="ask"><small>Brief</small>Which of these eleven pipeline stages does a seller actually use to make a decision?</div>
+      <ol class="steps" id="steps">
+        <li><i></i>Read stage history for the last four quarters</li>
+        <li><i></i>Find stages no deal has ever exited from</li>
+        <li><i></i>Find stages that are the same stage under two names</li>
+        <li><i></i>Agree removals with sales leadership</li>
+        <li><i></i>Write the rule so it can't grow back</li>
+      </ol>
+    </div>
+    <div class="pane">
+      <div class="sys-head">
+        <span class="pu-label">Deal pipeline</span>
+        <span class="sys-count"><s id="sys-from" style="display:none">11</s><span id="sys-n">11</span> <span class="pu-label" style="display:inline">stages</span></span>
+      </div>
+      <ul class="stages" id="stages">
+        <li><span>New</span><span>Keep</span></li>
+        <li data-out><span>Contacted</span><span>Never exited</span></li>
+        <li><span>Qualified</span><span>Keep</span></li>
+        <li data-out><span>Qualified — follow-up</span><span>Duplicate</span></li>
+        <li><span>Discovery</span><span>Keep</span></li>
+        <li><span>Proposal</span><span>Keep</span></li>
+        <li data-out><span>Proposal sent (old)</span><span>Duplicate</span></li>
+        <li><span>Negotiation</span><span>Keep</span></li>
+        <li data-out><span>Verbal yes</span><span>Never exited</span></li>
+        <li><span>Closed won</span><span>Keep</span></li>
+        <li><span>Closed lost</span><span>Keep</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="stat in in-scale" style="--d: 1000ms">
+    <div class="stat-card" aria-label="{{ module.stat.aria_label }}">
+      <div class="pu-label" style="color: rgba(250,249,247,0.88)">{{ module.stat.label_text }}</div>
+      <div class="stat-n">{{ module.stat.value }}<span>{{ module.stat.of }}</span></div>
+      <div class="stat-row"><span class="stat-badge">{{ module.stat.badge }}</span><span>{{ module.stat.badge_text }}</span></div>
+    </div>
+  </div>
+  {% if module.scroll_hint %}
+    <div class="scroll-hint" aria-hidden="true">{{ module.scroll_hint }}</div>
+  {% endif %}
+  </div></div>
+</section>

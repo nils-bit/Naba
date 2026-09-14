@@ -1,0 +1,9 @@
+# HubSpot CLI ignore rules. Read from the directory hs runs in, not from inside
+# the uploaded folder.
+
+# purasu-design-3/preview/ holds local fidelity-check renderings: the design's own
+# body markup pointed at the theme's built CSS, used to diff against the reference
+# before upload. They carry no templateType annotation, so HubSpot would offer them
+# to content creators as page templates, and they link ../css/… directly rather
+# than through get_asset_url, so they would render unstyled.
+purasu-design-3/preview/

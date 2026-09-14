@@ -1,0 +1,23 @@
+{# Concept — design/off-the-record.html:251-269 #}
+<section class="field-pine"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+ <div class="pu-container" style="padding-block: var(--section-y)">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="concept-grid" style="margin-top: var(--space-5)">
+    <div class="pu-stack" style="gap: var(--space-7)">
+      <h2 class="display-xl" style="max-width: 14ch">{{ module.heading }}</h2>
+      {% if module.closing %}<p class="closing">{{ module.closing }}</p>{% endif %}
+    </div>
+    <div class="prose pu-body">
+      {% if module.image.src %}
+        <div class="photo" style="margin-bottom: var(--space-6)">
+          <img src="{{ module.image.src }}" alt="{{ module.image.alt }}"
+               {% if module.image.loading %}loading="{{ module.image.loading }}"{% endif %}>
+        </div>
+      {% endif %}
+      {{ module.body_text }}
+    </div>
+  </div>
+ </div>
+</section>

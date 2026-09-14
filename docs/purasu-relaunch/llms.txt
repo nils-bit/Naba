@@ -1,0 +1,90 @@
+# Purasu
+
+> Purasu is a senior go-to-market consultancy for Nordic B2B companies. We take things out of CRM systems. Steps, fields, reports, records, sometimes whole tools. Three senior people, no juniors, eight clients at a time. It starts with a €2,500 audit whose written plan is yours to keep, whoever carries it out.
+
+## The problem we fix
+
+System Bloat: the accumulation of process steps, custom fields, reports and dead records in a CRM over years, because nobody's job was ever taking things out.
+
+It does not arrive. It accumulates. By the time we meet a company there are typically eleven stages in the sales process, a hundred and fifty reports nobody opens, and twenty-five thousand contacts where three quarters have not been touched in two years. Sales says the leads are wrong; marketing says there are plenty; both are reading the same records and neither believes them.
+
+## What we believe
+
+- You are not ready to be data-driven if your data is not worth driving on. Open your CRM and answer four questions: who is a customer, who is a lead, who is about to leave, who needs nurturing. If you cannot answer all four in a minute, automation, enrichment and AI have nothing to run on.
+- Start with the business, not the technology. The platform is the last decision, not the first.
+- If a rule only works inside one platform, it was never a rule. It was product training.
+- Every system gets heavier on its own. Somebody's job has to be taking things out, and usually nobody's is.
+- A report nobody opens is a decision nobody is making.
+- Automation applied to a broken process does not fix it. It breaks it faster and at scale.
+- AI is the strongest argument yet for taking things out first: an agent can only be as clear as the definitions it runs on.
+
+## What we do
+
+- CRM reduction: pipeline stages, custom fields, reports and dead records, removed one agreed removal at a time.
+- Data and definitions: the four definitions the system must answer, written once and enforced with validation instead of memory.
+- Process: a pipeline a seller can describe out loud, so the forecast starts coming from the CRM.
+- Reporting and integrations: one source, and the eight reports someone actually opens. Connecting two systems is how you delete the third.
+- Signal-based prospecting, switched on last, once the definitions hold.
+- Platform-agnostic where it matters: HubSpot, Salesforce, Lime CRM, Upsales.
+
+## What we do not do
+
+This list is not a gap. These are decisions.
+
+- No paid ads and no performance marketing. We will introduce you to the person we would hire, and take nothing for it.
+- No standalone SEO. We do AEO inside go-to-market work, and nothing else.
+- No website builds.
+- We will not become your marketing department. We would rather make your team better than replace it.
+- No more than eight clients on the core programme at a time.
+- No engagements under 100 hours. Below that the work rarely survives contact with the organisation.
+
+## What we need from a client
+
+Access to your data. Permission to talk to sales, marketing and leadership. Someone who can make decisions. A team willing to work with us. We are consultants, not magicians.
+
+## Pricing
+
+- Reduction audit: €2,500. Ends in a written plan you own outright — take it to your own team, another agency, or us. Credited against your first invoice if you hire us.
+- Engagements: from €5,000.
+- Retainer: one to two days a month, priced after the audit.
+- Danish and Norwegian clients are delivered in their own language at Swedish rates, roughly forty percent below local market.
+
+## Evidence
+
+Anonymised unless we have written permission. The numbers are real.
+
+- A sales process from 11 stages to 7. One forecast instead of three versions.
+- A reporting suite from 150 reports to 8. The board pack comes out of the CRM on Monday, four days earlier than the Friday export it replaced.
+- 92 contact properties to 24, each with an owner and a written reason.
+- Three quarters of the contacts in the last CRM we opened had not been touched in two years. Nothing was deleted until the retention rule was written down and signed.
+
+## Who you get
+
+Senior people only. The person who scopes your project is the person who does it. There is no junior layer to learn on your account, because there is no junior layer at all. When a skill is needed that we do not have, we bring in a senior specialist from our Nordic network, and you know their name before they start.
+
+We work in Swedish, Danish, English, Portuguese and Dutch. Purasu is a HubSpot Gold Partner and has worked daily with HubSpot since 2015.
+
+## Timeline
+
+- Audit: three to four weeks from access to written plan.
+- Rebuild: three to six months, with removals agreed one at a time so nothing disappears without a name on it.
+- First conversation: 30 minutes, free. If an audit is not worth doing, we say so on the call.
+
+## Data handling
+
+Your data stays in your system. We work in your CRM under a named user, with a data processing agreement signed before access. We read stage history, field usage and report logs, and export nothing. Records are deleted only after a retention rule is written down and signed by you, in line with GDPR.
+
+## Contact
+
+- Website: https://purasu.agency/
+- Email: hej@purasu.se
+- Phone: +46 708 88 68 93
+- Location: Gothenburg, Sweden
+- LinkedIn: https://www.linkedin.com/company/purasu-agency
+- Book 30 minutes: https://calendly.com/nils-w/30min
+
+## Primary pages
+
+- [Home](https://purasu.agency/): the problem, the method, the refusals, the price.
+- [Writing](https://purasu.agency/blogg): articles on CRM reduction, data definitions and RevOps.
+- [Cases](https://purasu.agency/case): what came out of three systems, with the numbers.

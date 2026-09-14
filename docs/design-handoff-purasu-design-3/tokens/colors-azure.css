@@ -1,0 +1,103 @@
+:root {
+  /* --- Cool neutral ramp ----------------------------------------------- */
+  /* The ground follows the accent: slate-leaning greys instead of warm paper. */
+  --n-0:   #ffffff;
+  --n-25:  #f8f9fb;
+  --n-50:  #f1f3f7;
+  --n-100: #e5e8ee;
+  --n-200: #d1d6e0;
+  --n-300: #b0b7c5;
+  --n-400: #8b93a4;
+  --n-500: #677080;
+  --n-600: #4b5261;
+  --n-700: #333947;
+  --n-800: #1e232e;
+  --n-900: #12161f;
+  --n-950: #0a0d14;
+
+  /* Azure — the primary accent. Muted steel, not a saturated UI blue. */
+  --azure-100: #dfeaf6;
+  --azure-200: #bcd4ec;
+  --azure-300: #85aed6;
+  --azure-400: #4a83bb;
+  --azure-500: #1e5f9e;
+  --azure-600: #184d82;
+  --azure-700: #133d68;
+  --azure-800: #0d2a48;
+
+  /* Ochre — the bright note, unchanged. Near-complementary to azure, so it is
+     held to the same restrictions: 300–400 on dark, 700 as text on light. */
+  --ochre-100: #fbeed2;
+  --ochre-200: #f4d99b;
+  --ochre-300: #e6b55a;
+  --ochre-400: #d19426;
+  --ochre-500: #a9741c;
+  --ochre-600: #8a5d15;
+  --ochre-700: #6a4711;
+  --ochre-800: #4a310b;
+
+  /* --- Aliases ---------------------------------------------------------- *
+   * The default theme's clay (brand accent) and pine (cool accent) both
+   * collapse into azure here. Aliasing rather than renaming means every
+   * .pu-btn-accent / .pu-badge-pine / focus ring / link inherits azure with no
+   * change to tokens/components.css.
+   * ---------------------------------------------------------------------- */
+  --clay-100: var(--azure-100);
+  --clay-200: var(--azure-200);
+  --clay-300: var(--azure-300);
+  --clay-400: var(--azure-400);
+  --clay-500: var(--azure-500);
+  --clay-600: var(--azure-600);
+  --clay-700: var(--azure-700);
+  --clay-800: var(--azure-800);
+
+  --pine-100: var(--azure-100);
+  --pine-200: var(--azure-200);
+  --pine-300: var(--azure-300);
+  --pine-400: var(--azure-400);
+  --pine-500: var(--azure-500);
+  --pine-600: var(--azure-600);
+  --pine-700: var(--azure-700);
+  --pine-800: var(--azure-800);
+
+  /* Status. Cool-leaning to sit on the slate ground. */
+  --green-500: #1f6b4a;
+  --amber-500: #a8730f;
+  --red-500:   #a32219;
+  --blue-500:  #1e5f9e;
+
+  /* --- Semantic aliases ------------------------------------------------- */
+  --surface-page:     var(--n-25);
+  --surface-raised:   var(--n-0);
+  --surface-sunken:   var(--n-50);
+  --surface-card:     var(--n-0);
+  --surface-inverse:  var(--n-950);
+  --surface-accent:   var(--azure-500);
+  --surface-accent-soft: var(--azure-100);
+  --surface-accent-2: var(--azure-500);
+  --surface-accent-2-soft: var(--azure-100);
+  --surface-accent-3: var(--ochre-400);
+  --surface-accent-3-soft: var(--ochre-100);
+  /* The deep azure field — the alternative to ink for a dark band. */
+  --surface-inverse-2: var(--azure-800);
+
+  --text-primary:   var(--n-950);
+  --text-secondary: var(--n-700);
+  --text-muted:     var(--n-500);
+  --text-inverse:   var(--n-25);
+  --text-inverse-secondary: rgba(248, 249, 251, 0.78);
+  --text-accent:    var(--azure-700);
+  --text-accent-2:  var(--azure-700);
+  --text-accent-3:  var(--ochre-700);
+  --text-link:      var(--azure-700);
+  --text-link-hover: var(--azure-800);
+
+  --border-hairline: rgba(10, 13, 20, 0.14);
+  --border-subtle:   rgba(10, 13, 20, 0.24);
+  --border-strong:   rgba(10, 13, 20, 0.46);
+  --border-inverse:  rgba(248, 249, 251, 0.28);
+  --border-focus:    var(--azure-500);
+
+  --overlay-scrim:   rgba(10, 13, 20, 0.62);
+  --overlay-protect: linear-gradient(to top, rgba(10,13,20,0.72) 0%, rgba(10,13,20,0.34) 42%, rgba(10,13,20,0) 100%);
+}

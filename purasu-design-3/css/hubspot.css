@@ -1,0 +1,73 @@
+/* Purasu Design 3 — HubSpot integration layer.
+   Not part of the design system. This file exists only to stop HubSpot's
+   drag-and-drop wrappers from imposing their own container and rhythm on top of
+   the design's. Every section module in this theme carries its own container
+   class (.pu-container, .pu-container-wide) or is deliberately full-bleed
+   (.field-pine, .bleed, .strip, .close), so the wrappers must be transparent.
+
+   Keep css/main.css a pure concatenation of the handoff's tokens; put anything
+   HubSpot-specific here. */
+
+.dnd-section,
+.dnd-section > .row-fluid,
+.dnd-column,
+.dnd-row {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+
+/* HubSpot's layout.css floats .span12 and adds a gutter margin. A single
+   full-width module per row is the shape every section here uses. */
+.dnd-section > .row-fluid > .span12 {
+  float: none;
+  width: 100%;
+  margin-left: 0;
+}
+
+/* The page editor draws placeholder chrome inside empty columns. Harmless
+   live, but it shifts the rhythm in the editor preview. */
+.dnd-section [class*="widget-span"] { min-height: 0; }
+
+body > .body-wrapper,
+.body-container-wrapper,
+.body-container { margin: 0; padding: 0; }
+
+/* ---------------------------------------------------------------------------
+   Rich-text compensation.
+
+   The design wrote sibling elements where HubSpot gives one rich-text blob:
+   the reference has three separate <p class="pu-body"> as direct children of a
+   flex .pu-stack, and <p class="pu-body-sm"> answers that .qa p selects
+   directly. A rich-text field cannot produce either shape, so the design's own
+   spacing rules stop matching. These restore exactly the values the design
+   system already specifies (main.css .pu-stack gap, .qa p) for the wrapped
+   shape. No new design decisions — same numbers, different selector.
+   -------------------------------------------------------------------------- */
+
+/* .pu-stack supplies the gap between its children; a wrapped rich text collapses
+   its paragraphs because `p { margin: 0 }`. */
+.pu-stack > .pu-body > p + p,
+.pu-stack > .pu-lead > p + p,
+.pu-stack > .pu-body-sm > p + p { margin-top: var(--space-4); }
+
+/* .qa p { margin-top: var(--space-3); max-width: 56ch } cannot match a wrapper
+   whose rich text has no block tags, which is the case for every shipped answer. */
+.qa > div > .pu-body-sm { margin-top: var(--space-3); max-width: 56ch; }
+.qa > div > .pu-body-sm > p { max-width: none; }
+.qa > div > .pu-body-sm > p + p { margin-top: var(--space-3); }
+
+/* .prose is defined in otr.css; a prose block rendered from rich text needs the
+   same paragraph rhythm wherever it appears. */
+.prose > p + p { margin-top: var(--space-4); }
+
+/* DESIGN-SYSTEM.md: "No italics anywhere. The italic axis is not loaded and `em`
+   inside display type is reset to upright, coloured accent instead." main.css
+   implements that for .pu-display-1/-2/-3, but the hero <h1> carries none of
+   those classes — the reference pages got the effect with a hand-written inline
+   style instead. An editor pressing italic in the rich-text heading would
+   otherwise get grey italics, which the system explicitly forbids. Same
+   declarations as main.css's own rule. */
+.hero h1 em,
+.hero h1 i { font-style: normal; color: var(--text-accent); }

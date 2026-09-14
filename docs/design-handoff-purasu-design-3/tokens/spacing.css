@@ -1,0 +1,33 @@
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+
+  /* Vertical rhythm between page sections. Generous is correct. */
+  --section-y: clamp(var(--space-8), 9vw, var(--space-10));
+  --section-y-tight: clamp(var(--space-7), 6vw, var(--space-9));
+
+  --radius-none: 0;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --container: 1200px;
+  --container-wide: 1440px;
+  --container-text: 720px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --grid-cols: 12;
+  --grid-gap: var(--space-5);
+
+  --border-width: 1px;
+}

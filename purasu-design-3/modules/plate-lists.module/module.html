@@ -1,0 +1,35 @@
+{# Plate + in/out lists — design/landing-template.html:83-100 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+  </div>
+  <div class="sec-row lists" style="align-items: start">
+    <div class="plate">
+      {% for r in module.rows %}
+        <div class="plate-row">
+          <span class="pu-body">{{ r.label_text }}</span>
+          <span class="from">{{ r.from }}</span>
+          <span class="to">{{ r.to }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="lists" style="gap: var(--space-6)">
+      {% if module.out_items %}
+        <div>
+          <div class="pu-label">{{ module.out_label }}</div>
+          <ul class="out">{% for i in module.out_items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+      {% if module.stays_items %}
+        <div>
+          <div class="pu-label">{{ module.stays_label }}</div>
+          <ul>{% for i in module.stays_items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

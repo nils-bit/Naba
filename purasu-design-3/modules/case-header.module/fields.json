@@ -1,0 +1,36 @@
+[
+  {
+    "type": "group", "name": "crumbs", "label": "Breadcrumbs",
+    "occurrence": { "min": 0, "max": 4, "default": 2, "sorting_label_field": "label_text" },
+    "default": [
+      { "label_text": "Cases", "link": { "url": { "href": "/cases", "type": "EXTERNAL" }, "open_in_new_tab": false } },
+      { "label_text": "Client name", "link": { "url": { "href": "", "type": "EXTERNAL" }, "open_in_new_tab": false } }
+    ],
+    "children": [
+      { "type": "text", "name": "label_text", "label": "Label", "default": "" },
+      { "type": "link", "name": "link", "label": "Link", "help_text": "Leave empty for the current page — it renders as plain text.", "supported_types": ["EXTERNAL", "CONTENT"], "default": { "url": { "href": "", "type": "EXTERNAL" }, "open_in_new_tab": false } }
+    ]
+  },
+  {
+    "type": "text", "name": "kicker", "label": "Client line",
+    "help_text": "Sector · country · size. Publish the client's name only with written permission; otherwise anonymise, the way the home page cases do.",
+    "default": "Industrial manufacturer · Sweden · 40 sellers"
+  },
+  { "type": "text", "name": "title", "label": "Heading", "help_text": "What the problem was, in the client's words where possible. Max 18 characters wide.", "default": "" },
+  { "type": "richtext", "name": "lead", "label": "Lead", "default": "" },
+  {
+    "type": "group", "name": "facts", "label": "Facts strip",
+    "help_text": "The engagement at a glance. Four fits the row on desktop.",
+    "occurrence": { "min": 0, "max": 8, "default": 4, "sorting_label_field": "label_text" },
+    "default": [
+      { "label_text": "Client", "value": "" },
+      { "label_text": "Platform", "value": "HubSpot" },
+      { "label_text": "Engagement", "value": "" },
+      { "label_text": "Duration", "value": "" }
+    ],
+    "children": [
+      { "type": "text", "name": "label_text", "label": "Label", "default": "" },
+      { "type": "text", "name": "value", "label": "Value", "default": "" }
+    ]
+  }
+]

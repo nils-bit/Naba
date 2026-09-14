@@ -1,0 +1,26 @@
+{# Footer — design/purasu-home-v3.html:829-839 #}
+<footer class="pu-container foot rule-top">
+  <div class="foot-brand">
+    <a class="pu-logo" href="{{ module.brand_link.url.href|default('/', true) }}" style="font-size: 1rem">
+      <span class="pu-mark" aria-hidden="true"></span>{{ module.brand }}
+    </a>
+    {% if module.brand_text %}
+      <div class="pu-body-sm" style="color: var(--text-secondary); max-width: 34ch">{{ module.brand_text }}</div>
+    {% endif %}
+    {% if module.legal_line %}
+      <p class="pu-body-sm" style="color: var(--text-muted)">{{ module.legal_line }}</p>
+    {% endif %}
+  </div>
+
+  {% for col in module.columns %}
+    <div class="foot-col">
+      {% if col.label_text %}<span class="pu-label">{{ col.label_text }}</span>{% endif %}
+      {% for l in col.links %}
+        {% if l.text %}
+          <a href="{{ l.link.url.href|default('#', true) }}"
+             {% if l.link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ l.text }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+</footer>

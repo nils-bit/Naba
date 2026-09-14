@@ -1,0 +1,47 @@
+[
+  {
+    "type": "group",
+    "name": "items",
+    "label": "Entries",
+    "occurrence": {
+      "min": 1,
+      "max": 24,
+      "sorting_label_field": "text",
+      "default": 8
+    },
+    "default": [
+      {
+        "text": "Stage · Verbal yes"
+      },
+      {
+        "text": "Report · Weekly pipeline v3"
+      },
+      {
+        "text": "Field · Lead source 2"
+      },
+      {
+        "text": "Workflow · Friday CSV export"
+      },
+      {
+        "text": "Field · Industry (free text)"
+      },
+      {
+        "text": "List · Q3 nurture (2021)"
+      },
+      {
+        "text": "Dashboard · Sales overview copy"
+      },
+      {
+        "text": "Contacts · 18 700 untouched 2y+"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Entry",
+        "default": ""
+      }
+    ]
+  }
+]

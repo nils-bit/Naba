@@ -1,0 +1,7 @@
+{
+  "label": "Global — Nav",
+  "help_text": "Sticky header: two floating pills and one ink CTA. Used on every Design 3 template.",
+  "is_available_for_new_content": true,
+  "global": false,
+  "content_tags": [{ "name": "HEADER", "source": "MODULE" }]
+}

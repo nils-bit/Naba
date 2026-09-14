@@ -1,0 +1,39 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": ""
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "01"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": ""
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": ""
+  },
+  {
+    "type": "richtext",
+    "name": "body_text",
+    "label": "Body",
+    "default": ""
+  },
+  {
+    "type": "boolean",
+    "name": "muted",
+    "label": "Set the body in secondary text",
+    "display": "toggle",
+    "default": true
+  }
+]

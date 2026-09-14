@@ -1,0 +1,5 @@
+{
+  "label": "Bleed — one number",
+  "help_text": "Full-bleed image carrying the page's single large number. One per page.",
+  "is_available_for_new_content": true
+}

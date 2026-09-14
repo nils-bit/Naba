@@ -1,0 +1,6 @@
+{
+  "label": "Global — Footer",
+  "help_text": "2/1/1/1 grid: brand + legal line, then link columns.",
+  "is_available_for_new_content": true,
+  "content_tags": [{ "name": "FOOTER", "source": "MODULE" }]
+}

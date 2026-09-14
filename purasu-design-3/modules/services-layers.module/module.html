@@ -1,0 +1,31 @@
+{# 02 The stack — design/purasu-home-v3.html:639-662 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+  </div>
+  <div class="layers sec-row" id="layers">
+    {% for l in module.layers %}
+      <div class="layer">
+        <div class="pu-label" style="display:flex;justify-content:space-between;gap:var(--space-3)">
+          <span>{{ l.label_text }}</span>
+          {% if l.link_text and l.link.url.href %}
+            <a href="{{ l.link.url.href }}" style="color:var(--text-muted);text-decoration:none;text-transform:none;letter-spacing:0;font-family:var(--font-sans)"
+               {% if l.link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ l.link_text }}</a>
+          {% endif %}
+        </div>
+        <div>
+          <div class="pu-h4">{{ l.quote }}</div>
+          <div class="pu-body-sm" style="margin-top: var(--space-2)">{{ l.body_text }}</div>
+        </div>
+        <div>
+          <div class="pu-label" style="color: var(--text-muted)">{{ l.out_label }}</div>
+          <div class="pu-body-sm out-p" style="margin-top: var(--space-2)">{{ l.out_body }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

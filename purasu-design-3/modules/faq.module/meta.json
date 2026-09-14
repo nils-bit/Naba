@@ -1,0 +1,5 @@
+{
+  "label": "06 — Questions",
+  "help_text": "Two-column FAQ. Emits its own FAQPage JSON-LD from these same fields, so the markup and the structured data cannot drift apart.",
+  "is_available_for_new_content": true
+}

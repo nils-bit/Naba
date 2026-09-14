@@ -1,0 +1,113 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": ""
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "05"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Kommande tillfällen"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Passar inte den 25:e?"
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "Vi håller Off The Record löpande. Anmäl dig till det tillfälle som passar, eller hör av dig så lägger vi dig på listan för nästa."
+  },
+  {
+    "type": "group",
+    "name": "dates",
+    "label": "Dates",
+    "occurrence": {
+      "min": 0,
+      "max": 12,
+      "sorting_label_field": "label",
+      "default": 3
+    },
+    "default": [
+      {
+        "value": "2026-09-25",
+        "is_next": true,
+        "next_text": "Öppen för anmälan",
+        "link_text": "Anmäl dig",
+        "label_text": "Fredag 25 september 2026"
+      },
+      {
+        "value": "2026-10-23",
+        "is_next": false,
+        "next_text": "",
+        "link_text": "Anmäl dig",
+        "label_text": "Fredag 23 oktober 2026"
+      },
+      {
+        "value": "2026-11-27",
+        "is_next": false,
+        "next_text": "",
+        "link_text": "Anmäl dig",
+        "label_text": "Fredag 27 november 2026"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Date, as written",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "value",
+        "label": "Value",
+        "help_text": "Must match the option value in the registration form's date select, e.g. 2026-10-23.",
+        "default": ""
+      },
+      {
+        "type": "boolean",
+        "name": "is_next",
+        "label": "This is the next one",
+        "display": "toggle",
+        "default": false
+      },
+      {
+        "type": "text",
+        "name": "next_text",
+        "label": "Status text",
+        "help_text": "Shown instead of the link on the next session.",
+        "default": "Öppen för anmälan"
+      },
+      {
+        "type": "text",
+        "name": "link_text",
+        "label": "Link text",
+        "default": "Anmäl dig"
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "register_anchor",
+    "label": "Registration anchor",
+    "default": "register"
+  },
+  {
+    "type": "text",
+    "name": "footnote",
+    "label": "Footnote",
+    "default": "Alla tillfällen är 08:30–09:30 på Zoom, med max 12 platser."
+  }
+]

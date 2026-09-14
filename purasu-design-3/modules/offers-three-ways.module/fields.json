@@ -1,0 +1,370 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "process"
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "03"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Three ways in"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Build it clean. Clean it out. Keep it clean."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "All three start with the same audit. Platform-agnostic where it matters: HubSpot, Salesforce, Lime, Upsales. If a rule only works in one platform, it was never a rule."
+  },
+  {
+    "type": "choice",
+    "name": "card_layout",
+    "label": "Card layout",
+    "help_text": "\"Step first\" is the home page shape: step number, title, body, price, then the lists. \"Price last\" is the landing shape: title, body, lists, price, then a button per card.",
+    "display": "select",
+    "multiple": false,
+    "choices": [
+      [
+        "step_first",
+        "Step first (home)"
+      ],
+      [
+        "price_last",
+        "Price last (landing)"
+      ]
+    ],
+    "default": "step_first"
+  },
+  {
+    "type": "boolean",
+    "name": "stagger",
+    "label": "Reveal on scroll",
+    "help_text": "Cards fade in as they scroll into view. The home page does this; the landing and campaign references do not.",
+    "display": "toggle",
+    "default": true
+  },
+  {
+    "type": "group",
+    "name": "offers",
+    "label": "Offers",
+    "occurrence": {
+      "min": 1,
+      "max": 4,
+      "sorting_label_field": "head_label",
+      "default": 3
+    },
+    "default": [
+      {
+        "head_label": "New build",
+        "head_note": "Before it fills up",
+        "featured": false,
+        "step": "01",
+        "title": "Set it up right the first time",
+        "price": "From €5,000 · after the audit",
+        "in_label": "Included",
+        "in_items": [
+          {
+            "text": "Definitions, written and enforced"
+          },
+          {
+            "text": "Pipeline and stage rules"
+          },
+          {
+            "text": "Eight reports, not a hundred"
+          }
+        ],
+        "out_label": "Switched off",
+        "out_items": [
+          {
+            "text": "Most of what the platform can do"
+          },
+          {
+            "text": "Fields nobody can define"
+          }
+        ],
+        "body_text": "You're moving onto HubSpot. We build what you need to run and nothing else, so the accumulation never starts."
+      },
+      {
+        "head_label": "Rebuild",
+        "head_note": "Most people start here",
+        "featured": true,
+        "step": "02",
+        "title": "Take out what's in the way",
+        "price": "From €5,000 · 100–300 hours · 3–6 months",
+        "in_label": "Included",
+        "in_items": [
+          {
+            "text": "Removals agreed one at a time"
+          },
+          {
+            "text": "Integrations that replace manual work"
+          },
+          {
+            "text": "Handover to your team"
+          }
+        ],
+        "out_label": "Typically removed",
+        "out_items": [
+          {
+            "text": "Stages no deal has left"
+          },
+          {
+            "text": "Reports nobody opened"
+          }
+        ],
+        "body_text": "You've had it for years and it filled up. We go through what's in there, agree what comes out, and take it out."
+      },
+      {
+        "head_label": "Retainer",
+        "head_note": "After the rebuild",
+        "featured": false,
+        "step": "03",
+        "title": "Keep it from growing back",
+        "price": "1–2 days a month · priced after the audit",
+        "in_label": "Included",
+        "in_items": [
+          {
+            "text": "Quarterly bloat check"
+          },
+          {
+            "text": "Senior on call, Slack or email"
+          },
+          {
+            "text": "New-field and report approvals"
+          }
+        ],
+        "out_label": "Not included",
+        "out_items": [
+          {
+            "text": "New projects without a new audit"
+          },
+          {
+            "text": "Anyone junior"
+          }
+        ],
+        "body_text": "A senior on call, and a quarterly check that nothing has crept back in. Every new field or report gets an owner and a reason before it exists."
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "head_label",
+        "label": "Head label",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "head_note",
+        "label": "Head note",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "head_right",
+        "label": "Head, right side",
+        "help_text": "Used by the \"price last\" layout — a duration or cadence, e.g. \"3–4 weeks\". The featured card sets it in the emphasis slot.",
+        "default": ""
+      },
+      {
+        "type": "boolean",
+        "name": "featured",
+        "label": "Featured",
+        "help_text": "The one most people buy. Exactly one per section: it takes the clay head bar.",
+        "display": "toggle",
+        "default": false
+      },
+      {
+        "type": "text",
+        "name": "step",
+        "label": "Step number",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "title",
+        "label": "Title",
+        "default": ""
+      },
+      {
+        "type": "richtext",
+        "name": "body_text",
+        "label": "Body",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "price",
+        "label": "Price",
+        "help_text": "A formatted string, not a number: it has to hold both €2,500 and 2 500 €.",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "in_label",
+        "label": "Included label",
+        "default": "Included"
+      },
+      {
+        "type": "group",
+        "name": "in_items",
+        "label": "Included",
+        "occurrence": {
+          "min": 0,
+          "max": 10,
+          "sorting_label_field": "text",
+          "default": 3
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "text",
+            "label": "Item",
+            "default": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "out_label",
+        "label": "Excluded label",
+        "default": "Switched off"
+      },
+      {
+        "type": "group",
+        "name": "out_items",
+        "label": "Excluded",
+        "help_text": "Rendered in clay with a minus. What does not come with this.",
+        "occurrence": {
+          "min": 0,
+          "max": 10,
+          "sorting_label_field": "text",
+          "default": 2
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "text",
+            "label": "Item",
+            "default": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "cta_text",
+        "label": "Button label",
+        "help_text": "Only rendered by the \"price last\" layout.",
+        "default": ""
+      },
+      {
+        "type": "link",
+        "name": "cta_link",
+        "label": "Button link",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "EMAIL_ADDRESS"
+        ],
+        "default": {
+          "url": {
+            "href": "#",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        }
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "name": "show_switch",
+    "label": "Show the switched-on panel",
+    "display": "toggle",
+    "default": true
+  },
+  {
+    "type": "group",
+    "name": "switch",
+    "label": "Switched on",
+    "visibility": {
+      "controlling_field": "show_switch",
+      "operator": "EQUAL",
+      "controlling_value_regex": "true"
+    },
+    "children": [
+      {
+        "type": "text",
+        "name": "anchor",
+        "label": "Anchor id",
+        "default": "signals"
+      },
+      {
+        "type": "text",
+        "name": "step",
+        "label": "Step label",
+        "default": "04 · Then, switched on"
+      },
+      {
+        "type": "text",
+        "name": "title",
+        "label": "Title",
+        "default": "Signal-based prospecting, once the definitions hold"
+      },
+      {
+        "type": "richtext",
+        "name": "body_text",
+        "label": "Body",
+        "default": "Job changes, funding, hiring, target accounts on your site: HubSpot's AI turns these into a daily list of who to call. It only works on definitions you trust, so it comes last. We switch it on after the reduction and remove every signal that doesn't lead to a call."
+      },
+      {
+        "type": "text",
+        "name": "list_label",
+        "label": "List label",
+        "default": "Switched on, in this order"
+      },
+      {
+        "type": "group",
+        "name": "items",
+        "label": "Order",
+        "occurrence": {
+          "min": 0,
+          "max": 8,
+          "sorting_label_field": "text",
+          "default": 3
+        },
+        "default": [
+          {
+            "text": "Definitions hold: customer, lead, leaving, nurture"
+          },
+          {
+            "text": "Signals mapped to the people who act on them"
+          },
+          {
+            "text": "A daily list of who to call, and nothing else"
+          }
+        ],
+        "children": [
+          {
+            "type": "text",
+            "name": "text",
+            "label": "Item",
+            "default": ""
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,313 @@
+/* ------------------------------------------------------------------ *
+ * Northlight component layer. Every value comes from a token.
+ * ------------------------------------------------------------------ */
+
+/* Layout ----------------------------------------------------------- */
+.pu-container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.pu-container-wide { width: 100%; max-width: var(--container-wide); margin-inline: auto; padding-inline: var(--gutter); }
+.pu-section { padding-block: var(--section-y); }
+.pu-grid { display: grid; grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr)); gap: var(--grid-gap); }
+.pu-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.pu-row { display: flex; align-items: center; gap: var(--space-3); }
+.pu-rule { height: 1px; background: var(--border-hairline); border: 0; margin: 0; }
+
+/* Type ------------------------------------------------------------- */
+.pu-display-1 { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: var(--size-display-1); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+.pu-display-2 { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: var(--size-display-2); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+.pu-display-3 { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: var(--size-display-3); line-height: 1.04; letter-spacing: var(--ls-display); }
+/* Emphasis inside display type is carried by colour, never by italics. */
+.pu-display-1 em, .pu-display-2 em, .pu-display-3 em { font-style: normal; color: var(--text-accent); }
+.pu-h1 { font-size: var(--size-h1); }
+.pu-h2 { font-size: var(--size-h2); }
+.pu-h3 { font-size: var(--size-h3); }
+.pu-h4 { font-size: var(--size-h4); }
+.pu-lead { font-size: var(--size-lead); line-height: var(--lh-lead); color: var(--text-secondary); max-width: var(--measure); letter-spacing: -0.004em; }
+.pu-body { font-size: var(--size-body); line-height: var(--lh-body); max-width: var(--measure); }
+.pu-body-sm { font-size: var(--size-body-sm); line-height: var(--lh-body); color: var(--text-secondary); }
+.pu-caption { font-size: var(--size-caption); line-height: 1.5; color: var(--text-muted); }
+.pu-label {
+  font-family: var(--font-mono);
+  font-size: var(--size-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.pu-numeral { font-family: var(--font-display); font-size: var(--size-display-2); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pu-muted { color: var(--text-secondary); }
+.pu-accent { color: var(--text-accent); }
+.pu-accent-2 { color: var(--text-accent-2); }
+.pu-accent-3 { color: var(--text-accent-3); }
+
+/* Buttons ---------------------------------------------------------- */
+.pu-btn {
+  --btn-pad-y: 12px;
+  --btn-pad-x: 22px;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: var(--size-body-sm); font-weight: var(--weight-medium);
+  letter-spacing: -0.005em; line-height: 1;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: var(--transition-control);
+}
+.pu-btn:hover { text-decoration: none; }
+.pu-btn:active { transform: scale(var(--press-scale)); }
+.pu-btn[disabled], .pu-btn.is-disabled { opacity: 0.4; pointer-events: none; }
+.pu-btn-sm { --btn-pad-y: 8px; --btn-pad-x: 16px; font-size: var(--size-caption); }
+.pu-btn-lg { --btn-pad-y: 16px; --btn-pad-x: 30px; font-size: var(--size-body); }
+.pu-btn-block { display: flex; width: 100%; }
+
+.pu-btn-primary { background: var(--n-900); color: var(--text-inverse); }
+.pu-btn-primary:hover { background: var(--n-700); color: var(--text-inverse); }
+.pu-btn-primary:active { background: var(--n-950); }
+
+.pu-btn-accent { background: var(--clay-500); color: var(--n-25); }
+.pu-btn-accent:hover { background: var(--clay-600); color: var(--n-25); }
+.pu-btn-accent:active { background: var(--clay-700); }
+
+.pu-btn-pine { background: var(--pine-500); color: var(--n-25); }
+.pu-btn-pine:hover { background: var(--pine-600); color: var(--n-25); }
+.pu-btn-pine:active { background: var(--pine-700); }
+
+.pu-btn-secondary { background: transparent; color: var(--text-primary); border-color: var(--border-subtle); }
+.pu-btn-secondary:hover { background: var(--n-50); border-color: var(--border-strong); color: var(--text-primary); }
+.pu-btn-secondary:active { background: var(--n-100); }
+
+.pu-btn-ghost { background: transparent; color: var(--text-primary); padding-inline: var(--space-3); }
+.pu-btn-ghost:hover { background: var(--n-50); color: var(--text-primary); }
+
+.pu-btn-inverse { background: var(--n-25); color: var(--n-900); }
+.pu-btn-inverse:hover { background: var(--n-100); color: var(--n-900); }
+
+.pu-btn-icon { --btn-pad-x: var(--btn-pad-y); aspect-ratio: 1; }
+
+/* A text link with a trailing arrow — the system's default tertiary action. */
+.pu-link-arrow {
+  display: inline-flex; align-items: baseline; gap: 0.45em;
+  font-size: var(--size-body-sm); font-weight: var(--weight-medium);
+  color: var(--text-primary); text-decoration: none;
+  border-bottom: 1px solid var(--border-subtle); padding-bottom: 3px;
+  transition: var(--transition-control);
+}
+.pu-link-arrow::after { content: "\2192"; transition: transform var(--dur-fast) var(--ease-glide); }
+.pu-link-arrow:hover { color: var(--text-accent); border-color: var(--clay-300); text-decoration: none; }
+.pu-link-arrow:hover::after { transform: translateX(3px); }
+
+/* Badges / tags ---------------------------------------------------- */
+.pu-badge {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 5px 10px; border-radius: var(--radius-sm);
+  font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: 0.08em;
+  text-transform: uppercase; border: 1px solid var(--border-hairline); color: var(--text-secondary);
+}
+.pu-badge-accent { background: var(--clay-100); border-color: transparent; color: var(--clay-700); }
+.pu-badge-pine { background: var(--pine-100); border-color: transparent; color: var(--pine-700); }
+.pu-badge-ochre { background: var(--ochre-100); border-color: transparent; color: var(--ochre-700); }
+.pu-badge-solid { background: var(--n-900); border-color: transparent; color: var(--text-inverse); }
+.pu-badge-outline { background: transparent; border-color: var(--border-subtle); }
+
+/* Cards ------------------------------------------------------------ */
+.pu-card {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--surface-card);
+  border: var(--border-width) solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--dur-base) var(--ease-glide), transform var(--dur-base) var(--ease-glide), border-color var(--dur-base) var(--ease-glide);
+}
+.pu-card-flat { background: transparent; border-color: transparent; padding: 0; }
+.pu-card-sunken { background: var(--surface-sunken); border-color: transparent; }
+.pu-card-inverse { background: var(--surface-inverse); border-color: transparent; color: var(--text-inverse); }
+/* Descendants that set their own color must be remapped explicitly — an
+   inherited color from the card does not beat their own declaration. */
+.pu-card-inverse .pu-label,
+.pu-card-inverse .pu-muted,
+.pu-card-inverse .pu-lead,
+.pu-card-inverse .pu-body-sm,
+.pu-card-inverse .pu-caption { color: var(--text-inverse-secondary); }
+.pu-card-interactive { cursor: pointer; }
+.pu-card-interactive:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--border-subtle); }
+.pu-card-interactive:active { transform: translateY(0) scale(var(--press-scale)); box-shadow: var(--shadow-sm); }
+.pu-elev-sm { box-shadow: var(--shadow-sm); }
+.pu-elev-md { box-shadow: var(--shadow-md); }
+.pu-elev-lg { box-shadow: var(--shadow-lg); }
+
+/* Media ------------------------------------------------------------ */
+.pu-figure { margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--n-100); position: relative; }
+.pu-figure img { width: 100%; height: 100%; object-fit: cover; }
+.pu-figure-bleed { border-radius: 0; }
+.pu-figure-caption { margin-top: var(--space-3); font-size: var(--size-caption); color: var(--text-muted); }
+.pu-figure-protect::after { content: ""; position: absolute; inset: 0; background: var(--overlay-protect); pointer-events: none; }
+.pu-figure-warm img { filter: saturate(0.94) contrast(1.09) sepia(0.05); }
+
+/* Forms ------------------------------------------------------------ */
+.pu-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.pu-field > label { font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-secondary); }
+.pu-input {
+  width: 100%; padding: 13px var(--space-4);
+  font-family: var(--font-sans); font-size: var(--size-body); color: var(--text-primary);
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-sm);
+  transition: var(--transition-control);
+}
+.pu-input::placeholder { color: var(--text-muted); }
+.pu-input:hover { border-color: var(--border-strong); }
+.pu-input:focus { outline: none; border-color: var(--clay-500); box-shadow: 0 0 0 3px var(--clay-100); }
+.pu-input[disabled] { opacity: 0.45; }
+.pu-input-invalid, .pu-input[aria-invalid="true"] { border-color: var(--red-500); }
+.pu-help { font-size: var(--size-caption); color: var(--text-muted); }
+.pu-error { font-size: var(--size-caption); color: var(--red-500); }
+
+.pu-check { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; font-size: var(--size-body-sm); }
+.pu-check input { appearance: none; margin: 0; width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-raised); transition: var(--transition-control); display: grid; place-content: center; }
+.pu-check input[type="radio"] { border-radius: var(--radius-pill); }
+.pu-check input:checked { background: var(--n-900); border-color: var(--n-900); }
+.pu-check input:checked::after { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--n-25); }
+.pu-check input[type="radio"]:checked::after { border-radius: var(--radius-pill); }
+.pu-check:hover input { border-color: var(--n-900); }
+
+.pu-switch { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; font-size: var(--size-body-sm); }
+.pu-switch-track { width: 40px; height: 24px; border-radius: var(--radius-pill); background: var(--n-200); position: relative; transition: var(--transition-control); flex: none; }
+.pu-switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: var(--radius-pill); background: var(--n-0); box-shadow: var(--shadow-xs); transition: transform var(--dur-fast) var(--ease-glide); }
+.pu-switch[data-on="true"] .pu-switch-track { background: var(--n-900); }
+.pu-switch[data-on="true"] .pu-switch-track::after { transform: translateX(16px); }
+
+.pu-seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface-sunken); border-radius: var(--radius-sm); }
+.pu-seg-opt { padding: 8px 16px; border: 0; background: transparent; border-radius: 3px; font-family: var(--font-sans); font-size: var(--size-body-sm); color: var(--text-secondary); cursor: pointer; transition: var(--transition-control); }
+.pu-seg-opt:hover { color: var(--text-primary); }
+.pu-seg-opt[aria-pressed="true"], .pu-seg-opt.is-active { background: var(--surface-raised); color: var(--text-primary); box-shadow: var(--shadow-xs); }
+
+/* Brand mark ------------------------------------------------------- *
+ * A plus is a minus with one stroke added. The horizontal stroke is the
+ * mark; the vertical stroke in clay is the one subtraction takes away.
+ * Hovering the logo removes it, so the mark states the position itself.
+ * ------------------------------------------------------------------ */
+.pu-mark { position: relative; display: inline-block; width: 0.82em; height: 0.82em; vertical-align: -0.04em; flex: none; }
+.pu-mark::before, .pu-mark::after { content: ""; position: absolute; top: 50%; left: 50%; background: currentColor; }
+.pu-mark::before { width: 100%; height: 2px; transform: translate(-50%, -50%); }
+.pu-mark::after { width: 2px; height: 100%; transform: translate(-50%, -50%); background: var(--clay-500); transition: opacity var(--dur-base) var(--ease-glide); }
+.pu-mark-minus::after { opacity: 0; }
+
+/* Played once on load: the vertical stroke leaves, waits, and returns. This is
+   the only gesture in the system that explains the name, so it must not depend
+   on the visitor finding a hover target. */
+@keyframes pu-mark-subtract {
+  0%, 8%   { opacity: 1; }
+  34%, 62% { opacity: 0; }
+  88%, 100% { opacity: 1; }
+}
+.pu-logo .pu-mark::after { animation: pu-mark-subtract 4.2s var(--ease-glide) 1.1s 1 both; }
+@media (prefers-reduced-motion: reduce) {
+  .pu-logo .pu-mark::after { animation: none; }
+}
+
+.pu-logo { display: inline-flex; align-items: center; gap: 0.46em; font-family: var(--font-sans); font-size: 1.2rem; font-weight: var(--weight-medium); letter-spacing: -0.022em; color: var(--text-primary); text-decoration: none; }
+.pu-logo:hover { color: var(--text-primary); text-decoration: none; }
+.pu-logo:hover .pu-mark::after { opacity: 0; }
+.pu-inverse .pu-logo, .pu-logo-inverse { color: var(--text-inverse); }
+.pu-inverse .pu-mark::after, .pu-logo-inverse .pu-mark::after { background: var(--clay-300); }
+
+/* Atmosphere ------------------------------------------------------- *
+ * A flat near-black field reads as an empty div; real darkness has grain.
+ * An SVG turbulence tile at very low opacity, fixed so it does not scroll
+ * with the content — the page feels like a printed surface rather than a
+ * screen fill. Cheap: one data URI, no image request, no repaint on scroll.
+ * ------------------------------------------------------------------ */
+.pu-grain::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.05; mix-blend-mode: overlay;
+  /* base64, not percent-encoded: the %23 in the filter reference reads as a
+     relative asset path to bundlers and breaks the export. */
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44NSIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWx0ZXI9InVybCgjbikiLz48L3N2Zz4=");
+}
+
+/* One orchestrated arrival ----------------------------------------- *
+ * Not scattered micro-interactions: a single staggered sequence on load,
+ * strictly for the elements above the fold. Everything below the fold is
+ * handled by scroll reveals, and reduced motion cancels all of it.
+ * ------------------------------------------------------------------ */
+@keyframes pu-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.pu-arrive > * { animation: pu-arrive var(--dur-slow) var(--ease-glide) both; }
+.pu-arrive > *:nth-child(1) { animation-delay: 0.10s; }
+.pu-arrive > *:nth-child(2) { animation-delay: 0.20s; }
+.pu-arrive > *:nth-child(3) { animation-delay: 0.34s; }
+.pu-arrive > *:nth-child(4) { animation-delay: 0.48s; }
+.pu-arrive > *:nth-child(5) { animation-delay: 0.60s; }
+@media (prefers-reduced-motion: reduce) {
+  .pu-arrive > * { animation: none; }
+}
+
+/* Section numbers in the margin ------------------------------------ *
+ * A header row puts the number on the same baseline as the rule, which is
+ * tidy and says nothing. Hung in the left margin instead, the numbers form
+ * a vertical index down the page edge and the headlines start flush.
+ * Collapses back into flow when there is no margin to hang in.
+ * ------------------------------------------------------------------ */
+.pu-hung { position: relative; }
+/* 1rem, not --size-label. This element tells the reader where they are in the
+   document; at caption size it read as a footnote, and #7c7684 at 12px measured
+   below 4.5:1 on the ink ground. --text-secondary fixes both. */
+.pu-hung > .pu-hung-no {
+  display: flex; align-items: baseline; gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-secondary);
+}
+.pu-hung > .pu-hung-no b { font-weight: var(--weight-regular); color: var(--text-accent); }
+@media (min-width: 1460px) {
+  .pu-hung > .pu-hung-no {
+    position: absolute; left: -8.5rem; top: 0.5rem; width: 7.5rem;
+    display: block; text-align: right; margin-bottom: 0;
+  }
+  .pu-hung > .pu-hung-no b { display: block; margin-bottom: 2px; }
+}
+
+/* Navigation ------------------------------------------------------- */
+.pu-nav {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-6);
+  padding: var(--space-4) var(--gutter);
+  background: color-mix(in srgb, var(--surface-page) 78%, transparent);
+  backdrop-filter: saturate(1.6) blur(18px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.pu-nav-brand { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.02em; color: var(--text-primary); text-decoration: none; }
+.pu-nav-links { display: flex; align-items: center; gap: var(--space-5); }
+.pu-nav-link { font-size: var(--size-body-sm); color: var(--text-secondary); text-decoration: none; transition: var(--transition-control); }
+.pu-nav-link:hover, .pu-nav-link[aria-current="page"] { color: var(--text-primary); text-decoration: none; }
+
+/* Table ------------------------------------------------------------ */
+.pu-table { width: 100%; border-collapse: collapse; font-size: var(--size-body-sm); }
+.pu-table th { text-align: left; font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); font-weight: var(--weight-regular); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+.pu-table td { padding: var(--space-4); border-bottom: 1px solid var(--border-hairline); }
+.pu-table tbody tr:hover { background: var(--surface-sunken); }
+.pu-table .pu-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Dialog ----------------------------------------------------------- */
+.pu-scrim[hidden] { display: none; }
+.pu-scrim { position: fixed; inset: 0; background: var(--overlay-scrim); backdrop-filter: blur(4px); display: grid; place-items: center; padding: var(--space-5); z-index: 60; }
+.pu-dialog { width: min(520px, 100%); background: var(--surface-raised); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: var(--space-7); display: flex; flex-direction: column; gap: var(--space-4); }
+.pu-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); }
+
+/* Inverse section — dark punctuation between light sections. */
+.pu-inverse { background: var(--surface-inverse); color: var(--text-inverse); }
+.pu-inverse-pine { background: var(--surface-inverse-2); }
+.pu-inverse .pu-muted,
+.pu-inverse .pu-lead,
+.pu-inverse .pu-body-sm,
+.pu-inverse .pu-caption { color: var(--text-inverse-secondary); }
+.pu-inverse .pu-label { color: rgba(251,250,248,0.5); }
+.pu-inverse a { color: var(--n-25); }
+.pu-inverse .pu-rule { background: var(--border-inverse); }
+
+/* Reveal ----------------------------------------------------------- */
+/* Visible by default — content never depends on JS. Script adds .is-armed
+   before observing, and .is-in when the element enters the viewport. */
+.pu-reveal { transition: opacity var(--dur-reveal) var(--ease-glide), transform var(--dur-reveal) var(--ease-glide); }
+.pu-reveal.is-armed { opacity: 0; transform: translateY(var(--reveal-distance)); }
+.pu-reveal.is-armed.is-in { opacity: 1; transform: none; }

@@ -1,0 +1,12 @@
+{# Prose section — design/off-the-record.html:186-195 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.body_text %}
+      <div class="prose pu-body"{% if module.muted %} style="color: var(--text-secondary)"{% endif %}>{{ module.body_text }}</div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{# Image band — design/landing-template.html:78-81, with the optional pull quote
+   from design/off-the-record.html:177-184 #}
+{% if module.image.src or (module.show_quote and module.quote.text) %}
+<section class="pu-container" style="{% if module.tight %}padding-bottom: var(--space-6);{% else %}padding-block: var(--section-y);{% endif %}{% if module.rule_top %} border-top: 1px solid var(--border-hairline);{% endif %}">
+  {% if module.image.src %}
+    <div class="band">
+      <img src="{{ module.image.src }}" alt="{{ module.image.alt }}"
+           {% if module.image.loading %}loading="{{ module.image.loading }}"{% endif %}>
+    </div>
+  {% endif %}
+  {% if module.show_quote and module.quote.text %}
+    <blockquote class="said" style="margin: var(--space-7) 0 0">
+      {{ module.quote.text }}
+      {% if module.quote.cite %}<cite>{{ module.quote.cite }}</cite>{% endif %}
+    </blockquote>
+  {% endif %}
+</section>
+{% endif %}

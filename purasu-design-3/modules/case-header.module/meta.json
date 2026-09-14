@@ -1,0 +1,5 @@
+{
+  "label": "Case — header",
+  "help_text": "Opens a case page: who the client is, what the engagement was, and the facts strip. The numbers themselves belong in the Plate module below this, which is the design system's own before → after grammar.",
+  "is_available_for_new_content": true
+}

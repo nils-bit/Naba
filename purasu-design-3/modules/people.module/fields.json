@@ -1,0 +1,291 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "people"
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "05"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Who you get"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Senior people only. Nobody gets swapped in."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "The person who scopes your project is the person who does it. We work in Swedish, Danish, English, Portuguese and Dutch. Purasu is a HubSpot Gold Partner."
+  },
+  {
+    "type": "group",
+    "name": "people",
+    "label": "People",
+    "help_text": "The shipped portraits are ceramic-bust placeholders. Replace them with real photography.",
+    "occurrence": {
+      "min": 0,
+      "max": 8,
+      "sorting_label_field": "name",
+      "default": 2
+    },
+    "default": [
+      {
+        "role": "Founder",
+        "link_text": "LinkedIn ↗",
+        "link": {
+          "url": {
+            "href": "https://www.linkedin.com/in/nilsmwirell/",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": true
+        },
+        "photo": {
+          "src": "",
+          "alt": "Nils Wirell"
+        },
+        "full_name": "Nils Wirell"
+      },
+      {
+        "role": "Senior HubSpot Specialist and Developer",
+        "link_text": "LinkedIn ↗",
+        "link": {
+          "url": {
+            "href": "https://www.linkedin.com/in/lopesmm/",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": true
+        },
+        "photo": {
+          "src": "",
+          "alt": "Matheus Lopes"
+        },
+        "full_name": "Matheus Lopes"
+      }
+    ],
+    "children": [
+      {
+        "type": "image",
+        "name": "photo",
+        "label": "Portrait",
+        "responsive": true,
+        "default": {
+          "src": "",
+          "alt": ""
+        }
+      },
+      {
+        "type": "text",
+        "name": "full_name",
+        "label": "Name",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "role",
+        "label": "Role",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "link_text",
+        "label": "Link text",
+        "default": "LinkedIn ↗"
+      },
+      {
+        "type": "link",
+        "name": "link",
+        "label": "Link",
+        "supported_types": [
+          "EXTERNAL"
+        ],
+        "default": {
+          "url": {
+            "href": "#",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": true
+        }
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "dont_label",
+    "label": "We-don't label",
+    "default": "We don't"
+  },
+  {
+    "type": "group",
+    "name": "dont_items",
+    "label": "We don't",
+    "occurrence": {
+      "min": 0,
+      "max": 10,
+      "sorting_label_field": "text",
+      "default": 4
+    },
+    "default": [
+      {
+        "text": "Paid ads or performance marketing"
+      },
+      {
+        "text": "Standalone SEO"
+      },
+      {
+        "text": "Website builds"
+      },
+      {
+        "text": "Recommend projects under 100 hours"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Item",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "need_label",
+    "label": "We-need label",
+    "default": "We need"
+  },
+  {
+    "type": "group",
+    "name": "need_items",
+    "label": "We need",
+    "occurrence": {
+      "min": 0,
+      "max": 10,
+      "sorting_label_field": "text",
+      "default": 4
+    },
+    "default": [
+      {
+        "text": "Access to your data"
+      },
+      {
+        "text": "Sales, marketing and leadership in the room"
+      },
+      {
+        "text": "Someone who can decide"
+      },
+      {
+        "text": "One of eight client slots at a time"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Item",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "clients_label",
+    "label": "Clients label",
+    "default": "Also worked with"
+  },
+  {
+    "type": "group",
+    "name": "clients",
+    "label": "Clients",
+    "help_text": "Names only, never logos, and never published without written permission.",
+    "occurrence": {
+      "min": 0,
+      "max": 40,
+      "sorting_label_field": "name",
+      "default": 11
+    },
+    "default": [
+      {
+        "url": "https://www.coastzone.dk",
+        "client_name": "CoastZone"
+      },
+      {
+        "url": "https://www.again.dk",
+        "client_name": "Again"
+      },
+      {
+        "url": "https://www.grythyttan.net",
+        "client_name": "Grythyttan"
+      },
+      {
+        "url": "https://www.stringfurniture.com",
+        "client_name": "String"
+      },
+      {
+        "url": "https://www.hikki.se",
+        "client_name": "Hikki"
+      },
+      {
+        "url": "https://www.kasthall.com",
+        "client_name": "Kasthall"
+      },
+      {
+        "url": "https://www.verified.eu",
+        "client_name": "Verified Global"
+      },
+      {
+        "url": "https://www.indivd.com",
+        "client_name": "Indivd"
+      },
+      {
+        "url": "https://www.cbre.se",
+        "client_name": "CBRE"
+      },
+      {
+        "url": "https://www.milleteknik.se",
+        "client_name": "Milleteknik"
+      },
+      {
+        "url": "https://www.vizcon.se",
+        "client_name": "Vizcon"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "client_name",
+        "label": "Name",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "url",
+        "label": "URL",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "clients_prev_label",
+    "label": "Scroll-left label",
+    "default": "Scroll clients left"
+  },
+  {
+    "type": "text",
+    "name": "clients_next_label",
+    "label": "Scroll-right label",
+    "default": "Scroll clients right"
+  }
+]

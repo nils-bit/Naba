@@ -1,0 +1,89 @@
+<!--
+  templateType: blog_listing
+  isAvailableForNewContent: true
+  label: Purasu Design 3 — Writing
+-->
+<!DOCTYPE html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>window._hsq = window._hsq || []; window._hsq.push(['doNotTrack', { track: true }]);</script>
+
+  {{ standard_header_includes }}
+
+  {% set gf_sans = theme.theme_settings.font_sans.font|default('Geist', true)|replace(' ', '+') %}
+  {% set gf_display = theme.theme_settings.font_display.font|default('Instrument Serif', true)|replace(' ', '+') %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_sans }}:wght@300;400;500;600;700&family={{ gf_display }}&family=Geist+Mono:wght@400;500&display=swap">
+
+  {{ require_css(get_asset_url('../css/main.css')) }}
+  {{ require_css(get_asset_url('../css/hubspot.css')) }}
+  {{ require_css(get_asset_url('../css/article.css')) }}
+
+  <style>
+    :root {
+      --surface-page: {{ theme.theme_settings.surface_page.color }};
+      --surface-accent: {{ theme.theme_settings.surface_accent.color }};
+      --surface-accent-2: {{ theme.theme_settings.surface_accent_2.color }};
+      --font-display: "{{ theme.theme_settings.font_display.font }}", {{ theme.theme_settings.font_display.fallback }};
+      --font-sans: "{{ theme.theme_settings.font_sans.font }}", {{ theme.theme_settings.font_sans.fallback }};
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" style="position:absolute; left:var(--gutter); top:-100px; z-index:60; padding:10px 14px; background:var(--n-950); color:var(--n-25); border-radius:9px; text-decoration:none" onfocus="this.style.top='14px'" onblur="this.style.top='-100px'">Skip to content</a>
+
+{% module "nav" path="../modules/global-nav.module", label="Nav" %}
+
+<main id="main">
+  <header class="pu-container article-head">
+    <span class="kicker">{{ blog.public_title }}</span>
+    <h1 class="display-xl">{{ blog.public_title }}</h1>
+    {% if blog.description %}<div class="pu-lead">{{ blog.description }}</div>{% endif %}
+  </header>
+
+  <div class="pu-container" style="padding-bottom: var(--section-y)">
+    <div class="posts">
+      {% for content in contents %}
+        <div class="post-row">
+          <div>
+            <a href="{{ content.absolute_url }}">
+              <div class="post-title">{{ content.name }}</div>
+            </a>
+            {% if content.post_summary %}
+              <div class="post-excerpt">{{ content.post_summary|striptags|truncate(180) }}</div>
+            {% endif %}
+          </div>
+          <div class="post-date">{{ content.publish_date_localized }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if contents.total_page_count > 1 %}
+      <nav class="pager" aria-label="Pagination">
+        {% if last_page_num %}<a href="{{ blog_page_link(last_page_num) }}">← Newer</a>{% endif %}
+        <span>Page {{ current_page_num }} of {{ contents.total_page_count }}</span>
+        {% if next_page_num %}<a href="{{ blog_page_link(next_page_num) }}">Older →</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+
+  {% dnd_area "listing_footer" label="Below the list" %}
+    {% dnd_section %}
+      {% dnd_module "close", path="../modules/close-clay.module", offset=0, width=12,
+                    wrapper="inset", kicker_number="", kicker="Where to start", section_id="" %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+</main>
+
+{% module "footer" path="../modules/global-footer.module", label="Footer" %}
+
+<script src="{{ get_asset_url('../js/site.js') }}" defer></script>
+{{ standard_footer_includes }}
+</body>
+</html>

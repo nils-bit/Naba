@@ -1,0 +1,124 @@
+[
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Senior go-to-market consultancy · Nordic B2B · HubSpot Gold Partner"
+  },
+  {
+    "type": "text",
+    "name": "title",
+    "label": "Heading",
+    "help_text": "Display type, max 16 characters wide. Keep it to one sentence.",
+    "default": "A CRM your team trusts again."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "We take out what's in the way of your CRM, one agreed removal at a time, and hand the system back to your team. It starts with a &euro;2,500 audit whose written plan is yours to keep, whoever carries it out."
+  },
+  {
+    "type": "text",
+    "name": "cta_primary_text",
+    "label": "Primary CTA label",
+    "default": "Book 30 minutes"
+  },
+  {
+    "type": "link",
+    "name": "cta_primary_link",
+    "label": "Primary CTA link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "EMAIL_ADDRESS"
+    ],
+    "default": {
+      "url": {
+        "href": "https://calendly.com/nils-w/30min",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": true
+    }
+  },
+  {
+    "type": "text",
+    "name": "cta_secondary_text",
+    "label": "Secondary CTA label",
+    "default": "See how it works"
+  },
+  {
+    "type": "link",
+    "name": "cta_secondary_link",
+    "label": "Secondary CTA link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT"
+    ],
+    "default": {
+      "url": {
+        "href": "#services",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false
+    }
+  },
+  {
+    "type": "text",
+    "name": "note",
+    "label": "Note under the buttons",
+    "default": "Free. If an audit isn't worth doing, we'll say so on the call."
+  },
+  {
+    "type": "text",
+    "name": "scroll_hint",
+    "label": "Scroll hint",
+    "help_text": "Fades once the audit has run. Shown only on screens wide enough for the scroll-driven version.",
+    "default": "Scroll to run the audit"
+  },
+  {
+    "type": "group",
+    "name": "stat",
+    "label": "Stat card",
+    "help_text": "The ink card beside the audit object. No JS touches it, so the copy is editable.",
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Label",
+        "default": "Reports opened · last quarter"
+      },
+      {
+        "type": "text",
+        "name": "value",
+        "label": "Value",
+        "default": "8"
+      },
+      {
+        "type": "text",
+        "name": "of",
+        "label": "Out of",
+        "help_text": "Rendered after the value, e.g. \" / 150\".",
+        "default": " / 150"
+      },
+      {
+        "type": "text",
+        "name": "badge",
+        "label": "Badge",
+        "default": "−142"
+      },
+      {
+        "type": "text",
+        "name": "badge_text",
+        "label": "Badge caption",
+        "default": "of the reports carried no decision"
+      },
+      {
+        "type": "text",
+        "name": "aria_label",
+        "label": "Accessible description",
+        "default": "150 reports in the CRM, 8 opened in the last quarter"
+      }
+    ]
+  }
+]

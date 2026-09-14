@@ -1,0 +1,20 @@
+{# Pine field with quotes — design/landing-template.html:47-61 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="field-pine">
+ <div class="pu-container" style="padding-block: var(--section-y)">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.lead %}<div class="pu-lead">{{ module.lead }}</div>{% endif %}
+  </div>
+  <div class="quotes sec-row">
+    {% for q in module.quotes %}
+      <div class="quote">
+        <div class="pu-h4">{{ q.quote }}</div>
+        <div class="pu-body-sm">{{ q.body_text }}</div>
+      </div>
+    {% endfor %}
+  </div>
+ </div>
+</section>

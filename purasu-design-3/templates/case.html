@@ -1,0 +1,85 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Purasu Design 3 — Case
+-->
+<!DOCTYPE html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>window._hsq = window._hsq || []; window._hsq.push(['doNotTrack', { track: true }]);</script>
+
+  {{ standard_header_includes }}
+
+  {% set gf_sans = theme.theme_settings.font_sans.font|default('Geist', true)|replace(' ', '+') %}
+  {% set gf_display = theme.theme_settings.font_display.font|default('Instrument Serif', true)|replace(' ', '+') %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_sans }}:wght@300;400;500;600;700&family={{ gf_display }}&family=Geist+Mono:wght@400;500&display=swap">
+
+  {{ require_css(get_asset_url('../css/main.css')) }}
+  {{ require_css(get_asset_url('../css/hubspot.css')) }}
+  {{ require_css(get_asset_url('../css/article.css')) }}
+
+  <style>
+    :root {
+      --surface-page: {{ theme.theme_settings.surface_page.color }};
+      --surface-accent: {{ theme.theme_settings.surface_accent.color }};
+      --surface-accent-2: {{ theme.theme_settings.surface_accent_2.color }};
+      --font-display: "{{ theme.theme_settings.font_display.font }}", {{ theme.theme_settings.font_display.fallback }};
+      --font-sans: "{{ theme.theme_settings.font_sans.font }}", {{ theme.theme_settings.font_sans.fallback }};
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" style="position:absolute; left:var(--gutter); top:-100px; z-index:60; padding:10px 14px; background:var(--n-950); color:var(--n-25); border-radius:9px; text-decoration:none" onfocus="this.style.top='14px'" onblur="this.style.top='-100px'">Skip to content</a>
+
+{% module "nav" path="../modules/global-nav.module", label="Nav" %}
+
+<main id="main">
+  {% module "case_header" path="../modules/case-header.module", label="Case header" %}
+
+  {% dnd_area "main_content" label="Page" %}
+
+    {# The numbers. .plate / .plate-row / .from / .to is the system's own
+       before -> after grammar, unchanged from marketing.css — which is exactly
+       what a case page is for. #}
+    {% dnd_section %}
+      {% dnd_module "plate_lists", path="../modules/plate-lists.module", offset=0, width=12,
+                    kicker_number="01", kicker="What came out",
+                    heading="What we took out, and what it gave back.",
+                    lead="Anonymised where we do not have written permission. The numbers are real." %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "prose_section", path="../modules/prose-section.module", offset=0, width=12,
+                    kicker_number="02", kicker="How it went",
+                    heading="" %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "image_band", path="../modules/image-band.module", offset=0, width=12,
+                    show_quote=true %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "close", path="../modules/close-clay.module", offset=0, width=12,
+                    wrapper="inset", kicker_number="03", kicker="Where to start", section_id="" %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+
+{% module "footer" path="../modules/global-footer.module", label="Footer" %}
+
+<script src="{{ get_asset_url('../js/site.js') }}" defer></script>
+{{ standard_footer_includes }}
+</body>
+</html>

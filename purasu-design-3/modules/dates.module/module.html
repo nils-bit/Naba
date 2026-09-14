@@ -1,0 +1,27 @@
+{# Upcoming dates — design/off-the-record.html:236-249.
+   data-pick is read by js/otr.js, which preselects the matching option in the
+   registration form's select. #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+  </div>
+  <ul class="dates sec-row" style="margin-top: var(--space-6)">
+    {% for d in module.dates %}
+      <li{% if d.is_next %} class="is-next"{% endif %}>
+        <span>{{ d.label_text }}</span>
+        {% if d.is_next %}
+          <em>{{ d.next_text }}</em>
+        {% else %}
+          <a href="#{{ module.register_anchor }}" data-pick="{{ d.value }}">{{ d.link_text }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% if module.footnote %}
+    <p class="pu-caption" style="margin-top: var(--space-5)">{{ module.footnote }}</p>
+  {% endif %}
+</section>

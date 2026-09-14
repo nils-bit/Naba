@@ -1,0 +1,135 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Purasu Design 3 — Landing
+-->
+<!DOCTYPE html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {# Cookieless analytics: the doNotTrack push must run before HubSpot injects
+     its tracking loader in standard_header_includes. #}
+  <script>window._hsq = window._hsq || []; window._hsq.push(['doNotTrack', { track: true }]);</script>
+
+  {{ standard_header_includes }}
+
+  {% set gf_sans = theme.theme_settings.font_sans.font|default('Geist', true)|replace(' ', '+') %}
+  {% set gf_display = theme.theme_settings.font_display.font|default('Instrument Serif', true)|replace(' ', '+') %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_sans }}:wght@300;400;500;600;700&family={{ gf_display }}&family=Geist+Mono:wght@400;500&display=swap">
+
+  {# No page CSS of its own: every class on this template comes from the design
+     system in main.css, which is the point of the landing skeleton — a new page
+     inherits the grammar and adds nothing.
+     otr.css is loaded too because landing-hero can render the .byline / .seats
+     row, and those two classes are defined only there. Cheaper than splitting
+     otr.css, and the unused rules are scoped to classes this page won't emit. #}
+  {{ require_css(get_asset_url('../css/main.css')) }}
+  {{ require_css(get_asset_url('../css/hubspot.css')) }}
+  {{ require_css(get_asset_url('../css/otr.css')) }}
+
+  <style>
+    :root {
+      --surface-page: {{ theme.theme_settings.surface_page.color }};
+      --surface-accent: {{ theme.theme_settings.surface_accent.color }};
+      --surface-accent-2: {{ theme.theme_settings.surface_accent_2.color }};
+      --font-display: "{{ theme.theme_settings.font_display.font }}", {{ theme.theme_settings.font_display.fallback }};
+      --font-sans: "{{ theme.theme_settings.font_sans.font }}", {{ theme.theme_settings.font_sans.fallback }};
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" style="position:absolute; left:var(--gutter); top:-100px; z-index:60; padding:10px 14px; background:var(--n-950); color:var(--n-25); border-radius:9px; text-decoration:none" onfocus="this.style.top='14px'" onblur="this.style.top='-100px'">Skip to content</a>
+
+{% module "nav" path="../modules/global-nav.module", label="Nav" %}
+
+<main id="main">
+  {% dnd_area "main_content" label="Page" %}
+
+    {% dnd_section %}
+      {% dnd_module "landing_hero", path="../modules/landing-hero.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "quotes_pine", path="../modules/quotes-pine.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "steps", path="../modules/steps.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "image_band", path="../modules/image-band.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "plate_lists", path="../modules/plate-lists.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "offers_three_ways", path="../modules/offers-three-ways.module", offset=0, width=12,
+                    card_layout="price_last", section_id="pricing", kicker_number="04",
+                    kicker="Three ways in", heading="Start small. Stop when it is done.",
+                    show_switch=false, stagger=false,
+                    lead="One sentence on how the three relate to each other.",
+                    offers=[{"head_label": "01", "head_note": "Audit", "head_right": "3–4 weeks",
+                             "title": "Name of the first offer",
+                             "body_text": "What it is, what it ends in, who owns the result.",
+                             "in_label": "You get",
+                             "in_items": [{"text": "Deliverable"}, {"text": "Deliverable"}],
+                             "price": "€2,500 fixed", "cta_text": "Book the audit",
+                             "cta_link": {"url": {"href": "#", "type": "EXTERNAL"}, "open_in_new_tab": false}},
+                            {"head_label": "02", "head_note": "Rebuild", "head_right": "Most common",
+                             "featured": true, "title": "Name of the featured offer",
+                             "body_text": "What it is, what it ends in, who owns the result.",
+                             "in_label": "You get",
+                             "in_items": [{"text": "Deliverable"}, {"text": "Deliverable"}, {"text": "Deliverable"}],
+                             "price": "From the audit plan", "cta_text": "Book 30 minutes",
+                             "cta_link": {"url": {"href": "#", "type": "EXTERNAL"}, "open_in_new_tab": false}},
+                            {"head_label": "03", "head_note": "Retainer", "head_right": "Monthly",
+                             "title": "Name of the third offer",
+                             "body_text": "What it is, what it ends in, who owns the result.",
+                             "in_label": "You get",
+                             "in_items": [{"text": "Deliverable"}, {"text": "Deliverable"}],
+                             "price": "Quoted after the rebuild", "cta_text": "Ask about it",
+                             "cta_link": {"url": {"href": "#", "type": "EXTERNAL"}, "open_in_new_tab": false}}] %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "faq", path="../modules/faq.module", offset=0, width=12,
+                    kicker_number="05", emit_schema=false, stagger=false,
+                    section_id="questions", heading="", lead="",
+                    questions=[{"q": "A question a buyer actually asks?", "a": "An answer that names the subject and the number and needs no neighbour."},
+                               {"q": "A second question?", "a": "An answer that names the subject and the number and needs no neighbour."},
+                               {"q": "A third question?", "a": "An answer that names the subject and the number and needs no neighbour."},
+                               {"q": "A fourth question?", "a": "An answer that names the subject and the number and needs no neighbour."}] %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module "close_clay", path="../modules/close-clay.module", offset=0, width=12,
+                    wrapper="inset", kicker_number="06", section_id="",
+                    kicker="Where to start",
+                    title="One sentence that says what happens next.",
+                    lead="Price, duration, what you leave with.",
+                    terms="",
+                    cta_text="Book 30 minutes",
+                    arrow_text="Pricing and terms",
+                    arrow_link={"url": {"href": "#pricing", "type": "EXTERNAL"}, "open_in_new_tab": false} %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+
+{% module "footer" path="../modules/global-footer.module", label="Footer" %}
+
+<script src="{{ get_asset_url('../js/site.js') }}" defer></script>
+{{ standard_footer_includes }}
+</body>
+</html>

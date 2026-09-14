@@ -1,0 +1,177 @@
+<!-- @dsCard group="Marketing site" viewport="1280x820" subtitle="Blank landing page on the v3 grammar — styles.css only, no page CSS" name="Landing — starting point" -->
+<!-- @startingPoint section="Marketing site" subtitle="New landing page on Purasu Design 3: nav, split hero, pine field, steps, plate, offers, FAQ, clay close" viewport="1280x900" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing — Purasu</title>
+<meta name="description" content="Replace with a one-sentence answer to the question this page exists for.">
+<link rel="stylesheet" href="../../styles.css">
+<style>body { background: var(--surface-page); }</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="pu-logo" href="purasu-home-v3.html"><span class="pu-mark" aria-hidden="true"></span>Purasu</a>
+  <nav class="pill nav-links" id="nav-links">
+    <a href="purasu-home-v3.html#services">What we do</a>
+    <a href="purasu-home-v3.html#process">Three ways in</a>
+    <a href="purasu-home-v3.html#cases">Cases</a>
+    <a href="purasu-writing.html">Writing</a>
+    <a href="purasu-home-v3.html#pricing">Pricing</a>
+  </nav>
+  <div class="pill nav-act">
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <a href="https://calendly.com/nils-w/30min" target="_blank" rel="noopener">Book 30 minutes</a>
+  </div>
+</header>
+
+<main>
+<!-- Hero: 7/5 split. h1 max 14ch, lead max 40ch. One primary, one secondary. -->
+<section class="pu-container hero">
+  <div>
+    <div class="crumbs"><a href="purasu-home-v3.html">Home</a><span>/</span><span style="color: var(--text-secondary)">Page name</span></div>
+    <h1>Headline. Three to eight words.</h1>
+  </div>
+  <div class="pu-stack" style="gap: var(--space-5)">
+    <p class="pu-lead">One sentence, under 28 words, naming the symptom the reader has rather than the service you sell.</p>
+    <div class="pu-row" style="gap: var(--space-3)">
+      <a class="pu-btn pu-btn-primary" href="https://calendly.com/nils-w/30min" target="_blank" rel="noopener">Book 30 minutes</a>
+      <a class="pu-btn pu-btn-secondary" href="#what">What comes out</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 Pine field: three quotes. The one dark band on the page besides the close. -->
+<section class="field-pine">
+ <div class="pu-container" style="padding-block: var(--section-y)">
+  <span class="kicker"><b>01</b>What we hear</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Three sentences we hear in the first meeting.</h2>
+    <p class="pu-lead">One sentence on what those three have in common.</p>
+  </div>
+  <div class="quotes sec-row">
+    <div class="quote"><div class="pu-h4">“A quoted sentence, as said.”</div><p class="pu-body-sm">Two sentences on the mechanism behind it. Then stop.</p></div>
+    <div class="quote"><div class="pu-h4">“A second quoted sentence.”</div><p class="pu-body-sm">Two sentences on the mechanism behind it. Then stop.</p></div>
+    <div class="quote"><div class="pu-h4">“A third quoted sentence.”</div><p class="pu-body-sm">Two sentences on the mechanism behind it. Then stop.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 02 Steps: four, numbered, rule on top. -->
+<section id="what" class="pu-container sec">
+  <span class="kicker"><b>02</b>What we do</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Four verbs. That is the whole method.</h2>
+    <p class="pu-body" style="color: var(--text-secondary)">Two sentences on how the work is done and who is in the room when it is.</p>
+  </div>
+  <div class="steps sec-row">
+    <div class="step"><span class="n">01</span><div class="pu-h4">Read</div><p class="pu-body-sm">What the step looks at and what it produces.</p></div>
+    <div class="step"><span class="n">02</span><div class="pu-h4">Agree</div><p class="pu-body-sm">What the step looks at and what it produces.</p></div>
+    <div class="step"><span class="n">03</span><div class="pu-h4">Remove</div><p class="pu-body-sm">What the step looks at and what it produces.</p></div>
+    <div class="step"><span class="n">04</span><div class="pu-h4">Write the rule</div><p class="pu-body-sm">What the step looks at and what it produces.</p></div>
+  </div>
+</section>
+
+<!-- Image band: 21:9, warm-linen still life from assets/svc-*.png. -->
+<section class="pu-container" style="padding-block: var(--section-y); border-top: 1px solid var(--border-hairline)">
+  <div class="band"><img src="../../assets/svc-reporting.png" alt="A stack of printed reports on a linen ground" loading="lazy"></div>
+</section>
+
+<!-- 03 Plate + in/out lists: the before→after grammar. Numbers or cut. -->
+<section class="pu-container sec">
+  <span class="kicker"><b>03</b>What comes out</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Numbers from the work, not from a claim.</h2>
+    <p class="pu-body" style="color: var(--text-secondary)">Say where the numbers come from. Anonymised is fine; invented is not.</p>
+  </div>
+  <div class="sec-row lists" style="align-items: start">
+    <div class="plate">
+      <div class="plate-row"><span class="pu-body">Thing counted</span><span class="from">11</span><span class="to">7</span></div>
+      <div class="plate-row"><span class="pu-body">Thing counted</span><span class="from">150</span><span class="to">8</span></div>
+      <div class="plate-row"><span class="pu-body">Thing counted</span><span class="from">92</span><span class="to">24</span></div>
+    </div>
+    <div class="lists" style="gap: var(--space-6)">
+      <div><div class="pu-label">Comes out</div><ul class="out"><li>An item that leaves</li><li>An item that leaves</li><li>An item that leaves</li></ul></div>
+      <div><div class="pu-label">Stays, with an owner</div><ul><li>An item that stays</li><li>An item that stays</li><li>An item that stays</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Offers: three cards, the middle one featured. -->
+<section class="pu-container sec" id="pricing">
+  <span class="kicker"><b>04</b>Three ways in</span>
+  <div class="sec-head">
+    <h2 class="display-xl">Start small. Stop when it is done.</h2>
+    <p class="pu-body" style="color: var(--text-secondary)">One sentence on how the three relate to each other.</p>
+  </div>
+  <div class="offers sec-row">
+    <div class="offer">
+      <div class="offer-head"><span>01 <small>Audit</small></span><span>3–4 weeks</span></div>
+      <div class="offer-title">Name of the first offer</div>
+      <p class="pu-body">What it is, what it ends in, who owns the result.</p>
+      <div class="lists"><div><div class="pu-label">You get</div><ul><li>Deliverable</li><li>Deliverable</li></ul></div></div>
+      <div class="offer-price">€2,500 fixed</div>
+      <a class="pu-btn pu-btn-secondary" href="#">Book the audit</a>
+    </div>
+    <div class="offer featured">
+      <div class="offer-head clay"><span>02 <small>Rebuild</small></span><em>Most common</em></div>
+      <div class="offer-title">Name of the featured offer</div>
+      <p class="pu-body">What it is, what it ends in, who owns the result.</p>
+      <div class="lists"><div><div class="pu-label">You get</div><ul><li>Deliverable</li><li>Deliverable</li><li>Deliverable</li></ul></div></div>
+      <div class="offer-price">From the audit plan</div>
+      <a class="pu-btn pu-btn-accent" href="#">Book 30 minutes</a>
+    </div>
+    <div class="offer">
+      <div class="offer-head"><span>03 <small>Retainer</small></span><span>Monthly</span></div>
+      <div class="offer-title">Name of the third offer</div>
+      <p class="pu-body">What it is, what it ends in, who owns the result.</p>
+      <div class="lists"><div><div class="pu-label">You get</div><ul><li>Deliverable</li><li>Deliverable</li></ul></div></div>
+      <div class="offer-price">Quoted after the rebuild</div>
+      <a class="pu-btn pu-btn-secondary" href="#">Ask about it</a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 FAQ: self-contained answers, quotable out of context. -->
+<section class="pu-container sec" id="questions">
+  <span class="kicker"><b>05</b>Questions</span>
+  <div class="qa sec-row">
+    <div><h3 class="pu-h4">A question a buyer actually asks?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">An answer that names the subject and the number and needs no neighbour.</p></div>
+    <div><h3 class="pu-h4">A second question?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">An answer that names the subject and the number and needs no neighbour.</p></div>
+    <div><h3 class="pu-h4">A third question?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">An answer that names the subject and the number and needs no neighbour.</p></div>
+    <div><h3 class="pu-h4">A fourth question?</h3><p class="pu-body-sm" style="color: var(--text-secondary)">An answer that names the subject and the number and needs no neighbour.</p></div>
+  </div>
+</section>
+
+<!-- Close: clay field, ink button, one arrow link. -->
+<section class="pu-container" style="padding-block: var(--section-y)">
+  <div class="close">
+    <span class="kicker"><b>06</b>Where to start</span>
+    <h2 class="display-xl" style="max-width: 22ch">One sentence that says what happens next.</h2>
+    <p class="pu-lead" style="max-width: 48ch">Price, duration, what you leave with.</p>
+    <div class="pu-row" style="gap: var(--space-4); align-items: center; flex-wrap: wrap; justify-content: center">
+      <a class="pu-btn pu-btn-accent pu-btn-lg" href="https://calendly.com/nils-w/30min" target="_blank" rel="noopener">Book 30 minutes</a>
+      <a class="pu-link-arrow" href="purasu-home-v3.html#pricing">Pricing and terms</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pu-container foot">
+  <div class="foot-brand">
+    <a class="pu-logo" href="purasu-home-v3.html" style="font-size: 1rem"><span class="pu-mark" aria-hidden="true"></span>Purasu</a>
+    <p class="pu-body-sm" style="color: var(--text-muted)">Purasu AB · 554339-5447 · Gothenburg · © 2026</p>
+  </div>
+  <div class="foot-col"><span class="pu-label">Services</span><a href="purasu-service-crm.html">HubSpot &amp; CRM</a><a href="purasu-service-data.html">Data &amp; definitions</a><a href="purasu-service-reporting.html">Reporting &amp; integrations</a><a href="purasu-service-signals.html">Signal-based prospecting</a><a href="purasu-service-retainer.html">Retainer</a></div>
+  <div class="foot-col"><span class="pu-label">Contact</span><a href="mailto:hej@purasu.se">hej@purasu.se</a><a href="tel:+46708886893">+46 708 88 68 93</a><a href="https://www.linkedin.com/company/purasu-agency" rel="me">LinkedIn</a></div>
+  <div class="foot-col"><span class="pu-label">Legal</span><a href="purasu-privacy.html">Privacy policy</a><a href="purasu-audit-terms.html">Audit terms</a></div>
+</footer>
+
+<script>
+  const menu = document.getElementById('menu-btn'), nav = document.querySelector('.nav');
+  menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); menu.textContent = open ? 'Close' : 'Menu'; });
+</script>
+</body>
+</html>

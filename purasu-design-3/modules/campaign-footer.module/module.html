@@ -1,0 +1,10 @@
+{# Campaign footer — design/off-the-record.html:339-343 #}
+<footer class="pu-container foot-otr">
+  <span style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary)">{{ module.title }}</span>
+  <span>
+    <span class="pu-label" style="margin-right: 10px">{{ module.by_label }}</span>
+    <a href="{{ module.by_link.url.href|default('/', true) }}"
+       {% if module.by_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.by_name }}</a>
+  </span>
+  <span style="color: var(--text-muted)">{{ module.legal }}</span>
+</footer>

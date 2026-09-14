@@ -1,0 +1,322 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "register"
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "09"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Anmälan"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Säkra din plats"
+  },
+  {
+    "type": "text",
+    "name": "seats",
+    "label": "Seats line",
+    "default": "Max 12 platser, först till kvarn"
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "Fredag 25 september 2026, 08:30–09:30 på Zoom."
+  },
+  {
+    "type": "richtext",
+    "name": "terms",
+    "label": "Terms line",
+    "default": "Vi säljer aldrig dina uppgifter. Direkt efter anmälan får du kalenderinbjudan här på sidan, och Zoom-länken i bekräftelsemejlet. Läs vår integritetspolicy på <a href=\"/integritetspolicy\">purasu.agency/integritetspolicy</a>"
+  },
+  {
+    "type": "group",
+    "name": "form",
+    "label": "Form",
+    "children": [
+      {
+        "type": "text",
+        "name": "heading",
+        "label": "Form heading",
+        "default": "Anmäl dig"
+      },
+      {
+        "type": "text",
+        "name": "submit",
+        "label": "Submit label",
+        "default": "Säkra din plats"
+      },
+      {
+        "type": "text",
+        "name": "submitting",
+        "label": "Submitting label",
+        "default": "Skickar…"
+      },
+      {
+        "type": "text",
+        "name": "note",
+        "label": "Note under the form",
+        "default": "Fem fält, trettio sekunder. Vi hör av oss samma dag."
+      },
+      {
+        "type": "text",
+        "name": "l_firstname",
+        "label": "First name",
+        "default": "Förnamn"
+      },
+      {
+        "type": "text",
+        "name": "l_lastname",
+        "label": "Last name",
+        "default": "Efternamn"
+      },
+      {
+        "type": "text",
+        "name": "l_email",
+        "label": "Email",
+        "default": "Jobbmejl"
+      },
+      {
+        "type": "text",
+        "name": "ph_email",
+        "label": "Email placeholder",
+        "default": "namn@foretag.se"
+      },
+      {
+        "type": "text",
+        "name": "err_email",
+        "label": "Email error",
+        "default": "Skriv en giltig mejladress."
+      },
+      {
+        "type": "text",
+        "name": "l_company",
+        "label": "Company",
+        "default": "Företag"
+      },
+      {
+        "type": "text",
+        "name": "l_jobtitle",
+        "label": "Job title",
+        "default": "Titel"
+      },
+      {
+        "type": "text",
+        "name": "ph_jobtitle",
+        "label": "Job title placeholder",
+        "default": "CMO"
+      },
+      {
+        "type": "text",
+        "name": "l_date",
+        "label": "Date select",
+        "default": "Vilket tillfälle?"
+      },
+      {
+        "type": "richtext",
+        "name": "consent",
+        "label": "Consent text",
+        "default": "Jag vill få en bekräftelse med Zoom-länk och information om kommande tillfällen. Läs vår <a href=\"/integritetspolicy\">integritetspolicy</a>."
+      },
+      {
+        "type": "text",
+        "name": "consent_record",
+        "label": "Consent text recorded in HubSpot",
+        "help_text": "Stored with the submission as the processing consent. Keep it in sync with the checkbox text above.",
+        "default": "Jag godkänner att Purasu behandlar mina uppgifter."
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "dates",
+    "label": "Date options",
+    "help_text": "Values must match the Upcoming dates module, so a click there preselects the right option here.",
+    "occurrence": {
+      "min": 1,
+      "max": 12,
+      "sorting_label_field": "label",
+      "default": 3
+    },
+    "default": [
+      {
+        "value": "2026-09-25",
+        "label_text": "Fredag 25 september 2026"
+      },
+      {
+        "value": "2026-10-23",
+        "label_text": "Fredag 23 oktober 2026"
+      },
+      {
+        "value": "2026-11-27",
+        "label_text": "Fredag 27 november 2026"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Label",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "value",
+        "label": "Value",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "hubspot",
+    "label": "HubSpot form",
+    "help_text": "The submission goes straight to the Forms API, which keeps the design's own styling instead of HubSpot's rendered markup and still creates the contact.",
+    "children": [
+      {
+        "type": "text",
+        "name": "portal_id",
+        "label": "Portal ID",
+        "default": "25112424"
+      },
+      {
+        "type": "text",
+        "name": "form_guid",
+        "label": "Form GUID",
+        "default": "3f6d2b1f-a542-4e8d-ab8a-2affef472bfe"
+      },
+      {
+        "type": "text",
+        "name": "region",
+        "label": "API region",
+        "help_text": "eu1 for EU-hosted portals, na1 otherwise.",
+        "default": "eu1"
+      },
+      {
+        "type": "text",
+        "name": "date_property",
+        "label": "Date property name",
+        "help_text": "The HubSpot contact property the chosen session is written to.",
+        "default": "otr_tillfalle"
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "success",
+    "label": "After submitting",
+    "children": [
+      {
+        "type": "text",
+        "name": "heading",
+        "label": "Heading",
+        "default": "Toppen – du är anmäld!"
+      },
+      {
+        "type": "richtext",
+        "name": "body_text",
+        "label": "Body",
+        "default": "Håll koll på mejlen. Vi skickar en bekräftelse med Zoom-länk inom kort."
+      },
+      {
+        "type": "text",
+        "name": "gcal",
+        "label": "Google Calendar link",
+        "default": "Lägg till i Google Calendar"
+      },
+      {
+        "type": "text",
+        "name": "ics",
+        "label": "ICS link",
+        "default": "Ladda ner .ics"
+      },
+      {
+        "type": "text",
+        "name": "ics_filename",
+        "label": "ICS filename",
+        "default": "off-the-record-25-sep-2026.ics"
+      },
+      {
+        "type": "text",
+        "name": "note",
+        "label": "Note",
+        "default": "Outlook, Apple Calendar och andra läser .ics-filen."
+      },
+      {
+        "type": "text",
+        "name": "error",
+        "label": "Error message",
+        "default": "Något gick fel. Mejla hej@purasu.se och vi bokar din plats."
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "event",
+    "label": "Calendar entry",
+    "help_text": "One source of truth for the calendar entry, so it can never drift from the copy on the page. Times are UTC: 08:30 Europe/Stockholm in summer is 06:30Z, in winter 07:30Z.",
+    "children": [
+      {
+        "type": "text",
+        "name": "title",
+        "label": "Title",
+        "default": "Off The Record — Purasu"
+      },
+      {
+        "type": "text",
+        "name": "start",
+        "label": "Start (UTC)",
+        "help_text": "Format: 20260925T063000Z",
+        "default": "20260925T063000Z"
+      },
+      {
+        "type": "text",
+        "name": "end",
+        "label": "End (UTC)",
+        "default": "20260925T073000Z"
+      },
+      {
+        "type": "text",
+        "name": "timezone",
+        "label": "Display timezone",
+        "default": "Europe/Stockholm"
+      },
+      {
+        "type": "text",
+        "name": "location",
+        "label": "Location",
+        "default": "Zoom (länk skickas vid bekräftad anmälan)"
+      },
+      {
+        "type": "text",
+        "name": "uid",
+        "label": "Calendar UID",
+        "default": "otr-20260925-0830@purasu.se"
+      },
+      {
+        "type": "text",
+        "name": "organizer",
+        "label": "Organizer email",
+        "default": "hej@purasu.se"
+      },
+      {
+        "type": "text",
+        "name": "details",
+        "label": "Details",
+        "default": "Ett virtuellt nätverkssamtal för marknadschefer. Max 12 platser, Chatham House-regler, inga säljsamtal. Arrangerat av Purasu AB. Zoom-länken kommer i bekräftelsemejlet."
+      }
+    ]
+  }
+]

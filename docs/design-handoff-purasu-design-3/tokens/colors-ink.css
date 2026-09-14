@@ -1,0 +1,94 @@
+:root {
+  /* --- Ramp, inverted ---------------------------------------------------- *
+   * On a deep ground the ramp runs the other way: n-0 is the darkest field
+   * and n-950 is the brightest type. Every semantic alias in the component
+   * layer therefore keeps working untouched.
+   * --------------------------------------------------------------------- */
+  --n-0:   #08070a;
+  --n-25:  #0b0a0d;
+  --n-50:  #121116;
+  --n-100: #1a181f;
+  --n-200: #26232c;
+  --n-300: #38343e;
+  --n-400: #55505c;
+  --n-500: #7c7684;
+  --n-600: #a39daa;
+  --n-700: #c4bfc9;
+  --n-800: #ded9e1;
+  --n-900: #efecf1;
+  --n-950: #fbfafc;
+
+  /* Clay, lifted. On a dark ground the 500 step sinks; 400 carries. */
+  --clay-100: #2a1510;
+  --clay-200: #40201a;
+  --clay-300: #6b3125;
+  --clay-400: #a8503a;
+  --clay-500: #c96a4e;
+  --clay-600: #dd8b6d;
+  --clay-700: #eda98f;
+  --clay-800: #f6cdbb;
+
+  /* The default theme's pine and ochre do not exist here. Their names are
+     aliased so the shipped .pu-btn-pine / .pu-badge-pine / .pu-badge-ochre
+     keep working instead of rendering near-black on near-black. */
+  --pine-100: var(--clay-100);
+  --pine-200: var(--clay-200);
+  --pine-300: var(--clay-300);
+  --pine-400: var(--clay-400);
+  --pine-500: var(--clay-500);
+  --pine-600: var(--clay-600);
+  --pine-700: var(--clay-700);
+  --pine-800: var(--clay-800);
+
+  --ochre-100: #2b2109;
+  --ochre-200: #453611;
+  --ochre-300: #d9a441;
+  --ochre-400: #e0b45f;
+  --ochre-500: #d9a441;
+  --ochre-600: #e8c383;
+  --ochre-700: #f0d5a6;
+  --ochre-800: #f7e8c9;
+
+  --green-500: #6aa96b;
+  --amber-500: #d9a441;
+  --red-500:   #d9614f;
+  --blue-500:  #6a92c9;
+
+  /* --- Semantic aliases ------------------------------------------------- */
+  --surface-page:     #08070a;
+  --surface-raised:   #121116;
+  --surface-sunken:   #0b0a0d;
+  --surface-card:     #121116;
+  --surface-inverse:  #fbfafc;
+  --surface-accent:   var(--clay-500);
+  --surface-accent-soft: var(--clay-200);
+  --surface-inverse-2: var(--clay-300);
+
+  --text-primary:   #fbfafc;
+  --text-secondary: #b8b2be;
+  --text-muted:     #7c7684;
+  --text-inverse:   #08070a;
+  --text-inverse-secondary: rgba(8, 7, 10, 0.72);
+  --text-accent:    var(--clay-600);
+  --text-accent-2:  var(--clay-600);
+  --text-accent-3:  var(--amber-500);
+  --text-link:      var(--clay-600);
+  --text-link-hover: var(--clay-700);
+
+  /* Hairlines read as light catching an edge, not as drawn lines. */
+  --border-hairline: rgba(251, 250, 252, 0.10);
+  --border-subtle:   rgba(251, 250, 252, 0.18);
+  --border-strong:   rgba(251, 250, 252, 0.36);
+  --border-inverse:  rgba(8, 7, 10, 0.24);
+  --border-focus:    var(--clay-500);
+
+  --overlay-scrim:   rgba(4, 3, 6, 0.72);
+  --overlay-protect: linear-gradient(to top, rgba(4,3,6,0.88) 0%, rgba(4,3,6,0.45) 45%, rgba(4,3,6,0) 100%);
+  /* Use this one whenever the copy is not pinned to the bottom edge: it holds
+     0.72 alpha through 62% of the height before releasing, so a headline in the
+     30-55% band still clears 4.5:1 over a blown-out highlight. */
+  --overlay-protect-mid: linear-gradient(to top, rgba(4,3,6,0.90) 0%, rgba(4,3,6,0.82) 38%, rgba(4,3,6,0.72) 62%, rgba(4,3,6,0.32) 88%, rgba(4,3,6,0.18) 100%);
+
+  /* Elevation lives in tokens/elevation-ink.css — it must load after the
+     shared elevation file, so it cannot sit here. */
+}

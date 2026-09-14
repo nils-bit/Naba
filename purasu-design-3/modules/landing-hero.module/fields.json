@@ -1,0 +1,159 @@
+[
+  {
+    "type": "boolean",
+    "name": "show_crumbs",
+    "label": "Show breadcrumbs",
+    "display": "toggle",
+    "default": true
+  },
+  {
+    "type": "group",
+    "name": "crumbs",
+    "label": "Breadcrumbs",
+    "visibility": {
+      "controlling_field": "show_crumbs",
+      "operator": "EQUAL",
+      "controlling_value_regex": "true"
+    },
+    "occurrence": {
+      "min": 0,
+      "max": 4,
+      "sorting_label_field": "label",
+      "default": 2
+    },
+    "default": [
+      {
+        "link": {
+          "url": {
+            "href": "/",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "label_text": "Home"
+      },
+      {
+        "link": {
+          "url": {
+            "href": "",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        },
+        "label_text": "Page name"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Label",
+        "default": ""
+      },
+      {
+        "type": "link",
+        "name": "link",
+        "label": "Link",
+        "help_text": "Leave empty for the current page — it renders as plain text.",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT"
+        ],
+        "default": {
+          "url": {
+            "href": "",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false
+        }
+      }
+    ]
+  },
+  {
+    "type": "richtext",
+    "name": "title",
+    "label": "Heading",
+    "help_text": "Three to eight words. Max 14 characters wide. Rich text so one word can carry the clay accent; the outer paragraph is stripped when it renders.",
+    "default": "Headline. Three to eight words."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "help_text": "One sentence, under 28 words, naming the symptom the reader has rather than the service you sell.",
+    "default": "One sentence, under 28 words, naming the symptom the reader has rather than the service you sell."
+  },
+  {
+    "type": "group",
+    "name": "byline",
+    "label": "Byline",
+    "help_text": "Short facts under the lead — date, seats, organiser. Mark one as the seats line to set it in the accent.",
+    "occurrence": {
+      "min": 0,
+      "max": 5,
+      "sorting_label_field": "text",
+      "default": 0
+    },
+    "default": [],
+    "children": [
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Text",
+        "default": ""
+      },
+      {
+        "type": "boolean",
+        "name": "is_seats",
+        "label": "Accent (seats line)",
+        "display": "toggle",
+        "default": false
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "name": "cta_primary_text",
+    "label": "Primary CTA label",
+    "default": "Book 30 minutes"
+  },
+  {
+    "type": "link",
+    "name": "cta_primary_link",
+    "label": "Primary CTA link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "EMAIL_ADDRESS"
+    ],
+    "default": {
+      "url": {
+        "href": "https://calendly.com/nils-w/30min",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": true
+    }
+  },
+  {
+    "type": "text",
+    "name": "cta_secondary_text",
+    "label": "Secondary CTA label",
+    "default": "What comes out"
+  },
+  {
+    "type": "link",
+    "name": "cta_secondary_link",
+    "label": "Secondary CTA link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT"
+    ],
+    "default": {
+      "url": {
+        "href": "#what",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false
+    }
+  }
+]

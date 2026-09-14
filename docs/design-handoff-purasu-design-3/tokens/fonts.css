@@ -1,0 +1,6 @@
+/* Northlight webfonts — served from Google Fonts.
+   Substitution note: no brand font files were provided. Geist stands in for a
+   neutral Swiss-adjacent UI grotesk; Instrument Serif for the editorial display
+   cut. Replace these @import lines with local @font-face rules when real
+   licensed files arrive. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap");

@@ -1,0 +1,102 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": ""
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "04"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Praktiskt"
+  },
+  {
+    "type": "group",
+    "name": "facts",
+    "label": "Facts",
+    "occurrence": {
+      "min": 1,
+      "max": 12,
+      "sorting_label_field": "label",
+      "default": 7
+    },
+    "default": [
+      {
+        "value": "Fredag 25 september",
+        "caption": "2026",
+        "wide": false,
+        "label_text": "Datum"
+      },
+      {
+        "value": "08:30–09:30",
+        "caption": "Ca 60 minuter",
+        "wide": false,
+        "label_text": "Tid"
+      },
+      {
+        "value": "Zoom",
+        "caption": "Länk skickas vid bekräftad anmälan",
+        "wide": false,
+        "label_text": "Format"
+      },
+      {
+        "value": "Gratis",
+        "caption": "",
+        "wide": false,
+        "label_text": "Kostnad"
+      },
+      {
+        "value": "Max 12 platser",
+        "caption": "Vi håller gruppen liten med flit",
+        "wide": false,
+        "label_text": "Antal platser"
+      },
+      {
+        "value": "Marknadschefer",
+        "caption": "CMO, Head of Marketing, VP Marketing m.fl.",
+        "wide": false,
+        "label_text": "Målgrupp"
+      },
+      {
+        "value": "Sammanfattning och kontaktuppgifter",
+        "caption": "Du får en kort sammanfattning av samtalet och kontaktuppgifter till dem du pratat med, så att samtalen kan fortsätta efter eventet.",
+        "wide": true,
+        "label_text": "Efteråt"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Label",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "value",
+        "label": "Value",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "caption",
+        "label": "Caption",
+        "default": ""
+      },
+      {
+        "type": "boolean",
+        "name": "wide",
+        "label": "Full width",
+        "display": "toggle",
+        "default": false
+      }
+    ]
+  }
+]

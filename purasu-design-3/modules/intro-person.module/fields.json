@@ -1,0 +1,38 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": ""
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "07"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Introduktion"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Den här gången: Stefan Avivson"
+  },
+  {
+    "type": "text",
+    "name": "label_text",
+    "label": "Label under the heading",
+    "default": "Mister Raw · Grundare, rådgivare, författare"
+  },
+  {
+    "type": "richtext",
+    "name": "body_text",
+    "label": "Body",
+    "default": ""
+  }
+]

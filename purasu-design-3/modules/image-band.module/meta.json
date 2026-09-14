@@ -1,0 +1,1 @@
+{ "label": "Image band (21:9)", "help_text": "One 21:9 image per page, between sections 02 and 03. Uses .band, which is reserved for this — not .sec-band.", "is_available_for_new_content": true }

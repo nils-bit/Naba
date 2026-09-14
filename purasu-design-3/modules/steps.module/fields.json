@@ -1,0 +1,107 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "what"
+  },
+  {
+    "type": "choice",
+    "name": "columns",
+    "label": "Columns",
+    "display": "select",
+    "multiple": false,
+    "choices": [
+      [
+        "auto",
+        "Auto (one per step)"
+      ],
+      [
+        "3",
+        "Three"
+      ],
+      [
+        "4",
+        "Four"
+      ]
+    ],
+    "default": "auto"
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "02"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "What we do"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Four verbs. That is the whole method."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "Two sentences on how the work is done and who is in the room when it is."
+  },
+  {
+    "type": "group",
+    "name": "steps",
+    "label": "Steps",
+    "occurrence": {
+      "min": 0,
+      "max": 6,
+      "sorting_label_field": "title",
+      "default": 4
+    },
+    "default": [
+      {
+        "n": "01",
+        "title": "Read",
+        "body_text": "What the step looks at and what it produces."
+      },
+      {
+        "n": "02",
+        "title": "Agree",
+        "body_text": "What the step looks at and what it produces."
+      },
+      {
+        "n": "03",
+        "title": "Remove",
+        "body_text": "What the step looks at and what it produces."
+      },
+      {
+        "n": "04",
+        "title": "Write the rule",
+        "body_text": "What the step looks at and what it produces."
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "n",
+        "label": "Number",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "title",
+        "label": "Verb",
+        "default": ""
+      },
+      {
+        "type": "richtext",
+        "name": "body_text",
+        "label": "Body",
+        "default": ""
+      }
+    ]
+  }
+]

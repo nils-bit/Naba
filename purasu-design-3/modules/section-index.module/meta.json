@@ -1,0 +1,5 @@
+{
+  "label": "Section index",
+  "help_text": "The margin index that reads like a technical drawing. Each entry marks itself current as its section scrolls past.",
+  "is_available_for_new_content": true
+}

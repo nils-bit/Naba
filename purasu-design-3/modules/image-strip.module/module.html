@@ -1,0 +1,6 @@
+{# Strip — design/purasu-home-v3.html:793-795 #}
+{% set strip_src = module.image.src or get_asset_url('../../images/light-hand.jpg') %}
+<div class="strip">
+  <img src="{{ strip_src }}" alt="{{ module.image.alt }}"
+       {% if module.image.loading %}loading="{{ module.image.loading }}"{% endif %}>
+</div>

@@ -1,0 +1,273 @@
+[
+  {
+    "type": "text",
+    "name": "brand",
+    "label": "Wordmark",
+    "default": "Purasu"
+  },
+  {
+    "type": "link",
+    "name": "brand_link",
+    "label": "Wordmark link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT"
+    ],
+    "default": {
+      "url": {
+        "href": "/",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false
+    }
+  },
+  {
+    "type": "richtext",
+    "name": "brand_text",
+    "label": "Brand line",
+    "default": "<span lang=\"ja\">プラス</span> Purasu is Japanese for plus. We subtract so that you end up with more."
+  },
+  {
+    "type": "text",
+    "name": "legal_line",
+    "label": "Legal line",
+    "default": "Purasu AB · 554339-5447 · Gothenburg · © 2026"
+  },
+  {
+    "type": "group",
+    "name": "columns",
+    "label": "Columns",
+    "occurrence": {
+      "min": 0,
+      "max": 4,
+      "sorting_label_field": "label",
+      "default": 4
+    },
+    "default": [
+      {
+        "links": [
+          {
+            "text": "HubSpot & CRM",
+            "link": {
+              "url": {
+                "href": "/services/crm",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Data & definitions",
+            "link": {
+              "url": {
+                "href": "/services/data",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Reporting & integrations",
+            "link": {
+              "url": {
+                "href": "/services/reporting",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Signal-based prospecting",
+            "link": {
+              "url": {
+                "href": "/services/signals",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Retainer",
+            "link": {
+              "url": {
+                "href": "/services/retainer",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          }
+        ],
+        "label_text": "Services"
+      },
+      {
+        "links": [
+          {
+            "text": "What we do",
+            "link": {
+              "url": {
+                "href": "#services",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Three ways in",
+            "link": {
+              "url": {
+                "href": "#process",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Cases",
+            "link": {
+              "url": {
+                "href": "#cases",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Writing",
+            "link": {
+              "url": {
+                "href": "/writing",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Audit & pricing",
+            "link": {
+              "url": {
+                "href": "#pricing",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          }
+        ],
+        "label_text": "Site"
+      },
+      {
+        "links": [
+          {
+            "text": "hej@purasu.se",
+            "link": {
+              "url": {
+                "href": "mailto:hej@purasu.se",
+                "type": "EMAIL_ADDRESS"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "+46 708 88 68 93",
+            "link": {
+              "url": {
+                "href": "tel:+46708886893",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Book 30 minutes",
+            "link": {
+              "url": {
+                "href": "https://calendly.com/nils-w/30min",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": true
+            }
+          },
+          {
+            "text": "LinkedIn",
+            "link": {
+              "url": {
+                "href": "https://www.linkedin.com/company/purasu-agency",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": true
+            }
+          }
+        ],
+        "label_text": "Contact"
+      },
+      {
+        "links": [
+          {
+            "text": "Privacy policy",
+            "link": {
+              "url": {
+                "href": "/privacy",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Audit terms",
+            "link": {
+              "url": {
+                "href": "/audit-terms",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          }
+        ],
+        "label_text": "Legal"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Column label",
+        "default": ""
+      },
+      {
+        "type": "group",
+        "name": "links",
+        "label": "Links",
+        "occurrence": {
+          "min": 0,
+          "max": 10,
+          "sorting_label_field": "text",
+          "default": 3
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "text",
+            "label": "Text",
+            "default": ""
+          },
+          {
+            "type": "link",
+            "name": "link",
+            "label": "URL",
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "EMAIL_ADDRESS"
+            ],
+            "default": {
+              "url": {
+                "href": "#",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

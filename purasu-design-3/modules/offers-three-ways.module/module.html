@@ -1,0 +1,104 @@
+{# Offers — two card shapes off one module.
+   "step_first"  = the home page: design/purasu-home-v3.html:671-711
+   "price_last"  = the landing page: design/landing-template.html:108-135
+   Both use the same .offer / .offer-head / .lists grammar from the design system in css/main.css;
+   only the order inside the card and the head bar's right-hand slot differ. #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="sec-head">
+    <h2 class="display-xl">{{ module.heading }}</h2>
+    {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+  </div>
+
+  <div class="offers sec-row{% if module.stagger %} stagger{% endif %}">
+    {% for o in module.offers %}
+      <div class="offer{% if o.featured %} featured{% endif %}">
+
+        <div class="offer-head{% if o.featured %} clay{% endif %}">
+          {% if module.card_layout == 'price_last' %}
+            <span>{{ o.head_label }}{% if o.head_note %} <small>{{ o.head_note }}</small>{% endif %}</span>
+            {% if o.head_right %}
+              {% if o.featured %}<em>{{ o.head_right }}</em>{% else %}<span>{{ o.head_right }}</span>{% endif %}
+            {% endif %}
+          {% else %}
+            <span>{{ o.head_label }}</span>
+            {% if o.head_note %}
+              {% if o.featured %}<em>{{ o.head_note }}</em>{% else %}<small>{{ o.head_note }}</small>{% endif %}
+            {% endif %}
+          {% endif %}
+        </div>
+
+        {% if module.card_layout == 'price_last' %}
+
+          <div class="offer-title">{{ o.title }}</div>
+          {% if o.body_text %}<div class="pu-body">{{ o.body_text }}</div>{% endif %}
+          {% if o.in_items %}
+            <div class="lists">
+              <div>
+                <div class="pu-label">{{ o.in_label }}</div>
+                <ul>{% for i in o.in_items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+              </div>
+              {% if o.out_items %}
+                <div>
+                  <div class="pu-label">{{ o.out_label }}</div>
+                  <ul class="out">{% for i in o.out_items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if o.price %}<div class="offer-price">{{ o.price }}</div>{% endif %}
+          {% if o.cta_text and o.cta_link.url.href %}
+            <a class="pu-btn {% if o.featured %}pu-btn-accent{% else %}pu-btn-secondary{% endif %}"
+               href="{{ o.cta_link.url.href }}"
+               {% if o.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ o.cta_text }}</a>
+          {% endif %}
+
+        {% else %}
+
+          <div>
+            {% if o.step %}<span class="offer-step">{{ o.step }}</span>{% endif %}
+            <h3 class="offer-title">{{ o.title }}</h3>
+            {% if o.body_text %}<div class="pu-body" style="margin-top: var(--space-3)">{{ o.body_text }}</div>{% endif %}
+          </div>
+          {% if o.price %}<div class="offer-price">{{ o.price }}</div>{% endif %}
+          {% if o.in_items or o.out_items %}
+            <div class="lists">
+              {% if o.in_items %}
+                <div>
+                  <div class="pu-label">{{ o.in_label }}</div>
+                  <ul>{% for i in o.in_items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+                </div>
+              {% endif %}
+              {% if o.out_items %}
+                <div>
+                  <div class="pu-label">{{ o.out_label }}</div>
+                  <ul class="out">{% for i in o.out_items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+
+        {% endif %}
+
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if module.show_switch %}
+    <div class="switch reveal" id="{{ module.switch.anchor }}" style="margin-top: var(--space-5)">
+      <div>
+        {% if module.switch.step %}<span class="offer-step">{{ module.switch.step }}</span>{% endif %}
+        <h3 class="offer-title" style="max-width: 14ch">{{ module.switch.title }}</h3>
+      </div>
+      <div>
+        {% if module.switch.body_text %}<div class="pu-body">{{ module.switch.body_text }}</div>{% endif %}
+        {% if module.switch.items %}
+          <div class="pu-label" style="margin-top: var(--space-5)">{{ module.switch.list_label }}</div>
+          <ul>{% for i in module.switch.items %}<li>{{ i.text }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</section>

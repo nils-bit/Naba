@@ -1,0 +1,41 @@
+{
+  "_note": "English is the source and lives in the markup. Keys match data-i18n attributes. Swedish and Danish run 15–20% longer: check every container in ch, not px.",
+  "sv": {
+    "nav.services": "Vad vi gör",
+    "nav.process": "Tre vägar in",
+    "nav.cases": "Case",
+    "nav.writing": "Texter",
+    "nav.pricing": "Genomlysning & pris",
+    "cta": "Boka 30 minuter om genomlysningen",
+    "nav.menu": "Meny",
+    "hero.kicker": "Senior go-to-market-konsult · Nordisk B2B · HubSpot Gold Partner",
+    "hero.title": "Ett CRM ditt team litar på igen.",
+    "hero.lead": "Vi tar bort det som är i vägen i ditt CRM, en överenskommen borttagning i taget, och lämnar tillbaka systemet till ditt team. Det börjar med en genomlysning för 2 500 € vars skrivna plan är din att behålla, vem som än utför den.",
+    "hero.secondary": "Se hur det fungerar",
+    "close.kicker": "Var man börjar",
+    "close.title": "En genomlysning du skulle äga även om du aldrig ringde igen.",
+    "close.lead": "2 500 €, och den slutar i en skriven plan för ditt team, en annan byrå eller oss. Anlitar du oss dras beloppet från första fakturan. Trettio minuter för att se om det är värt att göra; är det inte det säger vi det.",
+    "cta.call": "Boka 30 minuter",
+    "close.secondary": "Inte redo? Ett mejl i månaden om att rensa",
+    "hero.note": "Kostnadsfritt. Är en genomlysning inte värd att göra säger vi det på samtalet."
+  },
+  "da": {
+    "nav.services": "Hvad vi laver",
+    "nav.process": "Tre veje ind",
+    "nav.cases": "Cases",
+    "nav.writing": "Tekster",
+    "nav.pricing": "Gennemgang & pris",
+    "cta": "Book 30 minutter om gennemgangen",
+    "nav.menu": "Menu",
+    "hero.kicker": "Senior go-to-market-konsulent · Nordisk B2B · HubSpot Gold Partner",
+    "hero.title": "Et CRM dit team stoler på igen.",
+    "hero.lead": "Vi fjerner det der er i vejen i dit CRM, én aftalt fjernelse ad gangen, og giver systemet tilbage til dit team. Det starter med en gennemgang til 2.500 €, hvis skriftlige plan er din at beholde, uanset hvem der udfører den.",
+    "hero.secondary": "Se hvordan det virker",
+    "close.kicker": "Hvor man starter",
+    "close.title": "En gennemgang du stadig ville eje, hvis du aldrig ringede igen.",
+    "close.lead": "2.500 €, og den ender i en skriftlig plan til dit team, et andet bureau eller os. Hyrer du os, trækkes beløbet fra første faktura. Tredive minutter til at se, om det er værd at gøre; er det ikke, siger vi det.",
+    "cta.call": "Book 30 minutter",
+    "close.secondary": "Ikke klar? Én mail om måneden om at rydde op",
+    "hero.note": "Gratis. Er en gennemgang ikke værd at lave, siger vi det på samtalen."
+  }
+}

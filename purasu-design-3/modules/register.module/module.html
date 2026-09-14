@@ -1,0 +1,91 @@
+{# Registration — design/off-the-record.html:304-337.
+   The form keeps the design's own markup and posts straight to HubSpot's Forms
+   API, which is what the reference already did. A rendered HubSpot form would
+   bring its own markup and lose .form-card entirely; this way the styling is the
+   design's and the submission still creates the contact.
+   Everything js/otr.js needs is handed to it as data- attributes, so the
+   calendar entry and the endpoint are editable without touching code. #}
+<section class="pu-container" style="padding-block: var(--section-y)"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  <div class="close" style="align-items: stretch; text-align: left">
+    <div class="register">
+
+      <div class="pu-stack" style="gap: var(--space-5)">
+        {% if module.kicker %}
+          <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+        {% endif %}
+        <h2 class="display-xl" style="max-width: 12ch">{{ module.heading }}</h2>
+        {% if module.seats %}<span class="seats">{{ module.seats }}</span>{% endif %}
+        {% if module.lead %}<div class="pu-lead" style="max-width: 40ch">{{ module.lead }}</div>{% endif %}
+        {% if module.terms %}<div class="pu-body-sm terms" style="max-width: 44ch">{{ module.terms }}</div>{% endif %}
+      </div>
+
+      <div class="form-card" id="otr-form"
+           data-portal-id="{{ module.hubspot.portal_id|escape_attr }}"
+           data-form-guid="{{ module.hubspot.form_guid|escape_attr }}"
+           data-region="{{ module.hubspot.region|escape_attr }}"
+           data-date-property="{{ module.hubspot.date_property|escape_attr }}"
+           data-consent="{{ module.form.consent_record|escape_attr }}"
+           data-submit-label="{{ module.form.submit|escape_attr }}"
+           data-submitting-label="{{ module.form.submitting|escape_attr }}"
+           data-err-email="{{ module.form.err_email|escape_attr }}"
+           data-err-submit="{{ module.success.error|escape_attr }}"
+           data-success-heading="{{ module.success.heading|escape_attr }}"
+           data-success-body="{{ module.success.body_text|striptags|escape_attr }}"
+           data-success-gcal="{{ module.success.gcal|escape_attr }}"
+           data-success-ics="{{ module.success.ics|escape_attr }}"
+           data-success-filename="{{ module.success.ics_filename|escape_attr }}"
+           data-success-note="{{ module.success.note|escape_attr }}"
+           data-event-title="{{ module.event.title|escape_attr }}"
+           data-event-start="{{ module.event.start|escape_attr }}"
+           data-event-end="{{ module.event.end|escape_attr }}"
+           data-event-tz="{{ module.event.timezone|escape_attr }}"
+           data-event-location="{{ module.event.location|escape_attr }}"
+           data-event-uid="{{ module.event.uid|escape_attr }}"
+           data-event-organizer="{{ module.event.organizer|escape_attr }}"
+           data-event-details="{{ module.event.details|escape_attr }}">
+
+        <h3>{{ module.form.heading }}</h3>
+        <form id="otr-reg" novalidate>
+          <div class="f-grid">
+            <div class="f-field">
+              <label for="f-fn">{{ module.form.l_firstname }}<i>*</i></label>
+              <input id="f-fn" name="firstname" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="f-field">
+              <label for="f-ln">{{ module.form.l_lastname }}<i>*</i></label>
+              <input id="f-ln" name="lastname" type="text" autocomplete="family-name" required>
+            </div>
+            <div class="f-field span2">
+              <label for="f-em">{{ module.form.l_email }}<i>*</i></label>
+              <input id="f-em" name="email" type="email" autocomplete="email" placeholder="{{ module.form.ph_email }}" required>
+              <span class="f-err" id="f-em-err"></span>
+            </div>
+            <div class="f-field">
+              <label for="f-co">{{ module.form.l_company }}</label>
+              <input id="f-co" name="company" type="text" autocomplete="organization">
+            </div>
+            <div class="f-field">
+              <label for="f-ti">{{ module.form.l_jobtitle }}</label>
+              <input id="f-ti" name="jobtitle" type="text" autocomplete="organization-title" placeholder="{{ module.form.ph_jobtitle }}">
+            </div>
+            <div class="f-field span2">
+              <label for="f-dt">{{ module.form.l_date }}<i>*</i></label>
+              <select id="f-dt" name="{{ module.hubspot.date_property }}" required>
+                {% for d in module.dates %}
+                  <option value="{{ d.value }}">{{ d.label_text }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <label class="f-consent" for="f-ok">
+              <input id="f-ok" type="checkbox" required>
+              <span>{{ module.form.consent }}</span>
+            </label>
+            <button type="submit">{{ module.form.submit }}</button>
+          </div>
+        </form>
+        {% if module.form.note %}<p class="f-note">{{ module.form.note }}</p>{% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>

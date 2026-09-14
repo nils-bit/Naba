@@ -1,0 +1,18 @@
+{
+  "name": "purasu-design-3",
+  "label": "Purasu Design 3",
+  "author_name": "Purasu",
+  "author_url": "https://purasu.agency",
+  "documentation_url": "https://purasu.agency/",
+  "responsive_breakpoints": [
+    {
+      "name": "mobile",
+      "mediaQuery": "(max-width: 767px)",
+      "previewWidth": {
+        "value": 375,
+        "units": "px"
+      }
+    }
+  ],
+  "preview_path": "/"
+}

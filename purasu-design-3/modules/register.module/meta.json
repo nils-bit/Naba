@@ -1,0 +1,5 @@
+{
+  "label": "Registration form",
+  "help_text": "The custom-styled form from the design, submitting straight to HubSpot's Forms API so the markup keeps its own styling and the entry still lands on a contact. The event details here are the single source of truth for the calendar entry the visitor gets afterwards.",
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,42 @@
+:root {
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Display — Instrument Serif, set very large and very tight. */
+  --size-display-1: clamp(3.5rem, 8vw, 8rem);
+  --size-display-2: clamp(2.75rem, 5.5vw, 5rem);
+  --size-display-3: clamp(2.25rem, 3.6vw, 3.25rem);
+  --lh-display: 0.94;
+  --ls-display: -0.022em;
+
+  /* Headings — Geist. */
+  --size-h1: 3rem;
+  --size-h2: 2.25rem;
+  --size-h3: 1.625rem;
+  --size-h4: 1.25rem;
+  --lh-heading: 1.12;
+  --ls-heading: -0.012em;
+
+  /* Body. */
+  --size-lead: 1.375rem;
+  --size-body: 1.0625rem;
+  --size-body-sm: 0.9375rem;
+  --size-caption: 0.8125rem;
+  --lh-body: 1.6;
+  --lh-lead: 1.45;
+
+  /* Eyebrow / label — mono, uppercase, wide. The system's signature. */
+  --size-label: 0.75rem;
+  --ls-label: 0.14em;
+  --lh-label: 1;
+
+  --measure-narrow: 34ch;
+  --measure: 62ch;
+  --measure-wide: 76ch;
+}

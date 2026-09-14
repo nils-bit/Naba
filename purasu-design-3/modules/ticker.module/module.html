@@ -1,0 +1,9 @@
+{# Ticker — design/purasu-home-v3.html:597-601. Rendered on one line: the row is
+   a flex strip and whitespace between spans would open gaps in the loop. #}
+{% if module.items %}
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-row" id="ticker">
+{%- for i in module.items -%}<span>{{ i.text }}</span>{%- endfor -%}
+  </div>
+</div>
+{% endif %}

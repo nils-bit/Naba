@@ -1,0 +1,12 @@
+:root {
+  /* Depth on a dark ground. A drop shadow is invisible here, so elevation is
+     drawn as light instead: a bright hairline along the top edge where the
+     light lands, plus a deeper-than-black cast below. Must be imported AFTER
+     tokens/elevation.css or the shared light values win. */
+  --shadow-none: none;
+  --shadow-xs: inset 0 1px 0 rgba(251,250,252,0.05);
+  --shadow-sm: inset 0 1px 0 rgba(251,250,252,0.06), 0 8px 24px -12px rgba(0,0,0,0.9);
+  --shadow-md: inset 0 1px 0 rgba(251,250,252,0.09), 0 24px 56px -20px rgba(0,0,0,0.95);
+  --shadow-lg: inset 0 1px 0 rgba(251,250,252,0.12), 0 56px 120px -32px rgba(0,0,0,1);
+  --shadow-inset-hairline: inset 0 0 0 1px var(--border-hairline);
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "type": "image",
+    "name": "image",
+    "label": "Image",
+    "responsive": true,
+    "default": {
+      "src": "",
+      "alt": "A hand lifting one card away from a spread of many",
+      "loading": "lazy"
+    }
+  }
+]

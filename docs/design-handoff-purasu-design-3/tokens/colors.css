@@ -1,0 +1,90 @@
+:root {
+  /* --- Base ramps ------------------------------------------------------ */
+  /* Warm neutral. The whole system lives here; color is the exception. */
+  --n-0:   #ffffff;
+  --n-25:  #fbfaf8;
+  --n-50:  #f4f2ed;
+  --n-100: #eae7e0;
+  --n-200: #d9d5cc;
+  --n-300: #beb9ae;
+  --n-400: #9c978c;
+  --n-500: #77726a;
+  --n-600: #55524b;
+  --n-700: #3a3833;
+  --n-800: #23221e;
+  --n-900: #14130f;
+  --n-950: #0b0a08;
+
+  /* Clay — the single brand accent. Used for one thing per view. */
+  --clay-100: #f6e7e1;
+  --clay-200: #ebcbbf;
+  --clay-300: #d89e88;
+  --clay-400: #be6a4b;
+  --clay-500: #8c3a22;
+  --clay-600: #78301b;
+  --clay-700: #612616;
+  --clay-800: #451a0f;
+
+  /* Pine — the cool counterweight to clay. Dark sections, secondary
+     narratives, data series two. */
+  --pine-100: #dfe9e4;
+  --pine-200: #b9d0c8;
+  --pine-300: #7fa89c;
+  --pine-400: #4a7a6d;
+  --pine-500: #1f4b45;
+  --pine-600: #183c37;
+  --pine-700: #12302c;
+  --pine-800: #0c211f;
+
+  /* Ochre — the bright note. Highlights, chart peaks, one badge. */
+  --ochre-100: #fbeed2;
+  --ochre-200: #f4d99b;
+  --ochre-300: #e6b55a;
+  --ochre-400: #d19426;
+  --ochre-500: #a9741c;
+  --ochre-600: #8a5d15;
+  --ochre-700: #6a4711;
+  --ochre-800: #4a310b;
+
+  /* Status. Saturated enough to read at caption size. */
+  --green-500: #2f6b34;
+  --amber-500: #b8730f;
+  --red-500:   #a82015;
+  --blue-500:  #1f4a8c;
+
+  /* --- Semantic aliases ------------------------------------------------ */
+  --surface-page:     var(--n-25);
+  --surface-raised:   var(--n-0);
+  --surface-sunken:   var(--n-50);
+  --surface-card:     var(--n-0);
+  --surface-inverse:  var(--n-950);
+  --surface-accent:   var(--clay-500);
+  --surface-accent-soft: var(--clay-100);
+  --surface-accent-2: var(--pine-500);
+  --surface-accent-2-soft: var(--pine-100);
+  --surface-accent-3: var(--ochre-400);
+  --surface-accent-3-soft: var(--ochre-100);
+  /* The deep pine field — the alternative to ink for a dark band. */
+  --surface-inverse-2: var(--pine-700);
+
+  --text-primary:   var(--n-950);
+  --text-secondary: var(--n-700);
+  --text-muted:     var(--n-500);
+  --text-inverse:   var(--n-25);
+  --text-inverse-secondary: rgba(251, 250, 248, 0.78);
+  --text-accent:    var(--clay-600);
+  --text-accent-2:  var(--pine-600);
+  --text-accent-3:  var(--ochre-700);
+  --text-link:      var(--clay-600);
+  --text-link-hover: var(--clay-800);
+
+  --border-hairline: rgba(11, 10, 8, 0.16);
+  --border-subtle:   rgba(11, 10, 8, 0.26);
+  --border-strong:   rgba(11, 10, 8, 0.48);
+  --border-inverse:  rgba(251, 250, 248, 0.28);
+  --border-focus:    var(--clay-500);
+
+  --overlay-scrim:   rgba(11, 10, 8, 0.62);
+  /* Protection gradient for type over photography — never a flat tint. */
+  --overlay-protect: linear-gradient(to top, rgba(11,10,8,0.72) 0%, rgba(11,10,8,0.34) 42%, rgba(11,10,8,0) 100%);
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "type": "image",
+    "name": "image",
+    "label": "Image",
+    "help_text": "21:9. Paper objects on warm linen, raking light, no people. The service stills live in assets/svc-*.png in the handoff; none shipped with it, so this has no default.",
+    "responsive": true,
+    "default": {
+      "src": "",
+      "alt": "",
+      "loading": "lazy"
+    }
+  },
+  {
+    "type": "boolean",
+    "name": "tight",
+    "label": "Tight spacing",
+    "help_text": "No top padding and a short bottom gap, the way the band sits directly under a hero. Off gives the full section rhythm used between sections.",
+    "display": "toggle",
+    "default": false
+  },
+  {
+    "type": "boolean",
+    "name": "rule_top",
+    "label": "Hairline rule above",
+    "display": "toggle",
+    "default": true
+  },
+  {
+    "type": "boolean",
+    "name": "show_quote",
+    "label": "Show a quote under the image",
+    "display": "toggle",
+    "default": false
+  },
+  {
+    "type": "group",
+    "name": "quote",
+    "label": "Quote",
+    "visibility": {
+      "controlling_field": "show_quote",
+      "operator": "EQUAL",
+      "controlling_value_regex": "true"
+    },
+    "children": [
+      {
+        "type": "richtext",
+        "name": "text",
+        "label": "Quote",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "cite",
+        "label": "Attribution",
+        "help_text": "Anonymised unless written permission exists.",
+        "default": ""
+      }
+    ]
+  }
+]

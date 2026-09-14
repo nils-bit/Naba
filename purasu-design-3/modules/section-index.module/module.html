@@ -1,0 +1,10 @@
+{# Margin index — design/purasu-home-v3.html:532-534. Rendered on one line on
+   purpose: .index sets the anchors side by side and whitespace between them
+   would show. #}
+{% if module.items %}
+<nav class="index" aria-label="{{ module.aria_label }}">
+{%- for i in module.items -%}
+<a href="#{{ i.anchor }}" data-idx{% if i.aria_label %} aria-label="{{ i.aria_label }}"{% endif %}>{{ i.label_text }}</a>
+{%- endfor -%}
+</nav>
+{% endif %}

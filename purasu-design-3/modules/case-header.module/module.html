@@ -1,0 +1,35 @@
+{# Case header. No reference page shipped for this — built from the system's own
+   grammar: .crumbs and .kicker from marketing.css, .display-xl for the heading,
+   and the facts strip in the mono label voice client names are always set in.
+   See css/article.css for the .case-head / .case-facts rules. #}
+<header class="pu-container case-head">
+  {% if module.crumbs %}
+    <div class="crumbs">
+{%- for c in module.crumbs -%}
+{%- if not loop.first %}<span>/</span>{% endif -%}
+{%- if c.link.url.href -%}
+<a href="{{ c.link.url.href }}"{% if c.link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ c.label_text }}</a>
+{%- else -%}
+<span style="color: var(--text-secondary)">{{ c.label_text }}</span>
+{%- endif -%}
+{%- endfor -%}
+    </div>
+  {% endif %}
+
+  {% if module.kicker %}<span class="kicker">{{ module.kicker }}</span>{% endif %}
+  <h1 class="display-xl">{{ module.title }}</h1>
+  {% if module.lead %}<div class="pu-lead">{{ module.lead }}</div>{% endif %}
+
+  {% if module.facts %}
+    <div class="case-facts">
+      {% for f in module.facts %}
+        {% if f.value %}
+          <div class="case-fact">
+            <span class="pu-label">{{ f.label_text }}</span>
+            <span class="v">{{ f.value }}</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</header>

@@ -1,0 +1,15 @@
+{# Facts — design/off-the-record.html:223-234 #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+  {% if module.kicker %}
+    <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
+  {% endif %}
+  <div class="facts sec-row" style="margin-top: var(--space-6)">
+    {% for f in module.facts %}
+      <div class="fact{% if f.wide %} fact-wide{% endif %}">
+        <span class="pu-label">{{ f.label_text }}</span>
+        <span class="v">{{ f.value }}</span>
+        {% if f.caption %}<span class="pu-caption">{{ f.caption }}</span>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>

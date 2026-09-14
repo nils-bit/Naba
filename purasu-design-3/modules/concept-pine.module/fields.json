@@ -1,0 +1,51 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "koncept"
+  },
+  {
+    "type": "text",
+    "name": "kicker_number",
+    "label": "Kicker number",
+    "default": "06"
+  },
+  {
+    "type": "text",
+    "name": "kicker",
+    "label": "Kicker",
+    "default": "Koncept"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Vad är Off The Record?"
+  },
+  {
+    "type": "text",
+    "name": "closing",
+    "label": "Closing line",
+    "help_text": "The large line under the heading.",
+    "default": "Äkta samtal. Inga filter."
+  },
+  {
+    "type": "image",
+    "name": "image",
+    "label": "Photo",
+    "help_text": "3:2, graded to the system temperature.",
+    "responsive": true,
+    "default": {
+      "src": "",
+      "alt": "",
+      "loading": "lazy"
+    }
+  },
+  {
+    "type": "richtext",
+    "name": "body_text",
+    "label": "Body",
+    "default": ""
+  }
+]

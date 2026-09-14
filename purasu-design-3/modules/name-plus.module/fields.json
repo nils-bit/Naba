@@ -1,0 +1,94 @@
+[
+  {
+    "type": "text",
+    "name": "section_id",
+    "label": "Section id",
+    "default": "name"
+  },
+  {
+    "type": "text",
+    "name": "jp",
+    "label": "Japanese",
+    "default": "プラス"
+  },
+  {
+    "type": "text",
+    "name": "jp_gloss",
+    "label": "Gloss",
+    "default": "Purasu · Japanese for plus"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Plus is what you end up with. Subtraction is how we get there."
+  },
+  {
+    "type": "richtext",
+    "name": "lead",
+    "label": "Lead",
+    "default": "Every field, stage and report we take out gives your team back something: a forecast they believe, a record they read in one screen, a Friday without the export."
+  },
+  {
+    "type": "group",
+    "name": "sum",
+    "label": "The sum",
+    "help_text": "A claim is a before to after pair or it is cut. The first number is struck through.",
+    "children": [
+      {
+        "type": "text",
+        "name": "aria_label",
+        "label": "Accessible description",
+        "default": "Eleven stages minus four equals seven your sellers use"
+      },
+      {
+        "type": "text",
+        "name": "a",
+        "label": "First number",
+        "default": "11"
+      },
+      {
+        "type": "text",
+        "name": "a_label",
+        "label": "First label",
+        "default": "Stages you have"
+      },
+      {
+        "type": "text",
+        "name": "op_1",
+        "label": "First operator",
+        "default": "−"
+      },
+      {
+        "type": "text",
+        "name": "b",
+        "label": "Second number",
+        "default": "4"
+      },
+      {
+        "type": "text",
+        "name": "b_label",
+        "label": "Second label",
+        "default": "Nobody uses"
+      },
+      {
+        "type": "text",
+        "name": "op_2",
+        "label": "Second operator",
+        "default": "="
+      },
+      {
+        "type": "text",
+        "name": "c",
+        "label": "Result",
+        "default": "7"
+      },
+      {
+        "type": "text",
+        "name": "c_label",
+        "label": "Result label",
+        "default": "One forecast"
+      }
+    ]
+  }
+]
