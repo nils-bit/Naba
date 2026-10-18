@@ -2,7 +2,7 @@ import AppKit
 
 /// Draws the black hole (event-horizon disc + spinning accretion rings) and acts as the drop target.
 final class BlackHoleView: NSView {
-    enum State { case idle, approach, hover }
+    enum State { case idle, dormant, approach, hover }
 
     /// Called with the dropped file URLs. Returns how many were actually swallowed (trashed).
     var onDrop: (([URL]) -> Int)?
@@ -50,8 +50,8 @@ final class BlackHoleView: NSView {
 
         glow.type = .radial
         glow.colors = [
-            NSColor(red: 1.0, green: 0.55, blue: 0.15, alpha: 0.55).cgColor,
-            NSColor(red: 1.0, green: 0.35, blue: 0.10, alpha: 0.18).cgColor,
+            NSColor(red: 1.0, green: 0.55, blue: 0.15, alpha: 0.75).cgColor,
+            NSColor(red: 1.0, green: 0.35, blue: 0.10, alpha: 0.28).cgColor,
             NSColor(red: 0.6, green: 0.10, blue: 0.05, alpha: 0.0).cgColor,
         ]
         glow.locations = [0, 0.45, 1]
@@ -60,8 +60,8 @@ final class BlackHoleView: NSView {
         glow.position = .zero
         container.addSublayer(glow)
 
-        let dim = NSColor(red: 0.55, green: 0.12, blue: 0.02, alpha: 0.25).cgColor
-        let ember = NSColor(red: 1.0, green: 0.45, blue: 0.10, alpha: 0.9).cgColor
+        let dim = NSColor(red: 0.75, green: 0.18, blue: 0.03, alpha: 0.45).cgColor
+        let ember = NSColor(red: 1.0, green: 0.5, blue: 0.12, alpha: 1.0).cgColor
         let hot = NSColor(red: 1.0, green: 0.85, blue: 0.55, alpha: 1.0).cgColor
         let white = NSColor.white.cgColor
         configureRing(outerRing, colors: [dim, ember, hot, ember, dim, dim, dim, ember, dim],
@@ -160,9 +160,12 @@ final class BlackHoleView: NSView {
         case .idle:
             container.opacity = 0
             container.transform = CATransform3DMakeScale(0.9, 0.9, 1)
+        case .dormant:
+            container.opacity = 0.55
+            container.transform = CATransform3DMakeScale(0.9, 0.9, 1)
         case .approach:
-            container.opacity = 0.6
-            container.transform = CATransform3DMakeScale(0.94, 0.94, 1)
+            container.opacity = 0.8
+            container.transform = CATransform3DMakeScale(0.96, 0.96, 1)
         case .hover:
             container.opacity = 1
             container.transform = CATransform3DMakeScale(1, 1, 1)

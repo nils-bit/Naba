@@ -5,6 +5,8 @@ import AppKit
 /// grows downward so the black hole can be seen and dropped on.
 final class NotchWindow: NSPanel {
     let holeView = BlackHoleView()
+    /// Click-through companion that shows a dim ring around the notch whenever nothing is being dragged.
+    private let glowWindow = GlowWindow()
     private(set) var notchRect: NSRect = .zero
     private(set) var isExpanded = false
 
@@ -26,6 +28,7 @@ final class NotchWindow: NSPanel {
         contentView = holeView
         holeView.onWantsExpanded = { [weak self] expanded in self?.setExpanded(expanded) }
         reposition()
+        glowWindow.orderFrontRegardless()
     }
 
     override var canBecomeKey: Bool { false }
@@ -45,21 +48,23 @@ final class NotchWindow: NSPanel {
         guard expanded != isExpanded else { return }
         isExpanded = expanded
         applyFrame()
+        glowWindow.setVisible(!expanded)
+    }
+
+    /// Frame used while a drag is near: wide enough for the bands and glow around the notch.
+    private var expandedFrame: NSRect {
+        NSRect(x: notchRect.midX - notchRect.width / 2 - sideMargin,
+               y: notchRect.minY - belowNotch,
+               width: notchRect.width + sideMargin * 2,
+               height: notchRect.height + belowNotch)
     }
 
     private func applyFrame() {
-        let frame: NSRect
-        if isExpanded {
-            frame = NSRect(x: notchRect.midX - notchRect.width / 2 - sideMargin,
-                           y: notchRect.minY - belowNotch,
-                           width: notchRect.width + sideMargin * 2,
-                           height: notchRect.height + belowNotch)
-        } else {
-            frame = notchRect
-        }
+        let frame = isExpanded ? expandedFrame : notchRect
         setFrame(frame, display: true)
         holeView.notchSize = notchRect.size
         holeView.holeCenter = CGPoint(x: frame.width / 2, y: frame.height - notchRect.height / 2)
+        glowWindow.layout(frame: expandedFrame, notchRect: notchRect)
     }
 
     static func notchRect(on screen: NSScreen) -> NSRect {
@@ -73,5 +78,41 @@ final class NotchWindow: NSPanel {
         let menuBar = max(full.maxY - screen.visibleFrame.maxY, 24)
         let width: CGFloat = 196
         return NSRect(x: full.midX - width / 2, y: full.maxY - menuBar, width: width, height: menuBar)
+    }
+}
+
+/// Always-on, click-through panel that draws the dormant black hole around the notch.
+/// Hidden while the drop window is expanded so the two never show at once.
+final class GlowWindow: NSPanel {
+    private let view = BlackHoleView()
+
+    init() {
+        super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
+                   backing: .buffered, defer: false)
+        isOpaque = false
+        backgroundColor = .clear
+        hasShadow = false
+        ignoresMouseEvents = true
+        level = .statusBar
+        collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
+        isMovable = false
+        hidesOnDeactivate = false
+        animationBehavior = .none
+        contentView = view
+        view.unregisterDraggedTypes()
+        view.setState(.dormant)
+    }
+
+    override var canBecomeKey: Bool { false }
+    override var canBecomeMain: Bool { false }
+
+    func layout(frame: NSRect, notchRect: NSRect) {
+        setFrame(frame, display: true)
+        view.notchSize = notchRect.size
+        view.holeCenter = CGPoint(x: frame.width / 2, y: frame.height - notchRect.height / 2)
+    }
+
+    func setVisible(_ visible: Bool) {
+        if visible { orderFrontRegardless() } else { orderOut(nil) }
     }
 }
