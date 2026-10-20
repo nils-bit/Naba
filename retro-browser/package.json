@@ -1,0 +1,11 @@
+{
+  "name": "rewind-browser",
+  "productName": "Rewind",
+  "version": "0.1.0",
+  "description": "Rewind — the web browser that rewinds time: 2000, 2010 or 2020, flip the switch.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/start.js"
+  },
+  "license": "MIT"
+}

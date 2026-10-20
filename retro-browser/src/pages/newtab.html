@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Tab</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; }
+a { color: inherit; }
+body:not([data-era="2000"]) #p2000, body:not([data-era="2010"]) #p2010, body:not([data-era="2020"]) #p2020 { display: none !important; }
+
+/* 2000: a portal homepage, table-era */
+#p2000 { font: 12px Verdana, Arial, sans-serif; background: #fff; color: #000; min-height: 100vh; }
+#p2000 .top { background: #fff; border-bottom: 3px solid #0a246a; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+#p2000 .logo { display: flex; align-items: center; gap: 8px; font: bold 26px "Trebuchet MS", Arial, sans-serif; color: #0a246a; letter-spacing: -1px; }
+#p2000 .logo em { color: #e8443a; font-style: normal; }
+#p2000 .top small { color: #555; font-size: 10px; }
+#p2000 .search { background: #d4e4f7; border: 1px solid #0a246a; margin: 12px 16px; padding: 8px 12px; display: flex; gap: 6px; align-items: center; }
+#p2000 .search input[type=text] { width: 360px; border: 1px solid #7a7a7a; padding: 2px 4px; font: 12px Verdana, sans-serif; }
+#p2000 .search button { font: 11px Verdana, sans-serif; padding: 2px 10px; background: #d4d0c8; border: 1px solid; border-color: #fff #404040 #404040 #fff; }
+#p2000 table { width: calc(100% - 32px); margin: 0 16px; border-collapse: separate; border-spacing: 8px 0; }
+#p2000 td { vertical-align: top; width: 33%; }
+#p2000 .box { border: 1px solid #a0a0a0; margin-bottom: 8px; }
+#p2000 .box h3 { background: #0a246a; color: #fff; font: bold 11px Verdana, sans-serif; padding: 3px 6px; }
+#p2000 .box h3.red { background: #c0302b; }
+#p2000 .box h3.green { background: #1c7a2c; }
+#p2000 .box ul { list-style: none; padding: 4px 6px; }
+#p2000 .box li { padding: 2px 0; }
+#p2000 .box a { color: #0000cc; }
+#p2000 .box a:visited { color: #551a8b; }
+#p2000 .foot { color: #666; font-size: 10px; text-align: center; padding: 16px; }
+#p2000 .counter { font: bold 12px "Courier New", monospace; background: #000; color: #0f0; padding: 1px 4px; }
+#p2000 .badges { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
+#p2000 .badge { font: bold 9px Arial, sans-serif; color: #fff; padding: 3px 6px; background: #444; border: 1px solid #000; }
+
+/* 2010: Chrome new tab with thumbnails */
+#p2010 { font: 13px "Segoe UI", Arial, sans-serif; background: #fff; color: #333; min-height: 100vh; padding: 48px 40px; }
+#p2010 h2 { font: normal 15px "Segoe UI", Arial, sans-serif; color: #333; margin: 0 0 12px; }
+#p2010 .thumbs { display: grid; grid-template-columns: repeat(4, 212px); gap: 24px 20px; }
+#p2010 .thumb { text-decoration: none; color: #333; }
+#p2010 .thumb .shot { width: 212px; height: 132px; border: 1px solid #c3c3c3; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.15); background: linear-gradient(#fff 0 18px, #eaeaea 18px 19px, var(--c) 19px); position: relative; overflow: hidden; }
+#p2010 .thumb .shot::after { content: attr(data-l); position: absolute; left: 14px; top: 34px; font: bold 28px Arial, sans-serif; color: rgba(255,255,255,.85); }
+#p2010 .thumb .shot b { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.9); padding: 4px 8px; font-size: 12px; font-weight: normal; }
+#p2010 .thumb:hover .shot { border-color: #4d90fe; box-shadow: 0 1px 6px rgba(77,144,254,.5); }
+#p2010 .row2 { display: flex; gap: 40px; margin-top: 40px; }
+#p2010 .col h2 { font-size: 13px; color: #666; }
+#p2010 .col a { display: block; color: #15c; text-decoration: none; padding: 3px 0; }
+#p2010 .col a:hover { text-decoration: underline; }
+#p2010 .tip { position: fixed; right: 20px; bottom: 14px; color: #888; font-size: 11px; }
+
+/* 2020: search-first page */
+#p2020 { font: 14px -apple-system, "Segoe UI", Roboto, sans-serif; background: #fff; color: #202124; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding-top: 14vh; }
+#p2020 .mark { width: 72px; height: 72px; margin-bottom: 12px; }
+#p2020 .g { font: 500 56px "Product Sans", -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -2px; margin-bottom: 26px; background: linear-gradient(90deg, #2f7cf6, #7a2ff0); -webkit-background-clip: text; color: transparent; }
+#p2020 form { width: min(560px, 90vw); position: relative; }
+#p2020 input { width: 100%; height: 44px; border-radius: 22px; border: 1px solid #dfe1e5; padding: 0 44px 0 48px; font: 16px inherit; outline: 0; }
+#p2020 input:hover, #p2020 input:focus { box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent; }
+#p2020 form::before { content: ""; position: absolute; left: 16px; top: 13px; width: 18px; height: 18px; border: 2px solid #9aa0a6; border-radius: 50%; }
+#p2020 form::after { content: ""; position: absolute; left: 30px; top: 27px; width: 8px; height: 2px; background: #9aa0a6; transform: rotate(45deg); }
+#p2020 .shortcuts { display: grid; grid-template-columns: repeat(5, 112px); gap: 8px; margin-top: 40px; }
+#p2020 .sc { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 4px; border-radius: 8px; text-decoration: none; color: #202124; font-size: 12px; }
+#p2020 .sc:hover { background: #f1f3f4; }
+#p2020 .sc i { width: 48px; height: 48px; border-radius: 50%; background: #f1f3f4; display: flex; align-items: center; justify-content: center; font: 500 16px inherit; color: #5f6368; }
+#p2020 .sc i img { width: 24px; height: 24px; }
+#p2020 .cust { position: fixed; right: 16px; bottom: 16px; border-radius: 18px; padding: 8px 16px; background: #fff; border: 1px solid #dadce0; font-size: 13px; color: #5f6368; }
+@media (prefers-color-scheme: dark) { #p2020 { background: #202124; color: #e8eaed; } #p2020 input { background: #303134; border-color: #303134; color: #e8eaed; } #p2020 .sc { color: #e8eaed; } #p2020 .sc i, #p2020 .sc:hover { background: #303134; } }
+</style>
+</head>
+<body>
+
+<section id="p2000">
+  <div class="top"><div class="logo"><img src="logo.svg" alt="" width="36" height="36">Rewind<em>Portal</em></div><small id="d2000"></small></div>
+  <form class="search" action="https://www.google.com/search" method="get">
+    <b>Search the Web:</b> <input type="text" name="q" autofocus> <button type="submit">Go!</button>
+    <span style="margin-left:auto;font-size:10px">Best viewed in 800×600 · <span class="counter">0042387</span> visitors</span>
+  </form>
+  <table><tr>
+    <td>
+      <div class="box"><h3>News &amp; Headlines</h3><ul>
+        <li><a href="https://news.bbc.co.uk">BBC News</a></li><li><a href="https://www.cnn.com">CNN</a></li><li><a href="https://www.svt.se/nyheter">SVT Nyheter</a></li><li><a href="https://news.ycombinator.com">Hacker News</a></li></ul></div>
+      <div class="box"><h3 class="green">Reference</h3><ul>
+        <li><a href="https://www.wikipedia.org">Wikipedia</a></li><li><a href="https://web.archive.org">Wayback Machine</a></li><li><a href="https://www.imdb.com">IMDb</a></li></ul></div>
+    </td>
+    <td>
+      <div class="box"><h3 class="red">Hot Links</h3><ul>
+        <li><a href="https://www.youtube.com">YouTube</a></li><li><a href="https://www.reddit.com">Reddit</a></li><li><a href="https://www.ebay.com">eBay</a></li><li><a href="https://www.amazon.com">Amazon.com</a></li><li><a href="https://www.spacejam.com/1996/">Space Jam (1996)</a></li></ul></div>
+      <div class="box"><h3>Downloads</h3><ul><li><a href="https://www.winamp.com">Winamp</a> — it really whips the llama's</li><li><a href="https://www.mozilla.org">Mozilla</a></li></ul></div>
+    </td>
+    <td>
+      <div class="box"><h3>Weather</h3><ul><li>Stockholm: 9°C, cloudy</li><li>Göteborg: 11°C, rain</li><li>Malmö: 12°C, cloudy</li></ul></div>
+      <div class="box"><h3 class="green">Mail</h3><ul><li><a href="https://mail.google.com">Check your e-mail</a></li><li><a href="https://outlook.live.com">Hotmail</a></li></ul></div>
+    </td>
+  </tr></table>
+  <div class="foot">© 2000 Rewind Internet Services. All rights reserved. This page is <b>Y2K compliant</b>.
+    <div class="badges"><span class="badge">GET REWIND 1.0</span><span class="badge" style="background:#1c7a2c">800×600</span><span class="badge" style="background:#0a246a">UNDER CONSTRUCTION</span></div></div>
+</section>
+
+<section id="p2010">
+  <h2>Most visited</h2>
+  <div class="thumbs" id="thumbs2010"></div>
+  <div class="row2">
+    <div class="col"><h2>Recently closed</h2><a href="https://www.wikipedia.org">Wikipedia</a><a href="https://news.ycombinator.com">Hacker News</a></div>
+    <div class="col"><h2>Tips</h2><a href="#" onclick="return false">Press Ctrl+T to open a new tab</a><a href="#" onclick="return false">Use the era switch to travel in time</a></div>
+  </div>
+  <div class="tip"><img src="logo.svg" alt="" width="14" height="14" style="vertical-align:-2px"> Rewind 5.0.375</div>
+</section>
+
+<section id="p2020">
+  <img class="mark" src="logo.svg" alt=""><div class="g">Rewind</div>
+  <form action="https://www.google.com/search" method="get"><input name="q" placeholder="Search Google or type a URL" autofocus autocomplete="off"></form>
+  <div class="shortcuts" id="sc2020"></div>
+  <div class="cust">✎ Customize</div>
+</section>
+
+<script>
+const era = new URLSearchParams(location.search).get('era') || '2010';
+document.body.dataset.era = era;
+const sites = [
+  ['Wikipedia', 'https://www.wikipedia.org', '#6b7f99'], ['YouTube', 'https://www.youtube.com', '#c4302b'],
+  ['Reddit', 'https://www.reddit.com', '#ff4500'], ['Hacker News', 'https://news.ycombinator.com', '#ff6600'],
+  ['GitHub', 'https://github.com', '#333'], ['BBC News', 'https://www.bbc.com/news', '#bb1919'],
+  ['Internet Archive', 'https://web.archive.org', '#2a6fb5'], ['Space Jam', 'https://www.spacejam.com/1996/', '#1c7a2c'],
+];
+document.getElementById('d2000').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+document.getElementById('thumbs2010').innerHTML = sites.map(([n, u, c]) => `<a class="thumb" href="${u}"><div class="shot" style="--c:${c}" data-l="${n[0]}"><b>${n}</b></div></a>`).join('');
+document.getElementById('sc2020').innerHTML = sites.map(([n, u]) => `<a class="sc" href="${u}"><i><img src="https://www.google.com/s2/favicons?sz=64&domain=${new URL(u).hostname}" alt=""></i><span>${n}</span></a>`).join('');
+</script>
+</body>
+</html>
