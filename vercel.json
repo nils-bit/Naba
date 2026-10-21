@@ -3,6 +3,14 @@
     {
       "path": "/api/generate-report",
       "schedule": "0 17 * * 5"
+    },
+    {
+      "path": "/api/hubspot/signals",
+      "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/dashboard/snapshot",
+      "schedule": "10 6 1 * *"
     }
   ]
 }

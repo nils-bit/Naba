@@ -93,3 +93,19 @@ create policy "Users can read own reports"
 create policy "Service role can insert reports"
   on storage.objects for insert
   with check (bucket_id = 'reports');
+
+-- Monthly pipeline snapshots, feeding the dashboard's trend line.
+-- Written only by the cron endpoint with the service role key; no user reads
+-- it directly, so RLS is enabled with no policies (deny-all for anon/authed).
+create table public.pipeline_snapshots (
+  month text primary key,
+  captured_at timestamptz not null default now(),
+  open_amount numeric not null default 0,
+  open_count integer not null default 0,
+  quoted_amount numeric not null default 0,
+  quoted_count integer not null default 0,
+  specified_amount numeric not null default 0,
+  specified_count integer not null default 0
+);
+
+alter table public.pipeline_snapshots enable row level security;
