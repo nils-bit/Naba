@@ -24,7 +24,10 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => s.toLowerCase().replace(/ps4 & ps5|ps5|ps4|standard edition|™|®/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-  let lastQuery = '', lastData = null;
+  let lastQuery = '', lastData = null, filter = 'all';
+  const filtersEl = $('#filters');
+  filtersEl.onclick = e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; filtersEl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); rerender(); };
+  const matches = o => filter === 'all' || (filter === 'key' && o.kind === 'key') || (filter === 'ps' && o.kind === 'ps') || (filter === 'steam' && o.store === 'Steam') || (filter === 'epic' && o.store === 'Epic Games Store');
 
   form.onsubmit = e => { e.preventDefault(); search(input.value.trim()); };
   $('#suggestions').onclick = e => { const b = e.target.closest('button'); if (b) { input.value = b.dataset.q; search(b.dataset.q); } };
@@ -46,7 +49,7 @@
       if (pc.error) throw new Error(pc.error);
       lastData = merge(pc.results || [], ps.results || [], q);
       if (!lastData.length) { status.className = 'status'; status.textContent = `No store has “${q}”. Try a shorter title.`; return; }
-      status.hidden = true;
+      status.hidden = true; filtersEl.hidden = false;
       rerender();
     } catch (e) {
       status.className = 'status error';
@@ -75,7 +78,8 @@
   function rerender() {
     if (!lastData) return;
     const cur = currencySel.value;
-    results.innerHTML = lastData.map(g => renderGame(g, cur)).join('');
+    const shown = lastData.map(g => ({ ...g, offers: g.offers.filter(matches) })).filter(g => g.offers.length);
+    results.innerHTML = shown.length ? shown.map(g => renderGame(g, cur)).join('') : '<p class="status">No offers of that kind for this game.</p>';
     results.querySelectorAll('.more button').forEach(b => b.onclick = () => { b.closest('.game').classList.add('open'); b.remove(); });
   }
 
@@ -84,7 +88,7 @@
     const best = offers[0];
     const rows = offers.map((o, i) => {
       const save = o.retail > o.price ? Math.round((1 - o.price / o.retail) * 100) : 0;
-      const tag = o.kind === 'ps' ? `<span class="tag ps">${esc(o.platform)}</span>` : o.kind === 'key' ? `<span class="tag key">Steam key</span>` : `<span class="tag">PC</span>`;
+      const tag = o.kind === 'ps' ? `<span class="tag ps">${esc(o.platform)}</span>` : o.kind === 'key' ? `<span class="tag key">Steam key</span>` : `<span class="tag">${o.store === 'Steam' ? 'Steam' : o.store === 'Epic Games Store' ? 'Epic' : 'PC'}</span>`;
       return `<tr class="${i === 0 ? 'win' : ''} ${i >= 6 ? 'extra' : ''}">
         <td><div class="store">${o.logo ? `<img src="${esc(o.logo)}" alt="">` : `<span class="store-dot" style="width:22px;height:22px;border-radius:6px;background:var(--ps);display:inline-block"></span>`}
           <span>${esc(NICE[o.store] || o.store)}${tag}${o.note ? `<span class="tag">${esc(o.note)}</span>` : ''}</span></div></td>

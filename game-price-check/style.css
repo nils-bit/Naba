@@ -61,6 +61,9 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
 .chips button { background: var(--panel); color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; font-size: 13px; border-radius: 999px; }
 .chips button:hover { color: var(--text); border-color: var(--accent); }
 
+.filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 0 0 16px; }
+.filters button { font: inherit; font-size: 13px; cursor: pointer; background: var(--panel); color: var(--muted); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
+.filters button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
 .status { text-align: center; color: var(--muted); padding: 12px; }
 .status.error { color: var(--warn); }
 .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 8px; }
