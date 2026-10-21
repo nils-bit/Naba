@@ -1,9 +1,27 @@
 [
   {
     "system": "nes",
+    "file": "Cheril in the Cave.nes",
+    "title": "Cheril in the Cave",
+    "size": 40976
+  },
+  {
+    "system": "nes",
+    "file": "Journey to the Center of the Alien Zone.nes",
+    "title": "Journey to the Center of the Alien Zone",
+    "size": 40976
+  },
+  {
+    "system": "nes",
     "file": "Nova the Squirrel.nes",
     "title": "Nova the Squirrel",
     "size": 262160
+  },
+  {
+    "system": "nes",
+    "file": "Super Uwol.nes",
+    "title": "Super Uwol",
+    "size": 40976
   },
   {
     "system": "snes",
@@ -12,15 +30,33 @@
     "size": 524288
   },
   {
+    "system": "gbc",
+    "file": "Petris.gbc",
+    "title": "Petris",
+    "size": 32768
+  },
+  {
     "system": "gba",
     "file": "Celeste Classic.gba",
     "title": "Celeste Classic",
     "size": 5418424
   },
   {
+    "system": "gba",
+    "file": "Feline.gba",
+    "title": "Feline",
+    "size": 885668
+  },
+  {
     "system": "genesis",
     "file": "Cave Story MD.gen",
     "title": "Cave Story MD",
     "size": 4194304
+  },
+  {
+    "system": "genesis",
+    "file": "Mega Cheril Perils.bin",
+    "title": "Mega Cheril Perils",
+    "size": 2075132
   }
 ]
