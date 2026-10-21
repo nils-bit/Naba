@@ -1,0 +1,26 @@
+[
+  {
+    "system": "nes",
+    "file": "Nova the Squirrel.nes",
+    "title": "Nova the Squirrel",
+    "size": 262160
+  },
+  {
+    "system": "snes",
+    "file": "Super Boss Gaiden.sfc",
+    "title": "Super Boss Gaiden",
+    "size": 524288
+  },
+  {
+    "system": "gba",
+    "file": "Celeste Classic.gba",
+    "title": "Celeste Classic",
+    "size": 5418424
+  },
+  {
+    "system": "genesis",
+    "file": "Cave Story MD.gen",
+    "title": "Cave Story MD",
+    "size": 4194304
+  }
+]

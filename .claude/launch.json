@@ -2,10 +2,163 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "tidsrapportering",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering && npx next dev --port 3010"
+      ],
+      "port": 3010
+    },
+    {
       "name": "huball-web",
       "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "cd /Users/nilswirell/Tidsrapportering/huball && npx next dev --port 3000"],
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering/huball && npx next dev --port 3000"
+      ],
       "port": 3000
+    },
+    {
+      "name": "purasu-site",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/purasu-site && npx next dev --port 3001"
+      ],
+      "port": 3001
+    },
+    {
+      "name": "purasu-preview",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering/purasu-theme && python3 -m http.server 3002"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "chalmers-demo",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering/chalmers-demo && npx next dev --port $PORT"
+      ],
+      "port": 3099
+    },
+    {
+      "name": "hubspot-onboarding",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/hubspot-onboarding && npx next dev --port 3003"
+      ],
+      "port": 3003
+    },
+    {
+      "name": "veckomaten",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/veckomaten && npx next dev -H 0.0.0.0 --port 3210"
+      ],
+      "port": 3210
+    },
+    {
+      "name": "nordic-enrichment",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering/enrichment-app && npx next dev --port 3005"
+      ],
+      "port": 3005
+    },
+    {
+      "name": "ai-markningskollen",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering/ai-markningskollen && python3 -m http.server 3007"
+      ],
+      "port": 3007
+    },
+    {
+      "name": "purasu-proposal",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering/purasu-proposal && python3 -m http.server 3008"
+      ],
+      "port": 3008
+    },
+    {
+      "name": "purasu-design-3-compare",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-501/-Users-nilswirell-Tidsrapportering/7ff1998d-6ba7-4293-9d7b-3c83ea9fb1b6/scratchpad/compare && python3 -m http.server 3012 --bind 127.0.0.1"
+      ],
+      "port": 3012
+    },
+    {
+      "name": "purasu-home-preview",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-501/-Users-nilswirell-Tidsrapportering/c7c3c17c-4adb-4847-a6e9-174bdf960678/scratchpad/preview && python3 -m http.server 3013 --bind 127.0.0.1"
+      ],
+      "port": 3013
+    },
+    {
+      "name": "pluggkompis",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/pluggkompis && npm start"
+      ],
+      "port": 3131
+    },
+    {
+      "name": "thestupidcompany",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8817",
+        "--directory",
+        "/Users/nilswirell/thestupidcompany"
+      ],
+      "port": 8817
+    },
+    {
+      "name": "buddy-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8818",
+        "--directory",
+        "/Users/nilswirell/stupid-buddy/.preview"
+      ],
+      "port": 8818
+    },
+    {
+      "name": "game-price-check",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering/game-price-check && PORT=3015 node dev-server.js"
+      ],
+      "port": 3015
+    },
+    {
+      "name": "arcade",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/nilswirell/Tidsrapportering/arcade && npx next dev --port 3016"
+      ],
+      "port": 3016
     }
   ]
 }
