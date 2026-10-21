@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Price Check</title>
+<meta name="description" content="Compare game prices across Steam, Epic, GOG, Humble, Fanatical, Green Man Gaming and the PlayStation Store. Authorized stores only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">
+    <span class="brand-mark">▰</span> Game Price Check
+  </a>
+  <div class="controls">
+    <label>Show prices in
+      <select id="currency">
+        <option value="SEK">SEK</option>
+        <option value="EUR">EUR</option>
+        <option value="USD">USD</option>
+        <option value="GBP">GBP</option>
+      </select>
+    </label>
+    <label>PlayStation region
+      <select id="region">
+        <option value="SE">Sweden</option>
+        <option value="GB">United Kingdom</option>
+        <option value="DE">Germany</option>
+        <option value="US">United States</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Find the cheapest legit copy.</h1>
+    <p>Steam, Epic Games Store, GOG, Humble, Fanatical, Green Man Gaming, Gamesplanet and the PlayStation Store, side by side. Only authorized stores, so every key is a real one.</p>
+    <form id="search" class="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Search a game, e.g. Elden Ring" required minlength="2" aria-label="Game title">
+      <button type="submit">Compare prices</button>
+    </form>
+    <div class="chips" id="suggestions">
+      <button type="button" data-q="Elden Ring">Elden Ring</button>
+      <button type="button" data-q="Hades II">Hades II</button>
+      <button type="button" data-q="Cyberpunk 2077">Cyberpunk 2077</button>
+      <button type="button" data-q="Baldur's Gate 3">Baldur's Gate 3</button>
+      <button type="button" data-q="EA SPORTS FC 26">EA SPORTS FC 26</button>
+    </div>
+  </section>
+
+  <section id="status" class="status" hidden></section>
+  <section id="results" class="results"></section>
+
+  <section class="trust">
+    <h2>Which stores count as trusted?</h2>
+    <div class="trust-grid">
+      <div>
+        <h3>PC stores (live prices)</h3>
+        <p>Steam, Epic Games Store, GOG, Humble Store, Fanatical, Green Man Gaming, Gamesplanet, GameBillet, WinGameStore, IndieGala, Gamesload, GamersGate and DreamGame. All are authorized resellers that get their keys straight from publishers.</p>
+      </div>
+      <div>
+        <h3>PlayStation (live prices)</h3>
+        <p>PS5 and PS4 prices come directly from the PlayStation Store in the region you pick above. Sony sells no third-party PS5 game keys, so the store price is the real floor for a digital copy.</p>
+      </div>
+      <div>
+        <h3>Not included</h3>
+        <p>Grey-market marketplaces such as G2A and Kinguin are left out on purpose. Their keys can be region-locked, resold from stolen cards and revoked, and they block automated price checks anyway.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  PC prices via <a href="https://www.cheapshark.com" target="_blank" rel="noopener">CheapShark</a> (USD, converted with daily ECB rates). PlayStation prices from the PlayStation Store. Prices can change at any time, so double-check at the store before buying.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
