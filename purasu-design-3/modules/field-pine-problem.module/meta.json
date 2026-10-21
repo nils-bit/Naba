@@ -1,5 +1,1 @@
-{
-  "label": "01 — Problem (pine field)",
-  "help_text": "The pine ground. One per page, and it comes first: the reader's own sentence should appear before ours.",
-  "is_available_for_new_content": true
-}
+{ "label": "01 The problem (pine field)", "help_text": "Dark pine band: heading, lead, a hairline grid of conceptual metrics with a caption, and a closing thought.", "is_available_for_new_content": true }

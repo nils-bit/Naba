@@ -1,5 +1,1 @@
-{
-  "label": "04 — Cases",
-  "help_text": "Anonymised. Names are published only with written permission. Numbers are before → after pairs or they are cut.",
-  "is_available_for_new_content": true
-}
+{ "label": "07 Cases", "help_text": "Transformation cases: client, problem, what we removed, what we rebuilt, business impact, and the before → after pair. No cards.", "is_available_for_new_content": true }

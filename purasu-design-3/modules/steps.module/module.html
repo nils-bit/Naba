@@ -1,19 +1,30 @@
-{# Steps — design/landing-template.html:63-76 #}
-<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+{# Steps — numbered stages with a rule on top. Verbs, not nouns.
+   Each step may carry a short detail list (one item per line in the field);
+   all of it is visible, nothing depends on hover. Desktop is a horizontal row,
+   mobile a vertical stack, both via CSS. #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec method" data-stage="{{ module.stage|default('reduce', true) }}">
   {% if module.kicker %}
     <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
   {% endif %}
   <div class="sec-head">
     <h2 class="display-xl">{{ module.heading }}</h2>
-    {% if module.lead %}<div class="pu-body" style="color: var(--text-secondary)">{{ module.lead }}</div>{% endif %}
+    {% if module.lead %}<div class="pu-lead">{{ module.lead }}</div>{% endif %}
   </div>
-  <div class="steps sec-row"{% if module.columns != 'auto' %} style="grid-template-columns: repeat({{ module.columns }}, 1fr)"{% endif %}>
+  <ol class="steps sec-row stagger"{% if module.columns != 'auto' %} style="grid-template-columns: repeat({{ module.columns }}, 1fr)"{% endif %}>
     {% for s in module.steps %}
-      <div class="step">
+      <li class="step">
         <span class="n">{{ s.n }}</span>
-        <div class="pu-h4">{{ s.title }}</div>
-        <div class="pu-body-sm">{{ s.body_text }}</div>
-      </div>
+        <h3 class="step-title">{{ s.title }}</h3>
+        {% if s.body_text %}<div class="pu-body-sm">{{ s.body_text }}</div>{% endif %}
+        {% if s.detail_text %}
+          <ul class="step-detail">
+            {% for d in s.detail_text|split('\n') %}{% if d|trim %}<li>{{ d|trim }}</li>{% endif %}{% endfor %}
+          </ul>
+        {% endif %}
+      </li>
     {% endfor %}
-  </div>
+  </ol>
+  {% if module.statement %}
+    <p class="method-statement reveal">{{ module.statement }}</p>
+  {% endif %}
 </section>

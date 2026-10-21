@@ -15,11 +15,11 @@
 
   {{ standard_header_includes }}
 
-  {% set gf_sans = theme.theme_settings.font_sans.font|default('Geist', true)|replace(' ', '+') %}
-  {% set gf_display = theme.theme_settings.font_display.font|default('Instrument Serif', true)|replace(' ', '+') %}
+  {% set gf_sans = theme.theme_settings.font_sans.font|default('Familjen Grotesk', true)|replace(' ', '+') %}
+  {% set gf_display = theme.theme_settings.font_display.font|default('Familjen Grotesk', true)|replace(' ', '+') %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_sans }}:wght@300;400;500;600;700&family={{ gf_display }}&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_sans }}:wght@400;500;600;700&family={{ gf_display }}:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
   {# No page CSS of its own: every class on this template comes from the design
      system in main.css, which is the point of the landing skeleton — a new page

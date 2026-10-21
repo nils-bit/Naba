@@ -1,5 +1,8 @@
-{# 04 Cases — design/purasu-home-v3.html:736-764 #}
-<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
+{# 07 Cases — transformation, not a service list. Each case reads down the same
+   five rows: client, problem, what we removed, what we rebuilt, business impact.
+   Rows are rule-topped; no cards, no hover lift. Numbers are the before → after
+   pair the client's system was counted from. #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec cases-sec" data-stage="reduce">
   {% if module.kicker %}
     <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
   {% endif %}
@@ -11,48 +14,27 @@
   {% if module.cases %}
     <div class="cases sec-row stagger">
       {% for c in module.cases %}
-        <div class="case">
-          {% if c.client %}<div class="pu-label">{{ c.client }}</div>{% endif %}
-          <div class="pu-h4">{{ c.title }}</div>
-          {% if c.body_text %}<div class="pu-body-sm">{{ c.body_text }}</div>{% endif %}
-          {% if c.outcome %}
-            <div class="case-out"><b>{{ c.outcome_label }}</b>{{ c.outcome }}</div>
-          {% endif %}
+        <article class="case">
+          <h3 class="pu-label case-client">{{ c.client }}</h3>
+          <dl class="case-rows">
+            {% if c.problem %}
+              <div class="case-row"><dt class="pu-label">{{ module.label_problem }}</dt><dd class="pu-body-sm">{{ c.problem }}</dd></div>
+            {% endif %}
+            {% if c.removed %}
+              <div class="case-row case-row-removed"><dt class="pu-label">{{ module.label_removed }}</dt><dd class="pu-body-sm">{{ c.removed }}</dd></div>
+            {% endif %}
+            {% if c.rebuilt %}
+              <div class="case-row"><dt class="pu-label">{{ module.label_rebuilt }}</dt><dd class="pu-body-sm">{{ c.rebuilt }}</dd></div>
+            {% endif %}
+            {% if c.impact %}
+              <div class="case-row"><dt class="pu-label">{{ module.label_impact }}</dt><dd class="pu-body-sm">{{ c.impact }}</dd></div>
+            {% endif %}
+          </dl>
           {% if c.from and c.to %}
-            <div class="case-n"><span class="from">{{ c.from }}</span><span class="to">{{ c.to }}</span></div>
+            <p class="case-n"><span class="from">{{ c.from }}</span><span class="to">{{ c.to }}</span></p>
           {% endif %}
-        </div>
+        </article>
       {% endfor %}
-    </div>
-  {% endif %}
-
-  {% if module.show_checks %}
-    <div class="checks reveal">
-      <div>
-        {% if module.checks.label_text %}
-          <span class="pu-label" style="color: var(--text-muted)">{{ module.checks.label_text }}</span>
-        {% endif %}
-        <h3 class="offer-title" style="margin-top: var(--space-3); max-width: 24ch">{{ module.checks.title }}</h3>
-        {% if module.checks.body_text %}
-          <div class="pu-body" style="margin-top: var(--space-3); color: var(--text-secondary); max-width: 52ch">{{ module.checks.body_text }}</div>
-        {% endif %}
-        {% if module.checks.items %}
-          <ol>
-            {% for i in module.checks.items %}<li><span>{{ i.n }}</span>{{ i.text }}</li>{% endfor %}
-          </ol>
-        {% endif %}
-      </div>
-      <div class="pu-stack" style="gap: var(--space-4)">
-        {% if module.checks.aside %}<div class="pu-body">{{ module.checks.aside }}</div>{% endif %}
-        {% if module.checks.cta_text and module.checks.cta_link.url.href %}
-          <a class="pu-btn pu-btn-primary" href="{{ module.checks.cta_link.url.href }}" style="align-self: flex-start"
-             {% if module.checks.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.checks.cta_text }}</a>
-        {% endif %}
-        {% if module.checks.arrow_text and module.checks.arrow_link.url.href %}
-          <a class="pu-link-arrow" href="{{ module.checks.arrow_link.url.href }}" style="align-self: flex-start"
-             {% if module.checks.arrow_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.checks.arrow_text }}</a>
-        {% endif %}
-      </div>
     </div>
   {% endif %}
 </section>

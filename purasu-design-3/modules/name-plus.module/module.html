@@ -1,17 +1,28 @@
-{# The name — design/purasu-home-v3.html:621-636 #}
-<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec">
-  <div class="name reveal">
-    <div class="name-jp" lang="ja">{{ module.jp }}<small lang="en">{{ module.jp_gloss }}</small></div>
-    <div class="pu-stack" style="gap: var(--space-4)">
-      <h2 class="display-xl" style="max-width: 18ch">{{ module.heading }}</h2>
-      {% if module.lead %}<div class="pu-lead" style="max-width: 46ch">{{ module.lead }}</div>{% endif %}
-      <div class="sum" aria-label="{{ module.sum.aria_label }}">
-        <span><s>{{ module.sum.a }}</s><span class="lbl">{{ module.sum.a_label }}</span></span>
-        <span class="op">{{ module.sum.op_1 }}</span>
-        <span>{{ module.sum.b }}<span class="lbl">{{ module.sum.b_label }}</span></span>
-        <span class="op">{{ module.sum.op_2 }}</span>
-        <span>{{ module.sum.c }}<span class="lbl">{{ module.sum.c_label }}</span></span>
+{# The brand moment — the simplest section on the page. The name set large, the
+   gloss, a short narrative whose "more" lines are struck out as the reader
+   arrives (CSS transition on .is-in, added by site.js; final state under
+   reduced motion or without JS), then the two closing lines. #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="pu-container sec brand" data-stage="clear">
+  <div class="brand-inner">
+    <h2 class="brand-name display-xl">{{ module.heading }}</h2>
+    {% if module.jp %}
+      <p class="brand-jp"><span lang="ja">{{ module.jp }}</span>{% if module.jp_gloss %}<span class="pu-label brand-gloss">{{ module.jp_gloss }}</span>{% endif %}</p>
+    {% endif %}
+
+    {% if module.narrative_intro %}
+      <p class="pu-lead brand-intro">{{ module.narrative_intro }}</p>
+    {% endif %}
+    {% if module.more_items %}
+      <ul class="brand-more" data-strike>
+        {% for i in module.more_items %}<li>{{ i.text }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if module.close_1 or module.close_2 %}
+      <div class="brand-close reveal">
+        {% if module.close_1 %}<p class="display-xl">{{ module.close_1 }}</p>{% endif %}
+        {% if module.close_2 %}<p class="display-xl brand-close-2">{{ module.close_2 }}</p>{% endif %}
       </div>
-    </div>
+    {% endif %}
   </div>
 </section>

@@ -2,7 +2,8 @@
   {
     "type": "group",
     "name": "items",
-    "label": "Entries",
+    "label": "Items",
+    "help_text": "The noise strip under the hero: the names things accumulate in an overloaded portal. Each renders struck through. Conceptual, not customer data.",
     "occurrence": {
       "min": 1,
       "max": 24,
@@ -11,35 +12,35 @@
     },
     "default": [
       {
-        "text": "Stage · Verbal yes"
+        "text": "PROPERTY_247"
       },
       {
-        "text": "Report · Weekly pipeline v3"
+        "text": "WORKFLOW_63"
       },
       {
-        "text": "Field · Lead source 2"
+        "text": "DEAL_STAGE_14"
       },
       {
-        "text": "Workflow · Friday CSV export"
+        "text": "REPORT_FINAL_V3"
       },
       {
-        "text": "Field · Industry (free text)"
+        "text": "OLD_LEAD_STATUS"
       },
       {
-        "text": "List · Q3 nurture (2021)"
+        "text": "PIPELINE_02"
       },
       {
-        "text": "Dashboard · Sales overview copy"
+        "text": "DASHBOARD_COPY_2"
       },
       {
-        "text": "Contacts · 18 700 untouched 2y+"
+        "text": "LIST_Q3_NURTURE_2021"
       }
     ],
     "children": [
       {
         "type": "text",
         "name": "text",
-        "label": "Entry",
+        "label": "Text",
         "default": ""
       }
     ]

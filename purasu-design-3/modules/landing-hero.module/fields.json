@@ -54,7 +54,7 @@
         "type": "link",
         "name": "link",
         "label": "Link",
-        "help_text": "Leave empty for the current page — it renders as plain text.",
+        "help_text": "Leave empty for the current page. it renders as plain text.",
         "supported_types": [
           "EXTERNAL",
           "CONTENT"
@@ -87,7 +87,7 @@
     "type": "group",
     "name": "byline",
     "label": "Byline",
-    "help_text": "Short facts under the lead — date, seats, organiser. Mark one as the seats line to set it in the accent.",
+    "help_text": "Short facts under the lead. date, seats, organiser. Mark one as the seats line to set it in the accent.",
     "occurrence": {
       "min": 0,
       "max": 5,

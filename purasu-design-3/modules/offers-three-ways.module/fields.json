@@ -103,7 +103,7 @@
         "featured": true,
         "step": "02",
         "title": "Take out what's in the way",
-        "price": "From €5,000 · 100–300 hours · 3–6 months",
+        "price": "From €5,000 · 100-300 hours · 3-6 months",
         "in_label": "Included",
         "in_items": [
           {
@@ -133,7 +133,7 @@
         "featured": false,
         "step": "03",
         "title": "Keep it from growing back",
-        "price": "1–2 days a month · priced after the audit",
+        "price": "1-2 days a month · priced after the audit",
         "in_label": "Included",
         "in_items": [
           {
@@ -175,7 +175,7 @@
         "type": "text",
         "name": "head_right",
         "label": "Head, right side",
-        "help_text": "Used by the \"price last\" layout — a duration or cadence, e.g. \"3–4 weeks\". The featured card sets it in the emphasis slot.",
+        "help_text": "Used by the \"price last\" layout. a duration or cadence, e.g. \"3-4 weeks\". The featured card sets it in the emphasis slot.",
         "default": ""
       },
       {

@@ -3,20 +3,19 @@
     "type": "text",
     "name": "section_id",
     "label": "Section id",
-    "help_text": "Used by the section index and the nav anchors.",
     "default": "problem"
   },
   {
     "type": "text",
     "name": "kicker_number",
     "label": "Kicker number",
-    "default": "01"
+    "default": ""
   },
   {
     "type": "text",
     "name": "kicker",
     "label": "Kicker",
-    "default": "The problem"
+    "default": ""
   },
   {
     "type": "text",
@@ -28,36 +27,76 @@
     "type": "richtext",
     "name": "lead",
     "label": "Lead",
-    "default": "Nobody's job was ever taking things out, so for five years everything that touched your go-to-market got added to it."
+    "default": ""
   },
   {
     "type": "richtext",
     "name": "body_text",
     "label": "Body",
-    "help_text": "Measures are set in ch, so long Swedish and Danish copy reflows rather than overflowing.",
-    "default": "<p>Eleven stages. Reports nobody opens. Twenty-five thousand contacts, three quarters untouched for two years. Sales says the leads are wrong; marketing says there are plenty; both are reading the same records and neither believes them.</p><p>It's called <strong>System Bloat</strong>, and it doesn't arrive. It accumulates.</p><p>Every vendor now wants to put <strong>AI</strong> on top of it. AI is the strongest argument yet for taking things out first: an agent can only be as clear as the definitions it runs on. Once the system can say who a customer is, AI does real work. Until then it moves the confusion faster.</p>"
+    "default": ""
+  },
+  {
+    "type": "group",
+    "name": "metrics",
+    "label": "Metrics grid",
+    "help_text": "Conceptual examples of accumulated complexity. Not customer data; the caption says so.",
+    "occurrence": {
+      "min": 0,
+      "max": 8,
+      "sorting_label_field": "label_text",
+      "default": 6
+    },
+    "default": [
+      {
+        "value": "247",
+        "label_text": "Properties"
+      },
+      {
+        "value": "14",
+        "label_text": "Pipeline stages"
+      },
+      {
+        "value": "63",
+        "label_text": "Active workflows"
+      },
+      {
+        "value": "29",
+        "label_text": "Dashboards"
+      },
+      {
+        "value": "?",
+        "label_text": "Which report is correct"
+      },
+      {
+        "value": "Excel",
+        "label_text": "Where forecasting actually happens"
+      }
+    ],
+    "children": [
+      {
+        "type": "text",
+        "name": "value",
+        "label": "Value",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "name": "label_text",
+        "label": "Label",
+        "default": ""
+      }
+    ]
   },
   {
     "type": "text",
-    "name": "link_text",
-    "label": "Arrow link",
-    "default": "Why most companies are not ready to be data-driven"
+    "name": "metrics_caption",
+    "label": "Grid caption",
+    "default": "Illustrative, not customer data."
   },
   {
-    "type": "link",
-    "name": "link",
-    "label": "Arrow link URL",
-    "supported_types": [
-      "EXTERNAL",
-      "CONTENT",
-      "BLOG"
-    ],
-    "default": {
-      "url": {
-        "href": "/writing",
-        "type": "EXTERNAL"
-      },
-      "open_in_new_tab": false
-    }
+    "type": "text",
+    "name": "thought",
+    "label": "Closing thought",
+    "default": ""
   }
 ]

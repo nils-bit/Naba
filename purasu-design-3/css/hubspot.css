@@ -62,12 +62,14 @@ body > .body-wrapper,
    same paragraph rhythm wherever it appears. */
 .prose > p + p { margin-top: var(--space-4); }
 
-/* DESIGN-SYSTEM.md: "No italics anywhere. The italic axis is not loaded and `em`
-   inside display type is reset to upright, coloured accent instead." main.css
-   implements that for .pu-display-1/-2/-3, but the hero <h1> carries none of
-   those classes — the reference pages got the effect with a hand-written inline
-   style instead. An editor pressing italic in the rich-text heading would
-   otherwise get grey italics, which the system explicitly forbids. Same
-   declarations as main.css's own rule. */
+/* Emphasis in the hero headline: the serif, italic, in ink — the same rule
+   main.css applies to display type. The hero <h1> carries no display class, so
+   an editor pressing italic in the rich-text heading gets this, not a plain
+   slanted grotesk. */
 .hero h1 em,
-.hero h1 i { font-style: normal; color: var(--text-accent); }
+.hero h1 i { font-style: normal; font-weight: inherit; color: inherit; }
+
+/* Skip link. Templates used to carry it as an inline-styled anchor with
+   onfocus/onblur handlers; a :focus rule needs no script. */
+.skip-link { position: absolute; left: var(--gutter); top: -100px; z-index: 60; padding: 10px 14px; background: var(--n-950); color: var(--n-25); border-radius: var(--radius-sm); text-decoration: none; }
+.skip-link:focus { top: 14px; }

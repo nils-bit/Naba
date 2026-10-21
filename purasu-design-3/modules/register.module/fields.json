@@ -33,7 +33,7 @@
     "type": "richtext",
     "name": "lead",
     "label": "Lead",
-    "default": "Fredag 25 september 2026, 08:30–09:30 på Zoom."
+    "default": "Fredag 25 september 2026, 08:30-09:30 på Zoom."
   },
   {
     "type": "richtext",
@@ -222,7 +222,7 @@
         "type": "text",
         "name": "heading",
         "label": "Heading",
-        "default": "Toppen – du är anmäld!"
+        "default": "Toppen - du är anmäld!"
       },
       {
         "type": "richtext",
@@ -272,7 +272,7 @@
         "type": "text",
         "name": "title",
         "label": "Title",
-        "default": "Off The Record — Purasu"
+        "default": "Off The Record. Purasu"
       },
       {
         "type": "text",

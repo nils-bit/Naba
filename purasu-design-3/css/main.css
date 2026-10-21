@@ -1,7 +1,10 @@
-/* Purasu Design 3 — theme CSS.
-   Generated from docs/design-handoff-purasu-design-3/styles.css by concatenating
-   tokens/*.css in that file's exact import order. Do not edit token values here;
-   edit the handoff and regenerate. Google Fonts is loaded from the template <head>.
+/* Purasu — theme CSS.
+   Token layer revised 2026-09-22 for the CRM Reduction relaunch: the Design 3
+   values (warm paper, clay, pine, Instrument Serif display) are replaced by the
+   live site's own identity — ink #1c1b19, paper #fbfaf7, signal #d8481f — with
+   a neutral grotesk carrying every headline and the serif kept for emphasis
+   only. Variable names are unchanged so every component keeps working.
+   Google Fonts is loaded from the template <head>.
 */
 
 /* ===========================================================================
@@ -11,48 +14,48 @@
   /* --- Base ramps ------------------------------------------------------ */
   /* Warm neutral. The whole system lives here; color is the exception. */
   --n-0:   #ffffff;
-  --n-25:  #fbfaf8;
-  --n-50:  #f4f2ed;
-  --n-100: #eae7e0;
-  --n-200: #d9d5cc;
-  --n-300: #beb9ae;
-  --n-400: #9c978c;
-  --n-500: #77726a;
-  --n-600: #55524b;
-  --n-700: #3a3833;
-  --n-800: #23221e;
-  --n-900: #14130f;
-  --n-950: #0b0a08;
+  --n-25:  #fbfaf7;
+  --n-50:  #f4f2ee;
+  --n-100: #ebe8e2;
+  --n-200: #d9d5cd;
+  --n-300: #b9b4aa;
+  --n-400: #948e84;
+  --n-500: #6e6a63;
+  --n-600: #56524c;
+  --n-700: #3a3835;
+  --n-800: #262522;
+  --n-900: #1c1b19;
+  --n-950: #121110;
 
   /* Clay — the single brand accent. Used for one thing per view. */
-  --clay-100: #f6e7e1;
-  --clay-200: #ebcbbf;
-  --clay-300: #d89e88;
-  --clay-400: #be6a4b;
-  --clay-500: #8c3a22;
-  --clay-600: #78301b;
-  --clay-700: #612616;
-  --clay-800: #451a0f;
+  --clay-100: #fbe8e0;
+  --clay-200: #f6c9b8;
+  --clay-300: #ee9a7e;
+  --clay-400: #e4673f;
+  --clay-500: #d8481f;
+  --clay-600: #b93a16;
+  --clay-700: #932c10;
+  --clay-800: #6a1f0b;
 
   /* Pine — the cool counterweight to clay. Dark sections, secondary
      narratives, data series two. */
-  --pine-100: #dfe9e4;
-  --pine-200: #b9d0c8;
-  --pine-300: #7fa89c;
-  --pine-400: #4a7a6d;
-  --pine-500: #1f4b45;
-  --pine-600: #183c37;
-  --pine-700: #12302c;
-  --pine-800: #0c211f;
+  --pine-100: #ebe8e2;
+  --pine-200: #d9d5cd;
+  --pine-300: #948e84;
+  --pine-400: #56524c;
+  --pine-500: #3a3835;
+  --pine-600: #2b2a27;
+  --pine-700: #232220;
+  --pine-800: #1c1b19;
 
   /* Ochre — the bright note. Highlights, chart peaks, one badge. */
   --ochre-100: #fbeed2;
   --ochre-200: #f4d99b;
-  --ochre-300: #e6b55a;
-  --ochre-400: #d19426;
+  --ochre-300: #ee9a7e;
+  --ochre-400: #e4673f;
   --ochre-500: #a9741c;
   --ochre-600: #8a5d15;
-  --ochre-700: #6a4711;
+  --ochre-700: #932c10;
   --ochre-800: #4a310b;
 
   /* Status. Saturated enough to read at caption size. */
@@ -102,21 +105,22 @@
    tokens/typography.css
    ========================================================================== */
 :root {
-  --font-display: "Instrument Serif", "Times New Roman", serif;
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-display: 600;
 
-  /* Display — Instrument Serif, set very large and very tight. */
+  /* Display — the grotesk, set very large, heavy and tight. */
   --size-display-1: clamp(3.5rem, 8vw, 8rem);
   --size-display-2: clamp(2.75rem, 5.5vw, 5rem);
   --size-display-3: clamp(2.25rem, 3.6vw, 3.25rem);
-  --lh-display: 0.94;
-  --ls-display: -0.022em;
+  --lh-display: 0.95;
+  --ls-display: -0.03em;
 
   /* Headings — Geist. */
   --size-h1: 3rem;
@@ -165,10 +169,10 @@
   --section-y-tight: clamp(var(--space-7), 6vw, var(--space-9));
 
   --radius-none: 0;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
   --radius-pill: 999px;
 
   --container: 1200px;
@@ -188,10 +192,10 @@
   /* Elevation is nearly absent by design. Surfaces separate by hairline and
      whitespace; shadow only appears on things that genuinely float. */
   --shadow-none: none;
-  --shadow-xs: 0 1px 2px rgba(20, 19, 15, 0.05);
-  --shadow-sm: 0 1px 3px rgba(20, 19, 15, 0.06), 0 6px 16px -8px rgba(20, 19, 15, 0.08);
-  --shadow-md: 0 2px 6px rgba(20, 19, 15, 0.06), 0 18px 40px -16px rgba(20, 19, 15, 0.14);
-  --shadow-lg: 0 4px 12px rgba(20, 19, 15, 0.07), 0 40px 80px -28px rgba(20, 19, 15, 0.22);
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
   --shadow-inset-hairline: inset 0 0 0 1px var(--border-hairline);
 }
 
@@ -297,11 +301,11 @@ svg { stroke-width: 1.5; }
 .pu-rule { height: 1px; background: var(--border-hairline); border: 0; margin: 0; }
 
 /* Type ------------------------------------------------------------- */
-.pu-display-1 { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: var(--size-display-1); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
-.pu-display-2 { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: var(--size-display-2); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
-.pu-display-3 { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: var(--size-display-3); line-height: 1.04; letter-spacing: var(--ls-display); }
-/* Emphasis inside display type is carried by colour, never by italics. */
-.pu-display-1 em, .pu-display-2 em, .pu-display-3 em { font-style: normal; color: var(--text-accent); }
+.pu-display-1 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--size-display-1); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+.pu-display-2 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--size-display-2); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+.pu-display-3 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--size-display-3); line-height: 1.04; letter-spacing: var(--ls-display); }
+/* No italics and no second face: emphasis in display type is not styled. */
+.pu-display-1 em, .pu-display-2 em, .pu-display-3 em, .display-xl em { font-style: normal; font-weight: inherit; color: inherit; }
 .pu-h1 { font-size: var(--size-h1); }
 .pu-h2 { font-size: var(--size-h2); }
 .pu-h3 { font-size: var(--size-h3); }
@@ -318,7 +322,7 @@ svg { stroke-width: 1.5; }
   text-transform: uppercase;
   color: var(--text-muted);
 }
-.pu-numeral { font-family: var(--font-display); font-size: var(--size-display-2); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pu-numeral { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--size-display-2); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .pu-muted { color: var(--text-secondary); }
 .pu-accent { color: var(--text-accent); }
 .pu-accent-2 { color: var(--text-accent-2); }
@@ -326,7 +330,7 @@ svg { stroke-width: 1.5; }
 
 /* Buttons ---------------------------------------------------------- */
 .pu-btn {
-  --btn-pad-y: 12px;
+  --btn-pad-y: 14px;
   --btn-pad-x: 22px;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   padding: var(--btn-pad-y) var(--btn-pad-x);
@@ -557,11 +561,10 @@ svg { stroke-width: 1.5; }
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-6);
   padding: var(--space-4) var(--gutter);
-  background: color-mix(in srgb, var(--surface-page) 78%, transparent);
-  backdrop-filter: saturate(1.6) blur(18px);
+  background: var(--surface-page);
   border-bottom: 1px solid var(--border-hairline);
 }
-.pu-nav-brand { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.02em; color: var(--text-primary); text-decoration: none; }
+.pu-nav-brand { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 1.25rem; letter-spacing: -0.02em; color: var(--text-primary); text-decoration: none; }
 .pu-nav-links { display: flex; align-items: center; gap: var(--space-5); }
 .pu-nav-link { font-size: var(--size-body-sm); color: var(--text-secondary); text-decoration: none; transition: var(--transition-control); }
 .pu-nav-link:hover, .pu-nav-link[aria-current="page"] { color: var(--text-primary); text-decoration: none; }
@@ -620,17 +623,17 @@ svg { stroke-width: 1.5; }
 .two-even { grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-8); }
 
 /* Type furniture ------------------------------------------------------ */
-.display-xl { font-family: var(--font-display); font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 0.96; letter-spacing: -0.028em; }
+.display-xl { font-family: var(--font-display); font-weight: var(--weight-display); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 0.96; letter-spacing: -0.03em; }
 .kicker { display: inline-flex; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-secondary); }
 .kicker b { font-weight: var(--weight-regular); color: var(--text-accent); }
-.big-n { font-family: var(--font-display); font-size: clamp(6rem, 18vw, 16rem); line-height: 0.85; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.big-n { font-family: var(--font-display); font-weight: var(--weight-display); font-size: clamp(6rem, 18vw, 16rem); line-height: 0.85; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .crumbs { display: flex; gap: var(--space-3); align-items: center; font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
 .crumbs a { color: inherit; text-decoration: none; }
 .crumbs a:hover { color: var(--text-primary); }
 
 /* Before → after: the struck number and the serif result --------------- */
 .from { font-family: var(--font-mono); font-size: var(--size-body-sm); color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--clay-500); font-variant-numeric: tabular-nums; }
-.to { font-family: var(--font-display); font-size: 2.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.to { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 2.25rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .sum { display: flex; align-items: start; gap: var(--space-5); font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1; }
 .sum .op { font-family: var(--font-mono); font-size: 1.5rem; color: var(--text-accent); align-self: start; margin-top: .25em; }
 .sum .lbl { font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); display: block; margin-top: 8px; white-space: nowrap; }

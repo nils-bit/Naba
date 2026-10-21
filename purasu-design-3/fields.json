@@ -3,46 +3,46 @@
     "type": "group",
     "name": "theme_settings",
     "label": "Purasu Design 3",
-    "help_text": "The design system's token values live in css/main.css and are deliberately not editable here. Only the handful of decisions below are exposed — changing anything else means changing the design system.",
+    "help_text": "Token values live in css/main.css. Only these decisions are exposed. Identity: ink, paper and the signal accent from purasu.agency; one grotesk for everything, no serif, no italics.",
     "children": [
       {
         "type": "color",
         "name": "surface_page",
         "label": "Page ground",
-        "help_text": "Warm near-white. The whole system lives on this.",
+        "help_text": "Warm off-white. The live site's paper.",
         "default": {
-          "color": "#fbfaf8",
+          "color": "#fbfaf7",
           "opacity": 100
         }
       },
       {
         "type": "color",
         "name": "surface_accent",
-        "label": "Accent — clay",
-        "help_text": "The single brand accent. Appears once per view: one button, or one eyebrow, or one link. Not all three.",
+        "label": "Accent — signal",
+        "help_text": "The single accent: the colour of the + mark. Kicker numbers, strike-throughs, one element per view.",
         "default": {
-          "color": "#8c3a22",
+          "color": "#d8481f",
           "opacity": 100
         }
       },
       {
         "type": "color",
         "name": "surface_accent_2",
-        "label": "Counterweight — pine",
-        "help_text": "The cool counterweight. One pine field per page, for the quotes.",
+        "label": "Dark band — ink",
+        "help_text": "Near black. The problem band and the closing block. At most two dark bands per page.",
         "default": {
-          "color": "#1f4b45",
+          "color": "#1c1b19",
           "opacity": 100
         }
       },
       {
         "type": "font",
         "name": "font_display",
-        "label": "Display font",
-        "help_text": "Set large and tight. Substitution flagged: Instrument Serif stands in until licensed brand faces arrive.",
+        "label": "Headline font",
+        "help_text": "A neutral European grotesk, set large, heavy and tight. Familjen Grotesk is the face purasu.agency already loads.",
         "default": {
-          "font": "Instrument Serif",
-          "fallback": "'Times New Roman', serif",
+          "font": "Familjen Grotesk",
+          "fallback": "ui-sans-serif, system-ui, sans-serif",
           "font_set": "GOOGLE"
         }
       },
@@ -50,9 +50,9 @@
         "type": "font",
         "name": "font_sans",
         "label": "Body font",
-        "help_text": "Everything that is not display type. Substitution flagged: Geist stands in for a neutral Swiss-adjacent grotesk.",
+        "help_text": "Body, UI, labels, buttons and numbers. Same family as the headlines by default.",
         "default": {
-          "font": "Geist",
+          "font": "Familjen Grotesk",
           "fallback": "ui-sans-serif, system-ui, sans-serif",
           "font_set": "GOOGLE"
         }

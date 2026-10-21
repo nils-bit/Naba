@@ -8,7 +8,7 @@
     ],
     "children": [
       { "type": "text", "name": "label_text", "label": "Label", "default": "" },
-      { "type": "link", "name": "link", "label": "Link", "help_text": "Leave empty for the current page — it renders as plain text.", "supported_types": ["EXTERNAL", "CONTENT"], "default": { "url": { "href": "", "type": "EXTERNAL" }, "open_in_new_tab": false } }
+      { "type": "link", "name": "link", "label": "Link", "help_text": "Leave empty for the current page. it renders as plain text.", "supported_types": ["EXTERNAL", "CONTENT"], "default": { "url": { "href": "", "type": "EXTERNAL" }, "open_in_new_tab": false } }
     ]
   },
   {
