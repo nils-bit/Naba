@@ -25,7 +25,7 @@
     "type": "richtext",
     "name": "brand_text",
     "label": "Brand line",
-    "default": "<span lang=\"ja\">プラス</span> Purasu is Japanese for plus. We subtract so that you end up with more."
+    "default": ""
   },
   {
     "type": "text",
@@ -41,120 +41,11 @@
       "min": 0,
       "max": 4,
       "sorting_label_field": "label",
-      "default": 4
+      "default": 2
     },
     "default": [
       {
-        "links": [
-          {
-            "text": "HubSpot & CRM",
-            "link": {
-              "url": {
-                "href": "/services/crm",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          },
-          {
-            "text": "Data & definitions",
-            "link": {
-              "url": {
-                "href": "/services/data",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          },
-          {
-            "text": "Reporting & integrations",
-            "link": {
-              "url": {
-                "href": "/services/reporting",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          },
-          {
-            "text": "Signal-based prospecting",
-            "link": {
-              "url": {
-                "href": "/services/signals",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          },
-          {
-            "text": "Retainer",
-            "link": {
-              "url": {
-                "href": "/services/retainer",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          }
-        ],
-        "label_text": "Services"
-      },
-      {
-        "links": [
-          {
-            "text": "What we do",
-            "link": {
-              "url": {
-                "href": "#services",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          },
-          {
-            "text": "Three ways in",
-            "link": {
-              "url": {
-                "href": "#process",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          },
-          {
-            "text": "Cases",
-            "link": {
-              "url": {
-                "href": "#cases",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          },
-          {
-            "text": "Writing",
-            "link": {
-              "url": {
-                "href": "/writing",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          },
-          {
-            "text": "Audit & pricing",
-            "link": {
-              "url": {
-                "href": "#pricing",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": false
-            }
-          }
-        ],
-        "label_text": "Site"
-      },
-      {
+        "label_text": "Contact",
         "links": [
           {
             "text": "hej@purasu.se",
@@ -177,16 +68,6 @@
             }
           },
           {
-            "text": "Book 30 minutes",
-            "link": {
-              "url": {
-                "href": "https://calendly.com/nils-w/30min",
-                "type": "EXTERNAL"
-              },
-              "open_in_new_tab": true
-            }
-          },
-          {
             "text": "LinkedIn",
             "link": {
               "url": {
@@ -196,11 +77,51 @@
               "open_in_new_tab": true
             }
           }
-        ],
-        "label_text": "Contact"
+        ]
       },
       {
+        "label_text": "Site",
         "links": [
+          {
+            "text": "CRM Reduction",
+            "link": {
+              "url": {
+                "href": "#method",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "HubSpot",
+            "link": {
+              "url": {
+                "href": "#hubspot",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Cases",
+            "link": {
+              "url": {
+                "href": "#cases",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "Insights",
+            "link": {
+              "url": {
+                "href": "/blogg",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
           {
             "text": "Privacy policy",
             "link": {
@@ -221,8 +142,7 @@
               "open_in_new_tab": false
             }
           }
-        ],
-        "label_text": "Legal"
+        ]
       }
     ],
     "children": [
@@ -261,6 +181,38 @@
             "default": {
               "url": {
                 "href": "#",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          }
+        ],
+        "default": [
+          {
+            "text": "",
+            "link": {
+              "url": {
+                "href": "",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "",
+            "link": {
+              "url": {
+                "href": "",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false
+            }
+          },
+          {
+            "text": "",
+            "link": {
+              "url": {
+                "href": "",
                 "type": "EXTERNAL"
               },
               "open_in_new_tab": false

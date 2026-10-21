@@ -37,6 +37,6 @@
     "type": "richtext",
     "name": "legal",
     "label": "Legal line",
-    "default": "Purasu — Integritetspolicy: <a href=\"/integritetspolicy\">purasu.agency/integritetspolicy</a>"
+    "default": "Purasu. Integritetspolicy: <a href=\"/integritetspolicy\">purasu.agency/integritetspolicy</a>"
   }
 ]

@@ -9,13 +9,13 @@
     "type": "text",
     "name": "kicker_number",
     "label": "Kicker number",
-    "default": "04"
+    "default": ""
   },
   {
     "type": "text",
     "name": "kicker",
     "label": "Kicker",
-    "default": "Cases"
+    "default": ""
   },
   {
     "type": "text",
@@ -27,45 +27,70 @@
     "type": "richtext",
     "name": "lead",
     "label": "Lead",
-    "default": "Anonymised. We publish names only with written permission; the numbers are real."
+    "default": ""
+  },
+  {
+    "type": "text",
+    "name": "label_problem",
+    "label": "Row label: problem",
+    "default": "Problem"
+  },
+  {
+    "type": "text",
+    "name": "label_removed",
+    "label": "Row label: removed",
+    "default": "What we removed"
+  },
+  {
+    "type": "text",
+    "name": "label_rebuilt",
+    "label": "Row label: rebuilt",
+    "default": "What we rebuilt"
+  },
+  {
+    "type": "text",
+    "name": "label_impact",
+    "label": "Row label: impact",
+    "default": "Business impact"
   },
   {
     "type": "group",
     "name": "cases",
     "label": "Cases",
+    "help_text": "Use only outcomes you can stand behind. Leave a row empty rather than fill it with a guess.",
     "occurrence": {
       "min": 0,
       "max": 6,
-      "sorting_label_field": "title",
+      "sorting_label_field": "client",
       "default": 3
     },
     "default": [
       {
-        "client": "Industrial manufacturer · Sweden · 40 sellers",
-        "title": "A pipeline nobody could describe out loud",
-        "outcome_label": "Business outcome",
-        "outcome": "One forecast instead of three versions, read in the sales meeting rather than rebuilt for it. Reps log without being chased.",
+        "client": "Industrial manufacturer, Sweden, 40 sellers",
+        "problem": "",
+        "removed": "Four of eleven stages, and the reports that only measured the confusion.",
+        "rebuilt": "",
+        "impact": "",
         "from": "11 stages",
-        "to": "7",
-        "body_text": "Four of the eleven stages were the same stage under different names. The pipeline went from 11 stages to 7."
+        "to": "7"
       },
       {
-        "client": "B2B software · Sweden + Benelux",
-        "title": "Reports measured by what anyone opened",
-        "outcome_label": "Business outcome",
-        "outcome": "The board pack comes out of the CRM on Monday morning, four days earlier than the Friday export it replaced.",
+        "client": "B2B software, Sweden + Benelux",
+        "problem": "",
+        "removed": "142 reports. Eight carried every decision.",
+        "rebuilt": "",
+        "impact": "",
         "from": "150 reports",
-        "to": "8",
-        "body_text": "A quarter of logging before touching anything. Eight reports carried every decision, so 150 reports became 8."
+        "to": "8"
       },
       {
-        "client": "Professional services · Denmark · replatform",
-        "title": "Fields nobody could define",
-        "outcome_label": "Business outcome",
-        "outcome": "A form prospects finish, and a record a seller reads in one screen instead of ninety-two properties.",
+        "client": "Professional services, Denmark, replatform",
+        "problem": "",
+        "removed": "68 properties, each checked against the reports that used it.",
+        "rebuilt": "",
+        "impact": "",
         "from": "92 fields",
-        "to": "24",
-        "body_text": "Every custom field was read against the reports and workflows that used it. 92 contact properties became 24, each with an owner and a written reason."
+        "to": "24"
       }
     ],
     "children": [
@@ -73,174 +98,43 @@
         "type": "text",
         "name": "client",
         "label": "Client line",
-        "help_text": "Anonymised unless written permission exists.",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "name": "title",
-        "label": "Title",
         "default": ""
       },
       {
         "type": "richtext",
-        "name": "body_text",
-        "label": "Body",
+        "name": "problem",
+        "label": "Problem",
         "default": ""
       },
       {
-        "type": "text",
-        "name": "outcome_label",
-        "label": "Outcome label",
-        "default": "Business outcome"
+        "type": "richtext",
+        "name": "removed",
+        "label": "What we removed",
+        "default": ""
       },
       {
         "type": "richtext",
-        "name": "outcome",
-        "label": "Outcome",
+        "name": "rebuilt",
+        "label": "What we rebuilt",
+        "default": ""
+      },
+      {
+        "type": "richtext",
+        "name": "impact",
+        "label": "Business impact",
         "default": ""
       },
       {
         "type": "text",
         "name": "from",
-        "label": "Before",
-        "help_text": "Set in mono and struck through in clay.",
+        "label": "Before (struck)",
         "default": ""
       },
       {
         "type": "text",
         "name": "to",
         "label": "After",
-        "help_text": "Set in the display face.",
         "default": ""
-      }
-    ]
-  },
-  {
-    "type": "boolean",
-    "name": "show_checks",
-    "label": "Show the three checks",
-    "display": "toggle",
-    "default": true
-  },
-  {
-    "type": "group",
-    "name": "checks",
-    "label": "The three checks",
-    "visibility": {
-      "controlling_field": "show_checks",
-      "operator": "EQUAL",
-      "controlling_value_regex": "true"
-    },
-    "children": [
-      {
-        "type": "text",
-        "name": "label_text",
-        "label": "Label",
-        "default": "Run it without us"
-      },
-      {
-        "type": "text",
-        "name": "title",
-        "label": "Title",
-        "default": "The three checks every audit starts with"
-      },
-      {
-        "type": "richtext",
-        "name": "body_text",
-        "label": "Body",
-        "default": "You can run these on your own CRM this afternoon. They are the same three we run in week one, and they tell you whether an audit is worth paying for."
-      },
-      {
-        "type": "group",
-        "name": "items",
-        "label": "Checks",
-        "occurrence": {
-          "min": 0,
-          "max": 6,
-          "sorting_label_field": "text",
-          "default": 3
-        },
-        "default": [
-          {
-            "n": "01",
-            "text": "Stages no deal has ever exited. Read stage history for the last four quarters."
-          },
-          {
-            "n": "02",
-            "text": "Reports nobody opened. HubSpot and Salesforce both log a last-viewed date."
-          },
-          {
-            "n": "03",
-            "text": "Records nobody touched. Contacts with no activity in twenty-four months."
-          }
-        ],
-        "children": [
-          {
-            "type": "text",
-            "name": "n",
-            "label": "Number",
-            "default": ""
-          },
-          {
-            "type": "text",
-            "name": "text",
-            "label": "Check",
-            "default": ""
-          }
-        ]
-      },
-      {
-        "type": "richtext",
-        "name": "aside",
-        "label": "Aside",
-        "default": "If the three come back small, you don't need us. If they come back the way they usually do, there are two ways on."
-      },
-      {
-        "type": "text",
-        "name": "cta_text",
-        "label": "CTA label",
-        "default": "Book 30 minutes"
-      },
-      {
-        "type": "link",
-        "name": "cta_link",
-        "label": "CTA link",
-        "supported_types": [
-          "EXTERNAL",
-          "CONTENT",
-          "EMAIL_ADDRESS"
-        ],
-        "default": {
-          "url": {
-            "href": "https://calendly.com/nils-w/30min",
-            "type": "EXTERNAL"
-          },
-          "open_in_new_tab": true
-        }
-      },
-      {
-        "type": "text",
-        "name": "arrow_text",
-        "label": "Arrow link",
-        "default": "One email a month on reducing clutter"
-      },
-      {
-        "type": "link",
-        "name": "arrow_link",
-        "label": "Arrow link URL",
-        "supported_types": [
-          "EXTERNAL",
-          "CONTENT",
-          "BLOG"
-        ],
-        "default": {
-          "url": {
-            "href": "/writing#subscribe",
-            "type": "EXTERNAL"
-          },
-          "open_in_new_tab": false
-        }
       }
     ]
   }

@@ -1,7 +1,7 @@
 <!--
   templateType: page
   isAvailableForNewContent: true
-  label: Purasu Design 3 — Home
+  label: Purasu Design 3 — Home (CRM Reduction)
 -->
 <!DOCTYPE html>
 <html lang="{{ html_lang }}" {{ html_lang_dir }}>
@@ -9,24 +9,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  {# HubSpot analytics in cookieless mode: no consent banner needed.
-     The doNotTrack push has to run before the tracking loader, which HubSpot
-     injects itself further down standard_header_includes — so this stays above
-     it. The reference page hard-coded the loader as well; on a CMS page that
-     would load it twice. #}
+  {# HubSpot analytics in cookieless mode: no consent banner needed. The
+     doNotTrack push has to run before the tracking loader, which HubSpot
+     injects itself further down standard_header_includes. #}
   <script>window._hsq = window._hsq || []; window._hsq.push(['doNotTrack', { track: true }]);</script>
 
   {{ standard_header_includes }}
 
-  {# Fonts. Substitution flagged in DESIGN-SYSTEM.md: Geist and Instrument Serif
-     stand in until licensed brand faces arrive. Built from the theme fields so
-     changing a face in theme settings also loads it. Geist Mono is the eyebrow
-     face and is not a theme decision. #}
-  {% set gf_sans = theme.theme_settings.font_sans.font|default('Geist', true)|replace(' ', '+') %}
-  {% set gf_display = theme.theme_settings.font_display.font|default('Instrument Serif', true)|replace(' ', '+') %}
+  {# Fonts, built from the theme fields so changing a face in theme settings
+     also loads it. JetBrains Mono (eyebrows) is fixed and not a theme decision. #}
+  {% set gf_sans = theme.theme_settings.font_sans.font|default('Familjen Grotesk', true)|replace(' ', '+') %}
+  {% set gf_display = theme.theme_settings.font_display.font|default('Familjen Grotesk', true)|replace(' ', '+') %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_sans }}:wght@300;400;500;600;700&family={{ gf_display }}&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_sans }}:wght@400;500;600;700&family={{ gf_display }}:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
   {{ require_css(get_asset_url('../css/main.css')) }}
   {{ require_css(get_asset_url('../css/hubspot.css')) }}
@@ -43,11 +39,10 @@
     }
   </style>
 
-  {# Organisation, services, people, site and glossary. FAQPage is NOT here: the
-     faq module emits it from its own fields, so the structured data and the
-     answers on the page cannot drift apart. The reference carried two
-     hand-maintained copies that had already diverged, and the last entry in the
-     head copy had a trailing comma. #}
+  {# Organisation, the audit as a priced service, people, site and the defined
+     term. Every claim here also appears in prose on the page; if the two ever
+     disagree, this block is the bug. No FAQPage: there is no FAQ on this page.
+     Only credentials that are true today: HubSpot Gold Partner. #}
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,66 +51,33 @@
       "@type": "ProfessionalService",
       "@id": "https://purasu.agency/#org",
       "name": "Purasu",
-      "description": "Purasu is a senior go-to-market consultancy for Nordic B2B companies, working across RevOps, CRM (HubSpot Gold Partner), data-driven marketing, sales enablement and AI. The method is subtraction: audit what is there, remove what is in the way, build only what earns its place, and hand it back to the client's own team.",
-      "foundingDate": "2020",
-      "foundingLocation": { "@type": "Place", "name": "Gothenburg, Sweden" },
-      "founder": { "@id": "https://purasu.agency/#nils-wirell" },
-      "employee": [ { "@id": "https://purasu.agency/#nils-wirell" }, { "@id": "https://purasu.agency/#matheus-lopes" } ],
+      "description": "Purasu helps Nordic B2B companies simplify overgrown HubSpot systems. The method is CRM Reduction: audit what is there, remove the fields, workflows, stages and reports nobody trusts, define what stays, and rebuild the revenue system underneath.",
       "url": "https://purasu.agency/",
-      "areaServed": ["SE", "NO", "DK", "NL", "PT", "GB"],
-      "availableLanguage": ["Swedish", "Danish", "English", "Portuguese", "Dutch"],
+      "areaServed": ["SE", "NO", "DK", "FI"],
       "address": { "@type": "PostalAddress", "addressLocality": "Gothenburg", "addressCountry": "SE" },
-      "knowsAbout": ["HubSpot", "Salesforce", "Lime CRM", "Upsales", "Revenue operations", "CRM integration", "Pipeline design", "System Bloat", "AI in CRM", "HubSpot Breeze", "Data enrichment"],
+      "knowsAbout": ["HubSpot", "HubSpot audit", "HubSpot cleanup", "HubSpot optimisation", "HubSpot implementation", "HubSpot migration", "HubSpot data cleanup", "HubSpot integrations", "HubSpot reporting", "HubSpot automation", "Revenue operations", "CRM Reduction", "AI readiness"],
       "slogan": "Plus is what you end up with. Subtraction is how we get there.",
-      "logo": "https://purasu.agency/assets/purasu-mark.png",
-      "image": "https://purasu.agency/assets/svc-crm.png",
-      "priceRange": "€2,500 – €50,000",
-      "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "HubSpot Gold Solutions Partner", "recognizedBy": { "@type": "Organization", "name": "HubSpot" } },
+      "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "HubSpot Gold Partner", "recognizedBy": { "@type": "Organization", "name": "HubSpot" } },
       "alternateName": "プラス",
       "email": "hej@purasu.se",
       "telephone": "+46708886893",
       "sameAs": ["https://www.linkedin.com/company/purasu-agency"],
       "legalName": "Purasu AB",
       "identifier": { "@type": "PropertyValue", "propertyID": "Swedish organisation number", "value": "554339-5447" },
-      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 2 },
-      "hasOfferCatalog": { "@type": "OfferCatalog", "name": "Purasu services", "itemListElement": [ { "@id": "https://purasu.agency/#svc-audit" }, { "@id": "https://purasu.agency/#svc-rebuild" }, { "@id": "https://purasu.agency/#svc-newbuild" } ] },
-      "makesOffer": [
-        { "@type": "Offer", "name": "CRM reduction audit", "price": "2500", "priceCurrency": "EUR", "description": "A paid audit ending in a written plan you own outright, whether or not you hire us." },
-        { "@type": "Offer", "name": "CRM rebuild engagement", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "5000", "priceCurrency": "EUR" } }
-      ]
+      "founder": { "@id": "https://purasu.agency/#nils-wirell" },
+      "employee": [ { "@id": "https://purasu.agency/#nils-wirell" }, { "@id": "https://purasu.agency/#matheus-lopes" } ],
+      "makesOffer": { "@id": "https://purasu.agency/#svc-audit" }
     },
     {
       "@type": "Service",
       "@id": "https://purasu.agency/#svc-audit",
-      "name": "CRM reduction audit",
-      "serviceType": "Revenue operations audit",
+      "name": "CRM Reduction Audit",
+      "serviceType": "HubSpot audit",
       "provider": { "@id": "https://purasu.agency/#org" },
-      "areaServed": ["SE", "NO", "DK", "NL", "PT", "GB"],
-      "description": "A three-to-four-week audit of an existing CRM (HubSpot, Salesforce, Lime CRM or Upsales) that ends in a written removal plan the client owns outright. Fixed price €2,500, credited against the first invoice if the client continues with Purasu.",
+      "areaServed": ["SE", "NO", "DK", "FI"],
+      "description": "A three-to-four-week audit of an existing HubSpot portal covering CRM architecture, pipeline, properties, automation, data quality, reporting, integrations and governance. It ends in a written CRM Reduction Report: executive findings, complexity score, what to remove, what to rebuild, a priority roadmap and a recommended architecture. Fixed price €2,500, credited against the first invoice if the client continues with Purasu.",
       "offers": { "@type": "Offer", "price": "2500", "priceCurrency": "EUR" },
-      "url": "https://purasu.agency/#pricing"
-    },
-    {
-      "@type": "Service",
-      "@id": "https://purasu.agency/#svc-rebuild",
-      "name": "CRM rebuild",
-      "serviceType": "CRM reduction and rebuild",
-      "provider": { "@id": "https://purasu.agency/#org" },
-      "areaServed": ["SE", "NO", "DK", "NL", "PT", "GB"],
-      "description": "A three-to-six-month engagement that removes the stages, fields, reports and records that are in the way of an existing CRM, agreed one removal at a time, then hands the system to the client's own team. Typical reductions: 11 pipeline stages to 7, 150 reports to 8, 92 contact properties to 24.",
-      "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "5000", "priceCurrency": "EUR" } },
-      "url": "https://purasu.agency/#process"
-    },
-    {
-      "@type": "Service",
-      "@id": "https://purasu.agency/#svc-newbuild",
-      "name": "HubSpot new build",
-      "serviceType": "HubSpot implementation",
-      "provider": { "@id": "https://purasu.agency/#org" },
-      "areaServed": ["SE", "NO", "DK", "NL", "PT", "GB"],
-      "description": "Setting up HubSpot for a company moving onto it, building only the definitions, pipeline rules and reports needed to run, so accumulation never starts.",
-      "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "5000", "priceCurrency": "EUR" } },
-      "url": "https://purasu.agency/#process"
+      "url": "https://purasu.agency/#audit"
     },
     {
       "@type": "Person",
@@ -123,8 +85,7 @@
       "name": "Nils Wirell",
       "jobTitle": "Founder",
       "worksFor": { "@id": "https://purasu.agency/#org" },
-      "knowsAbout": ["Revenue operations", "HubSpot", "CRM architecture", "B2B go-to-market", "Data-driven marketing", "Sales enablement"],
-      "image": "https://purasu.agency/assets/portrait-nils.png",
+      "knowsAbout": ["Revenue operations", "HubSpot", "CRM architecture", "B2B go-to-market"],
       "sameAs": ["https://www.linkedin.com/in/nilsmwirell/"]
     },
     {
@@ -133,8 +94,7 @@
       "name": "Matheus Lopes",
       "jobTitle": "Senior HubSpot Specialist and Developer",
       "worksFor": { "@id": "https://purasu.agency/#org" },
-      "knowsAbout": ["HubSpot", "CRM integration", "HubSpot Breeze", "AI in CRM", "Data enrichment"],
-      "image": "https://purasu.agency/assets/portrait-matheus.png",
+      "knowsAbout": ["HubSpot", "CRM integration", "HubSpot automation"],
       "sameAs": ["https://www.linkedin.com/in/lopesmm/"]
     },
     {
@@ -143,21 +103,13 @@
       "url": "https://purasu.agency/",
       "name": "Purasu",
       "publisher": { "@id": "https://purasu.agency/#org" },
-      "inLanguage": ["en", "sv", "da"],
-      "hasPart": [
-        { "@type": "WebPage", "@id": "https://purasu.agency/services/hubspot-crm", "name": "HubSpot & CRM" },
-        { "@type": "WebPage", "@id": "https://purasu.agency/services/data-definitions", "name": "Data & definitions" },
-        { "@type": "WebPage", "@id": "https://purasu.agency/services/reporting-integrations", "name": "Reporting & integrations" },
-        { "@type": "WebPage", "@id": "https://purasu.agency/services/signal-based-prospecting", "name": "Signal-based prospecting" },
-        { "@type": "WebPage", "@id": "https://purasu.agency/services/retainer", "name": "Retainer" },
-        { "@type": "WebPage", "@id": "https://purasu.agency/writing", "name": "Writing" }
-      ]
+      "inLanguage": ["en", "sv", "da"]
     },
     {
       "@type": "DefinedTerm",
-      "@id": "https://purasu.agency/#system-bloat",
-      "name": "System Bloat",
-      "description": "The accumulation of process steps, custom fields, reports and dead records in a CRM over years, caused by no one owning removal.",
+      "@id": "https://purasu.agency/#crm-reduction",
+      "name": "CRM Reduction",
+      "description": "Purasu's method for simplifying an overgrown CRM: audit, reduce, define, rebuild, automate, improve. The objective is not a smaller CRM but a CRM people understand.",
       "inDefinedTermSet": { "@type": "DefinedTermSet", "name": "Purasu revenue operations glossary" }
     }
   ]
@@ -166,7 +118,7 @@
 </head>
 <body>
 
-<a href="#main" style="position:absolute; left:var(--gutter); top:-100px; z-index:60; padding:10px 14px; background:var(--n-950); color:var(--n-25); border-radius:9px; text-decoration:none" onfocus="this.style.top='14px'" onblur="this.style.top='-100px'">Skip to content</a>
+<a href="#main" class="skip-link">Skip to content</a>
 
 {% module "nav" path="../modules/global-nav.module", label="Nav" %}
 {% module "section_index" path="../modules/section-index.module", label="Section index" %}
@@ -174,8 +126,9 @@
 <main id="main">
   {% dnd_area "main_content" label="Page" %}
 
+    {# Noise: the most information on the page. #}
     {% dnd_section %}
-      {% dnd_module "hero_audit", path="../modules/hero-audit.module", offset=0, width=12 %}{% end_dnd_module %}
+      {% dnd_module "hero", path="../modules/hero-audit.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
     {% dnd_section %}
@@ -183,27 +136,37 @@
     {% end_dnd_section %}
 
     {% dnd_section %}
-      {% dnd_module "field_pine_problem", path="../modules/field-pine-problem.module", offset=0, width=12 %}{% end_dnd_module %}
+      {% dnd_module "problem", path="../modules/field-pine-problem.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {# Reduce: numbers, rules, the method and the product. #}
+    {% dnd_section %}
+      {% dnd_module "reduction", path="../modules/reduction-plate.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
     {% dnd_section %}
-      {% dnd_module "name_plus", path="../modules/name-plus.module", offset=0, width=12 %}{% end_dnd_module %}
+      {% dnd_module "method", path="../modules/steps.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
     {% dnd_section %}
-      {% dnd_module "services_layers", path="../modules/services-layers.module", offset=0, width=12 %}{% end_dnd_module %}
+      {% dnd_module "hubspot", path="../modules/system-diagram.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
     {% dnd_section %}
-      {% dnd_module "offers_three_ways", path="../modules/offers-three-ways.module", offset=0, width=12 %}{% end_dnd_module %}
+      {% dnd_module "audit", path="../modules/audit-product.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
     {% dnd_section %}
-      {% dnd_module "bleed_number", path="../modules/bleed-number.module", offset=0, width=12 %}{% end_dnd_module %}
+      {% dnd_module "score", path="../modules/bloat-score.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
     {% dnd_section %}
       {% dnd_module "cases", path="../modules/cases.module", offset=0, width=12 %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {# Clear: no numbers, no rules, more air. #}
+    {% dnd_section %}
+      {% dnd_module "ai", path="../modules/ai-readiness.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
     {% dnd_section %}
@@ -211,15 +174,11 @@
     {% end_dnd_section %}
 
     {% dnd_section %}
-      {% dnd_module "image_strip", path="../modules/image-strip.module", offset=0, width=12 %}{% end_dnd_module %}
+      {% dnd_module "brand", path="../modules/name-plus.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
     {% dnd_section %}
-      {% dnd_module "faq", path="../modules/faq.module", offset=0, width=12 %}{% end_dnd_module %}
-    {% end_dnd_section %}
-
-    {% dnd_section %}
-      {% dnd_module "close_clay", path="../modules/close-clay.module", offset=0, width=12 %}{% end_dnd_module %}
+      {% dnd_module "close", path="../modules/close-clay.module", offset=0, width=12 %}{% end_dnd_module %}
     {% end_dnd_section %}
 
   {% end_dnd_area %}
@@ -228,7 +187,6 @@
 {% module "footer" path="../modules/global-footer.module", label="Footer" %}
 
 <script src="{{ get_asset_url('../js/site.js') }}" defer></script>
-<script src="{{ get_asset_url('../js/hero-audit.js') }}" defer></script>
 {{ standard_footer_includes }}
 </body>
 </html>

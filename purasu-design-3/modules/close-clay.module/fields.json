@@ -28,37 +28,37 @@
     "type": "text",
     "name": "kicker_number",
     "label": "Kicker number",
-    "default": "07"
+    "default": ""
   },
   {
     "type": "text",
     "name": "kicker",
     "label": "Kicker",
-    "default": "Where to start"
+    "default": ""
   },
   {
     "type": "text",
     "name": "title",
     "label": "Heading",
-    "default": "An audit you'd still own if you never called us again."
+    "default": "Before you add anything else. Find out what you can remove."
   },
   {
     "type": "richtext",
     "name": "lead",
     "label": "Lead",
-    "default": "€2,500, ending in a written plan for your team, another agency, or us. Hire us and it comes off your first invoice. Thirty minutes to see if it's worth doing; if it isn't, we'll say so."
+    "default": "CRM Reduction Audit, €2,500."
   },
   {
     "type": "richtext",
     "name": "terms",
     "label": "Terms line",
-    "default": "Payment upfront. Cancel within five days for a full refund. Data processing agreement signed before access. Delivered as a PDF and a workshop. <a href=\"/audit-terms\" style=\"color: inherit\">Audit terms</a>."
+    "default": ""
   },
   {
     "type": "text",
     "name": "cta_text",
     "label": "CTA label",
-    "default": "Book 30 minutes about the audit"
+    "default": "Start your Audit"
   },
   {
     "type": "link",
@@ -81,7 +81,7 @@
     "type": "text",
     "name": "arrow_text",
     "label": "Arrow link",
-    "default": "Not ready? One email a month on reducing clutter"
+    "default": ""
   },
   {
     "type": "link",
@@ -94,7 +94,7 @@
     ],
     "default": {
       "url": {
-        "href": "/writing#subscribe",
+        "href": "#score",
         "type": "EXTERNAL"
       },
       "open_in_new_tab": false

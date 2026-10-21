@@ -14,48 +14,53 @@
       "min": 0,
       "max": 12,
       "sorting_label_field": "label",
-      "default": 8
+      "default": 9
     },
     "default": [
       {
         "anchor": "problem",
         "aria_label": "",
-        "label_text": "01"
+        "label_text": "Problem"
       },
       {
-        "anchor": "name",
-        "aria_label": "The name",
-        "label_text": "+"
-      },
-      {
-        "anchor": "services",
+        "anchor": "reduction",
         "aria_label": "",
-        "label_text": "02"
+        "label_text": "Reduction"
       },
       {
-        "anchor": "process",
+        "anchor": "method",
         "aria_label": "",
-        "label_text": "03"
+        "label_text": "Method"
+      },
+      {
+        "anchor": "hubspot",
+        "aria_label": "",
+        "label_text": "HubSpot"
+      },
+      {
+        "anchor": "audit",
+        "aria_label": "",
+        "label_text": "Audit"
+      },
+      {
+        "anchor": "score",
+        "aria_label": "",
+        "label_text": "Score"
       },
       {
         "anchor": "cases",
         "aria_label": "",
-        "label_text": "04"
+        "label_text": "Cases"
+      },
+      {
+        "anchor": "ai",
+        "aria_label": "",
+        "label_text": "AI"
       },
       {
         "anchor": "people",
         "aria_label": "",
-        "label_text": "05"
-      },
-      {
-        "anchor": "questions",
-        "aria_label": "",
-        "label_text": "06"
-      },
-      {
-        "anchor": "pricing",
-        "aria_label": "",
-        "label_text": "07"
+        "label_text": "People"
       }
     ],
     "children": [

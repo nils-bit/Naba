@@ -3,12 +3,35 @@
     "type": "text",
     "name": "section_id",
     "label": "Section id",
-    "default": "what"
+    "default": "method"
+  },
+  {
+    "type": "choice",
+    "name": "stage",
+    "label": "Page stage",
+    "help_text": "Where this section sits in the reduction arc. Later stages drop chrome.",
+    "display": "select",
+    "multiple": false,
+    "choices": [
+      [
+        "noise",
+        "Noise"
+      ],
+      [
+        "reduce",
+        "Reduce"
+      ],
+      [
+        "clear",
+        "Clear"
+      ]
+    ],
+    "default": "reduce"
   },
   {
     "type": "choice",
     "name": "columns",
-    "label": "Columns",
+    "label": "Columns (desktop)",
     "display": "select",
     "multiple": false,
     "choices": [
@@ -23,6 +46,10 @@
       [
         "4",
         "Four"
+      ],
+      [
+        "6",
+        "Six"
       ]
     ],
     "default": "auto"
@@ -31,56 +58,72 @@
     "type": "text",
     "name": "kicker_number",
     "label": "Kicker number",
-    "default": "02"
+    "default": ""
   },
   {
     "type": "text",
     "name": "kicker",
     "label": "Kicker",
-    "default": "What we do"
+    "default": "Our method"
   },
   {
     "type": "text",
     "name": "heading",
     "label": "Heading",
-    "default": "Four verbs. That is the whole method."
+    "default": "CRM Reduction"
   },
   {
     "type": "richtext",
     "name": "lead",
     "label": "Lead",
-    "default": "Two sentences on how the work is done and who is in the room when it is."
+    "default": ""
   },
   {
     "type": "group",
     "name": "steps",
-    "label": "Steps",
+    "label": "Stages",
     "occurrence": {
       "min": 0,
       "max": 6,
       "sorting_label_field": "title",
-      "default": 4
+      "default": 6
     },
     "default": [
       {
         "n": "01",
-        "title": "Read",
-        "body_text": "What the step looks at and what it produces."
+        "title": "Audit",
+        "body_text": "",
+        "detail_text": "Architecture\nPipeline\nProperties\nAutomation\nReporting"
       },
       {
         "n": "02",
-        "title": "Agree",
-        "body_text": "What the step looks at and what it produces."
+        "title": "Reduce",
+        "body_text": "",
+        "detail_text": "Properties\nStages\nWorkflows\nReports\nIntegrations\nExceptions"
       },
       {
         "n": "03",
-        "title": "Remove",
-        "body_text": "What the step looks at and what it produces."
+        "title": "Define",
+        "body_text": "",
+        "detail_text": "Lead\nOpportunity\nCustomer\nOwner"
       },
       {
         "n": "04",
-        "title": "Write the rule",
-        "body_text": "What the step looks at and what it produces."
+        "title": "Rebuild",
+        "body_text": "",
+        "detail_text": "Objects\nPipelines\nPermissions\nViews"
+      },
+      {
+        "n": "05",
+        "title": "Automate",
+        "body_text": "",
+        "detail_text": "Handoffs\nRouting\nHygiene"
+      },
+      {
+        "n": "06",
+        "title": "Improve",
+        "body_text": "",
+        "detail_text": "Ownership\nReview cadence\nRemoval rule"
       }
     ],
     "children": [
@@ -101,7 +144,19 @@
         "name": "body_text",
         "label": "Body",
         "default": ""
+      },
+      {
+        "type": "text",
+        "name": "detail_text",
+        "label": "Detail list (one per line)",
+        "default": ""
       }
     ]
+  },
+  {
+    "type": "text",
+    "name": "statement",
+    "label": "Core statement",
+    "default": "The objective isn't a smaller CRM. It's a CRM people understand."
   }
 ]

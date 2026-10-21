@@ -1,5 +1,7 @@
-{# 01 The problem — design/purasu-home-v3.html:604-618 #}
-<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="field-pine">
+{# 01 The problem — a dark band with the accumulated complexity laid out as a
+   hairline grid of numbers. Typography and dividers, not cards. The numbers are
+   conceptual and the caption below the grid says so. #}
+<section{% if module.section_id %} id="{{ module.section_id }}"{% endif %} class="field-pine problem" data-stage="noise">
  <div class="pu-container" style="padding-block: var(--section-y)">
   {% if module.kicker %}
     <span class="kicker">{% if module.kicker_number %}<b>{{ module.kicker_number }}</b>{% endif %}{{ module.kicker }}</span>
@@ -9,11 +11,25 @@
     <div class="pu-stack" style="gap: var(--space-4)">
       {% if module.lead %}<div class="pu-lead">{{ module.lead }}</div>{% endif %}
       {% if module.body_text %}<div class="pu-body">{{ module.body_text }}</div>{% endif %}
-      {% if module.link_text and module.link.url.href %}
-        <a class="pu-link-arrow" href="{{ module.link.url.href }}" style="align-self: flex-start"
-           {% if module.link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ module.link_text }}</a>
-      {% endif %}
     </div>
   </div>
+
+  {% if module.metrics %}
+    <dl class="metrics sec-row stagger">
+      {% for m in module.metrics %}
+        <div class="metric">
+          <dt class="pu-label metric-label">{{ m.label_text }}</dt>
+          <dd class="metric-n">{{ m.value }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+    {% if module.metrics_caption %}
+      <p class="pu-caption metrics-caption">{{ module.metrics_caption }}</p>
+    {% endif %}
+  {% endif %}
+
+  {% if module.thought %}
+    <p class="problem-thought">{{ module.thought }}</p>
+  {% endif %}
  </div>
 </section>

@@ -1,5 +1,1 @@
-{
-  "label": "Hero — audit",
-  "help_text": "Centred hero with the audit object below it. The object's own copy is fixed: its choreography is driven by js/hero-audit.js, which addresses the five steps and the marked stages by position.",
-  "is_available_for_new_content": true
-}
+{ "label": "Hero — CRM Reduction", "help_text": "Eyebrow, headline, one sentence, two actions and a small before/after table. The table's numbers are conceptual examples and carry a caption saying so.", "is_available_for_new_content": true }

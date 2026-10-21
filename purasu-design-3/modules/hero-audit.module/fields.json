@@ -2,32 +2,32 @@
   {
     "type": "text",
     "name": "kicker",
-    "label": "Kicker",
-    "default": "Senior go-to-market consultancy · Nordic B2B · HubSpot Gold Partner"
+    "label": "Eyebrow",
+    "default": "Purasu / HubSpot + RevOps"
   },
   {
-    "type": "text",
+    "type": "richtext",
     "name": "title",
-    "label": "Heading",
-    "help_text": "Display type, max 16 characters wide. Keep it to one sentence.",
-    "default": "A CRM your team trusts again."
+    "label": "Headline",
+    "help_text": "Line breaks are kept. No italics.",
+    "default": "Your HubSpot<br>isn't broken.<br>It's overloaded."
   },
   {
     "type": "richtext",
     "name": "lead",
-    "label": "Lead",
-    "default": "We take out what's in the way of your CRM, one agreed removal at a time, and hand the system back to your team. It starts with a &euro;2,500 audit whose written plan is yours to keep, whoever carries it out."
+    "label": "Supporting copy",
+    "default": "We remove the fields, workflows, stages and reports nobody trusts, and rebuild the revenue system underneath."
   },
   {
     "type": "text",
     "name": "cta_primary_text",
-    "label": "Primary CTA label",
-    "default": "Book 30 minutes"
+    "label": "Primary action",
+    "default": "Start your Audit"
   },
   {
     "type": "link",
     "name": "cta_primary_link",
-    "label": "Primary CTA link",
+    "label": "Primary link",
     "supported_types": [
       "EXTERNAL",
       "CONTENT",
@@ -35,29 +35,30 @@
     ],
     "default": {
       "url": {
-        "href": "https://calendly.com/nils-w/30min",
+        "href": "#audit",
         "type": "EXTERNAL"
       },
-      "open_in_new_tab": true
+      "open_in_new_tab": false
     }
   },
   {
     "type": "text",
     "name": "cta_secondary_text",
-    "label": "Secondary CTA label",
+    "label": "Secondary action",
     "default": "See how it works"
   },
   {
     "type": "link",
     "name": "cta_secondary_link",
-    "label": "Secondary CTA link",
+    "label": "Secondary link",
     "supported_types": [
       "EXTERNAL",
-      "CONTENT"
+      "CONTENT",
+      "EMAIL_ADDRESS"
     ],
     "default": {
       "url": {
-        "href": "#services",
+        "href": "#method",
         "type": "EXTERNAL"
       },
       "open_in_new_tab": false
@@ -66,59 +67,89 @@
   {
     "type": "text",
     "name": "note",
-    "label": "Note under the buttons",
-    "default": "Free. If an audit isn't worth doing, we'll say so on the call."
+    "label": "Credibility line",
+    "default": "Senior HubSpot specialists for Nordic B2B companies."
   },
   {
-    "type": "text",
-    "name": "scroll_hint",
-    "label": "Scroll hint",
-    "help_text": "Fades once the audit has run. Shown only on screens wide enough for the scroll-driven version.",
-    "default": "Scroll to run the audit"
+    "type": "boolean",
+    "name": "show_pairs",
+    "label": "Show the reduction table",
+    "default": true
   },
   {
     "type": "group",
-    "name": "stat",
-    "label": "Stat card",
-    "help_text": "The ink card beside the audit object. No JS touches it, so the copy is editable.",
+    "name": "pairs",
+    "label": "Reduction table",
+    "help_text": "Conceptual examples, not customer results. The caption below says so and must stay.",
+    "occurrence": {
+      "min": 0,
+      "max": 5,
+      "sorting_label_field": "item_label",
+      "default": 3
+    },
+    "default": [
+      {
+        "item_label": "Properties",
+        "before_value": "247",
+        "after_value": "31"
+      },
+      {
+        "item_label": "Stages",
+        "before_value": "14",
+        "after_value": "6"
+      },
+      {
+        "item_label": "Workflows",
+        "before_value": "63",
+        "after_value": "19"
+      }
+    ],
     "children": [
       {
         "type": "text",
-        "name": "label_text",
-        "label": "Label",
-        "default": "Reports opened · last quarter"
+        "name": "item_label",
+        "label": "Item",
+        "default": ""
       },
       {
         "type": "text",
-        "name": "value",
-        "label": "Value",
-        "default": "8"
+        "name": "before_value",
+        "label": "Before",
+        "default": ""
       },
       {
         "type": "text",
-        "name": "of",
-        "label": "Out of",
-        "help_text": "Rendered after the value, e.g. \" / 150\".",
-        "default": " / 150"
-      },
-      {
-        "type": "text",
-        "name": "badge",
-        "label": "Badge",
-        "default": "−142"
-      },
-      {
-        "type": "text",
-        "name": "badge_text",
-        "label": "Badge caption",
-        "default": "of the reports carried no decision"
-      },
-      {
-        "type": "text",
-        "name": "aria_label",
-        "label": "Accessible description",
-        "default": "150 reports in the CRM, 8 opened in the last quarter"
+        "name": "after_value",
+        "label": "After",
+        "default": ""
       }
-    ]
+    ],
+    "visibility": {
+      "controlling_field": "show_pairs",
+      "operator": "EQUAL",
+      "controlling_value_regex": "true"
+    }
+  },
+  {
+    "type": "text",
+    "name": "pairs_aria",
+    "label": "Table description (screen readers)",
+    "default": "Three examples of what a reduction removes: properties from 247 to 31, stages from 14 to 6, workflows from 63 to 19",
+    "visibility": {
+      "controlling_field": "show_pairs",
+      "operator": "EQUAL",
+      "controlling_value_regex": "true"
+    }
+  },
+  {
+    "type": "text",
+    "name": "pairs_caption",
+    "label": "Table caption",
+    "default": "Illustrative, not customer data.",
+    "visibility": {
+      "controlling_field": "show_pairs",
+      "operator": "EQUAL",
+      "controlling_value_regex": "true"
+    }
   }
 ]

@@ -324,3 +324,186 @@ page is for.
 Note for anyone extending this: **a blog post template may not contain a
 drag-and-drop area.** HubSpot rejects the upload. The close panel on
 `blog-post.html` is a fixed module instead.
+
+---
+
+## Round 2 — CRM Reduction homepage (2026-09-22)
+
+Repositioning from broad RevOps/HubSpot/AI consultancy to **CRM Reduction**
+for Nordic B2B companies on HubSpot. Decisions taken by the owner before the
+build: base is this theme (not the static prototype at
+hubspotprojects.com/purasusite, whose source is not in the repo); English first
+with SV/DA translated before launch; the case figures 11→7, 150→8, 92→24 and
+¾ untouched are confirmed real and anonymised; the Bloat Score ships live via
+the Forms API once the form exists in the portal (see below).
+
+### The arc
+
+Every section root carries `data-stage="noise|reduce|clear"`. `home.css`
+strips chrome as the stage advances: kicker numbers and top rules go at
+`clear`, sections get more air, and `site.js` fades the margin index once the
+first `clear` section is in view. The strike-outs in the brand moment and the
+reduction plate are the only scroll-driven motion; both show their final state
+under `prefers-reduced-motion` and stay readable without JS.
+
+### Home template sequence
+
+hero-audit (rewritten) → ticker → field-pine-problem (01) → reduction-plate
+(02, new) → steps (03, six stages) → system-diagram (04, new) → audit-product
+(05, new) → bloat-score (06, new, with module.js) → cases (07, rewritten) →
+ai-readiness (08, new) → people (09) → name-plus (brand moment) → close-clay.
+Removed from the home page but kept in the theme for landing pages:
+services-layers, offers-three-ways, bleed-number, image-strip, faq.
+
+### Hero
+
+The 11→7 audit object and the stat card are gone, and with them
+`js/hero-audit.js`, whose choreography was index-coupled to fixed markup. The
+hero is eyebrow, headline, one sentence, two actions, a credibility line, and a
+three-row before→after table whose numbers are conceptual; the caption saying
+so is a field and must stay. The headline is rich text: paragraph breaks become
+line breaks inside the `<h1>` (same idiom as landing-hero). Hero size is
+`clamp(3.25rem, 7.4vw, 6.9rem)`, i.e. 64–110px on desktop.
+
+Two things cost time and are worth recording. `main.css` already makes `.hero`
+a 7/5 grid, so a second grid inside it inherited the left column and squeezed
+the headline into 398px; `home.css` now sets `.hero { display: block }`. And a
+`ch` measure on Instrument Serif is a third of what it looks like (its digits
+are narrow), so the hero carries no `ch` cap at all.
+
+### Modules changed
+
+- **field-pine-problem**: metrics grid repeater (hairline lattice, not cards),
+  caption, closing thought.
+- **steps**: six stages, optional per-stage detail list (one item per line in
+  `detail_text`, split in HubL), `stage` choice, core statement. Six columns at
+  ≥1100px, three to 640px, then one.
+- **cases**: rows Problem / What we removed / What we rebuilt / Business
+  impact, rule-topped, no card box, no hover lift. Row labels are fields.
+- **people**: one-sentence `bio`, credential line (HubSpot Gold Partner only),
+  client-names scroller removed from this section. Portraits remain the
+  ceramic-bust placeholders.
+- **name-plus**: now the brand moment: name, プラス, narrative, four "More …"
+  lines struck out on arrival (`[data-strike]` in `site.js`), two closing lines.
+- **global-nav**: CRM Reduction / HubSpot / Cases / Insights / About, CTA "Start
+  an Audit" → `#audit`. Insights points at `/blogg` (the live blog).
+- **global-footer**: two columns (Contact, Site). The nested `links` repeater
+  now carries its own `default` rows, which the previous handover flagged as
+  the unverified case.
+- **close-clay**: copy only.
+- **section-index**: nine anchors.
+
+### New modules
+
+Each carries its own `module.css` (and `module.js` where noted) so the design
+system files stay verbatim. `reduction-plate` (module.js: IntersectionObserver
+arms and reveals once), `system-diagram`, `audit-product`, `bloat-score`
+(module.js: one question at a time, scoring, result, Forms API capture),
+`ai-readiness`.
+
+### Bloat Score — what the portal needs before it is live
+
+The capture form renders only when `hubspot.form_guid` is set. Create in portal
+25112424:
+
+1. Contact properties (group "Purasu diagnostics"):
+   `crm_bloat_score` (number), `crm_bloat_band` (single-line text),
+   `crm_bloat_risks` (single-line text), `crm_bloat_answers` (multi-line text).
+2. A regular form "CRM Bloat Score – breakdown request" with fields `email` +
+   the four properties. Consent is sent via `legalConsentOptions`, so no GDPR
+   checkbox field is needed on the form.
+3. Paste the form GUID into the module's HubSpot group. Portal ID and region
+   (`eu1`) are pre-filled.
+
+The personal access key in `~/hubspot.config.yml` has no `forms` or
+`crm.schemas.contacts.write` scope, and the HubSpot MCP has no form-creation
+tool, so this could not be done from the build session.
+
+### Verified
+
+- Local render of every module with its field defaults through a Jinja2
+  harness (`scratchpad/render.py`, HubL filters stubbed) at 1440px and 375px:
+  no horizontal overflow, headline on three lines, six-column method row,
+  three-column cases, two-column footer.
+- Bloat Score driven end to end in the browser: nine questions, score 85,
+  "High complexity", three ranked risks, focus moved to the result heading,
+  capture form present when a GUID is set.
+- `hs cms upload` to portal 25112424: no errors. Remote `js/hero-audit.js`
+  removed.
+
+### Not done
+
+- No page has been created on the template yet (the access key has no
+  `cms.pages.*.write` scope). Create it as a draft in the UI, then check the
+  nested footer `links` repeater and the audit-product `#audit-report` anchor.
+- Page-level SEO (title, description, canonical, og:image) lives in HubSpot
+  page settings, not the template. Proposed title: "CRM Reduction for Nordic
+  B2B companies · HubSpot audit, cleanup and rebuild — Purasu".
+- SV/DA variants, the five nav target pages (`/crm-reduction`, `/hubspot`,
+  `/cases`, `/about`), the redirect map from the live `/sv/*` service pages,
+  and the blog templates are the next round.
+- The schema graph in `templates/home.html` now describes the audit only;
+  the old rebuild/new-build Service nodes and the `hasPart` page list are gone
+  until those pages exist.
+
+### Round 2b — design layer redone against the brief (same day)
+
+The first pass reused Design 3's grammar (serif on every headline, the
+floating blurred pill nav, clay and pine, rounded panels). The brief asks for
+Scandinavian editorial × Swiss typography: a neutral European sans doing the
+work, the serif used only for emphasis, near-black and warm off-white with one
+existing Purasu accent, thin rules, no blur, no shadow, no rounded cards. The
+token layer in `main.css` is rewritten (variable names unchanged, so every
+component and module keeps working):
+
+- **Type.** Familjen Grotesk (the Swedish grotesk purasu.agency already loads)
+  for everything, 600 for display; JetBrains Mono for eyebrows and labels;
+  Instrument Serif kept as `--font-serif` for italic emphasis only. It appears
+  three times on the page: one word in the hero, the closing thought in the
+  problem band, the last line of the brand moment. Hero 64–110px.
+- **Colour.** The live site's own tokens: ink `#1c1b19`, paper `#fbfaf7`,
+  signal `#d8481f` (the colour of the existing + mark). The `--clay-*` ramp now
+  holds the signal ramp, `--pine-*` holds charcoal, so the one dark band is ink
+  and the accent is the mark's colour. `--ochre-300/400` alias the signal so
+  emphasis on the dark band stays in the one accent.
+- **Shape.** All radii 2px (pill kept for radio inputs only). Every shadow
+  token is `none`. The nav is a plain bar with a hairline; no translucency or
+  blur anywhere. The closing block is ink, square, with a paper button.
+- **Theme fields** (`fields.json`) carry the new defaults and labels; the font
+  link in all six templates loads the grotesk at 400–700, the mono, and the
+  serif italic.
+
+Verified again at 1440px and 375px through the local render: grotesk on the
+`<h1>` at 109px/600 on three lines, 2px radii, `--clay-500` reads `#d8481f`,
+all six font faces loaded.
+
+### Round 2c — copy cut
+
+Owner's note: design right, far too much text. Every section is now a
+headline and one line; body paragraphs are gone from the problem band, the
+method stages, the HubSpot chain, the audit product, the AI section and the
+close. Eyebrows remain only where the brief names them (hero, Our method,
+HubSpot, Start here, AI readiness); section numbers are gone everywhere and the
+margin index uses names. Case rows are one short sentence each. Terms and the
+secondary links in the audit block and the close are removed (one action per
+block). No em or en dashes anywhere in the copy. Visible words in <main>
+dropped from roughly 1,500 to 940, and about a third of that is the nine
+Bloat Score questions.
+
+### Round 2d — no italics, no serif; audit fixes; one artefact per section
+
+Owner's notes: no italics or other obvious signs of generated content; still
+too text heavy. Instrument Serif is gone from the font link and the tokens, and
+`em` inside display type is no longer styled. Each section is now a headline
+and one artefact (grid, table, list, form or button): the problem band is the
+metrics grid alone, the reduction plate has no lead or trust paragraph, the
+cases keep only the client line, "What we removed" and the before/after pair,
+people are photo, name and title. Words in the page body: about 690, of which
+150 are the Bloat Score questions.
+
+Audit fixes (ui-ux-pro-max review): the audit CTA was signal on paper at
+4.1:1, now an ink button; arrow links, footer links and person links get a
+44px hit area; the metrics `<dl>` had `dd` before `dt`, now ordered and
+flipped visually with `column-reverse`; one label for one intent, "Start your
+Audit" in the nav, hero, audit block and close; middle dots in client lines
+replaced with commas.

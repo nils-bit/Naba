@@ -53,54 +53,54 @@
     },
     "default": [
       {
+        "label_text": "CRM Reduction",
         "link": {
           "url": {
-            "href": "#services",
+            "href": "#method",
             "type": "EXTERNAL"
           },
           "open_in_new_tab": false
-        },
-        "label_text": "What we do"
+        }
       },
       {
+        "label_text": "HubSpot",
         "link": {
           "url": {
-            "href": "#process",
+            "href": "#hubspot",
             "type": "EXTERNAL"
           },
           "open_in_new_tab": false
-        },
-        "label_text": "Three ways in"
+        }
       },
       {
+        "label_text": "Cases",
         "link": {
           "url": {
             "href": "#cases",
             "type": "EXTERNAL"
           },
           "open_in_new_tab": false
-        },
-        "label_text": "Cases"
+        }
       },
       {
+        "label_text": "Insights",
         "link": {
           "url": {
-            "href": "/writing",
+            "href": "/blogg",
             "type": "EXTERNAL"
           },
           "open_in_new_tab": false
-        },
-        "label_text": "Writing"
+        }
       },
       {
+        "label_text": "About",
         "link": {
           "url": {
-            "href": "#pricing",
+            "href": "#people",
             "type": "EXTERNAL"
           },
           "open_in_new_tab": false
-        },
-        "label_text": "Audit & pricing"
+        }
       }
     ],
     "children": [
@@ -137,7 +137,7 @@
   {
     "type": "text",
     "name": "menu_label",
-    "label": "Mobile menu button — closed",
+    "label": "Mobile menu button. closed",
     "help_text": "Under 960px the links collapse behind this button.",
     "default": "Menu",
     "visibility": {
@@ -149,7 +149,7 @@
   {
     "type": "text",
     "name": "menu_label_open",
-    "label": "Mobile menu button — open",
+    "label": "Mobile menu button. open",
     "default": "Close",
     "visibility": {
       "controlling_field": "variant",
@@ -174,7 +174,7 @@
     "type": "group",
     "name": "lang_items",
     "label": "Languages",
-    "help_text": "Add one row per language variant that actually exists. Until the multi-language group is built these must stay empty — a language switch pointing at a missing page is worse than no switch.",
+    "help_text": "Add one row per language variant that actually exists. Until the multi-language group is built these must stay empty. a language switch pointing at a missing page is worse than no switch.",
     "visibility": {
       "controlling_field": "show_lang",
       "operator": "EQUAL",
@@ -212,7 +212,7 @@
     "type": "text",
     "name": "cta_text",
     "label": "CTA label",
-    "default": "Book 30 minutes"
+    "default": "Start your Audit"
   },
   {
     "type": "link",
@@ -225,10 +225,10 @@
     ],
     "default": {
       "url": {
-        "href": "https://calendly.com/nils-w/30min",
+        "href": "#audit",
         "type": "EXTERNAL"
       },
-      "open_in_new_tab": true
+      "open_in_new_tab": false
     }
   }
 ]
