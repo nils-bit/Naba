@@ -1,6 +1,6 @@
 # clip-factory
 
-Turns Twitch clips into vertical YouTube Shorts. Default layout (`split.py`): stream
+Turns Twitch clips into vertical YouTube Shorts. One Short a day. Default layout (`split.py`): stream
 clip on top, brand bar, driving or slime/ASMR background below with big captions.
 Used by the daily scheduled run; the full procedure is in [PLAYBOOK.md](PLAYBOOK.md).
 

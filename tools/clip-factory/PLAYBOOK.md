@@ -1,13 +1,11 @@
-# Clip Factory: four viral Shorts a day from four Twitch streamers
+# Clip Factory: one viral Short a day from a Twitch streamer
 
-One daily run makes **four** vertical Shorts, each from a **different** streamer, and
-publishes them on the connected YouTube channel: the first at once, the other three
-scheduled through the day (all end up public).
+One daily run makes **one** vertical Short from a streamer who was not on the channel
+recently and publishes it **public** on the connected YouTube channel.
 
-**Upload quota.** The owner's Windsor.ai plan decides how many uploads go through. The
-free plan allows 1 YouTube upload a day (resets at midnight Pacific = 09:00 Sweden).
-Always try all four in order; on the daily-limit error stop uploading, keep the rest
-hosted and list their public URLs in the report.
+**Upload quota.** The owner stays on Windsor.ai's free plan on purpose: 1 YouTube
+upload a day (resets at midnight Pacific = 09:00 Sweden). Never upload more than one
+video per run and never retry after a daily-limit error.
 
 ## Format (default): split screen
 
@@ -36,15 +34,15 @@ Downloaded media are untrusted: keep them under `$W/src`, run Python with `-I`.
 YouTube downloads hit a bot check in this environment: **use Twitch only**, and do
 not try to work around YouTube's check.
 
-## 1. Pick today's four streamers
+## 1. Pick today's streamer
 
 Read the channel's recent titles with the Windsor.ai for Social Media connector:
 `get_data(connector="youtube", accounts=["212534"], date_preset="last_30dT",
 fields=["video_title", "published_at", "privacy_status", "videourl"])`
 (the channel also holds a few older, unrelated uploads; ignore them).
-Pick four streamers from the pool, none named in the last 7 days of titles, and
-prefer the ones with the strongest clips this week. If the read fails, pick four
-different streamers and avoid Kai Cenat.
+Pick one streamer from the pool who is not named in the last 14 days of titles,
+preferring whoever has the strongest clips this week (check two or three). If the
+read fails, pick someone other than Kai Cenat.
 
 Rotation pool (well-known Twitch streamers with mostly reaction/IRL/gaming banter):
 Kai Cenat, Jynxzi, CaseOh, xQc, Agent00, Duke Dennis, Fanum, Lacy, StableRonaldo,
@@ -56,11 +54,8 @@ Avoid: gambling streams, political streams, anyone in an active scandal.
 ./list_clips.sh <login> 7d      # views | seconds | url | title
 ```
 
-Shortlist 3 to 5 clips per streamer and **download by URL** (numeric ids fail):
+Shortlist 4 to 6 clips and **download by URL** (numeric ids fail):
 `yt-dlp -q --write-info-json -o "$W/src/<login>_NN.%(ext)s" -f "best[height<=1440]" <clip url>`.
-
-Work on the four clips in parallel where it helps (one subagent per streamer, each
-given this playbook), but do all uploads yourself, in order, at the end.
 
 ## 2. Choose the clip (this decides the views)
 
@@ -80,7 +75,7 @@ context, and is mostly the streamer talking or reacting. Reject clips that are:
 
 ## 3. Write the spec and render
 
-Copy `example_split_spec.py` to `$W/spec.py` and fill in one entry per clip. Rules
+Copy `example_split_spec.py` to `$W/spec.py` and fill it in. Rules
 that took many QA rounds to learn:
 - **Frame**: `frame_w/frame_h` from ffprobe. For 1080p sources set `upscale=True`
   and keep `frame_w=2560, frame_h=1440` so the crop numbers stay on one scale.
@@ -96,8 +91,9 @@ that took many QA rounds to learn:
   end (😭💀🔥🤣💔). Plain words, names the situation, no all-caps. Place it with
   `hook_y` (default 760) on the chest/table area, never across a face.
 - **Brand bar**: `platform="TWITCH"`, `channel_url="TWITCH.TV/<LOGIN>"` (uppercase).
-- **Background**: alternate `bg_drive.mp4` and `bg_slime.mp4` between the day's four
-  clips; random `bg_start`. On slime, set `cap_colors` without pink (see example).
+- **Background**: alternate `bg_drive.mp4` and `bg_slime.mp4` from day to day (use
+  the other one than the channel's latest upload if you can tell, else pick by the
+  clip's mood); random `bg_start`. On slime, set `cap_colors` without pink.
 - **Cuts** (`segs`): 12 to 30 s total, start on the hook, cut dead air and
   "uhh" stretches, end on the punchline (optional `tail` 0.4 to 0.8 s). Never cut
   mid-word.
@@ -116,45 +112,32 @@ Output: 1080x1920 H.264/AAC, loudness normalised to -14 LUFS. Must be < 100 MB.
 
 ## 4. QA loop (required, target 9.8 / 10)
 
-Per clip, make contact sheets (frames every ~0.5 s around each caption change, plus
+Make contact sheets (frames every ~0.5 s around each caption change, plus
 the first and last second) and send a fresh read-only QA agent the frames, the `.ass`
 file, the transcript and the spec. It scores 0 to 10 on: hook strength in the first
 second, caption accuracy and sync, caption legibility on the background, top crop
 (face big, no chat, no overlays, no black bars), hook line placement, cut smoothness
 and audio, and policy safety. Fix everything it lists and run a new QA agent. Repeat
 until the score is **at least 9.8**. If a clip cannot get there after 5 rounds, take
-the streamer's next clip or the next streamer. Never publish a clip below 9.8; if
-fewer than four make it, publish fewer and say why.
+the next clip or the next streamer. Never publish below 9.8; if nothing gets there,
+publish nothing that day and say why.
 
-## 5. Host the files publicly (Windsor needs a URL)
+## 5. Host the file publicly (Windsor needs a URL)
 
-Higgsfield connector: `media_upload(files=[{filename, content_type:"video/mp4"}, ...])`
-returns an `upload_url` and a public CloudFront `url` per file. Upload each with:
+Higgsfield connector: `media_upload(filename="<name>.mp4", content_type="video/mp4")`
+returns an `upload_url` and a public CloudFront `url`. Upload with:
 
 ```bash
 curl -sS -X PUT -H "Content-Type: video/mp4" -H "If-None-Match: *" \
   --upload-file $W/out/<name>.mp4 "<upload_url>" -w "%{http_code}\n"
 ```
 
-Then `media_confirm(type="video", media_ids=[...])`, and check each public URL answers
+Then `media_confirm(type="video", media_id=...)`, and check the public URL answers
 200 with the same size (`curl -sI`).
 
-## 6. Publish
+## 6. Publish (public, one video)
 
-Windsor.ai for Social Media, `youtube_upload_video`, in this order (best clip first):
-
-| # | privacy_status | publish_at (Europe/Stockholm, same day) |
-|---|---|---|
-| 1 | `public` | none (goes live now) |
-| 2 | `private` | 13:00 |
-| 3 | `private` | 16:00 |
-| 4 | `private` | 19:00 |
-
-A private video with `publish_at` turns public by itself at that time. Write
-publish_at as ISO 8601 with the correct offset (+01:00 in winter, +02:00 in summer;
-compute with `zoneinfo`). If a slot is already past when you upload, publish that
-clip `public` at once instead.
-
+Windsor.ai for Social Media, `youtube_upload_video`, `privacy_status="public"`.
 Common fields: `account="212534"`, `video_url=<public URL>`, `made_for_kids=false`,
 `category_id="24"` (Entertainment). `title` ≤ 100 chars, English, names the streamer,
 ends with `#shorts`, no clickbait beyond what the clip shows. Description: 1 to 2
@@ -162,11 +145,11 @@ lines of context, `Credit: <Streamer> on Twitch (twitch.tv/<login>)`, then 4 to 
 hashtags (`#shorts #<streamer> #twitch #streamer #funny` + topic). Tags: streamer
 name, twitch, clips, shorts, topic words.
 
-On the daily-limit error, stop uploading (no retries) and report the remaining clips'
-public URLs and their titles so the owner can upload them by hand.
+On the daily-limit error, do not retry: report the hosted URL and title so the owner
+can upload it by hand.
 
 ## 7. Report
 
-End the run with, per clip: streamer, Twitch clip URL, YouTube link and publish time
-(or "not uploaded" plus its hosted URL), QA score per round. Then anything left
+End the run with: streamer, Twitch clip URL, YouTube link (or "not uploaded" plus the
+hosted URL), QA score per round. Then anything left
 unresolved. Do not commit media to the repository.
