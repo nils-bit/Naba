@@ -45,7 +45,11 @@ for r0 in range(0, h, 40):
     with np.errstate(all="ignore"):
         plate[r0:r0 + 40] = np.nanmedian(blk, axis=0)
 known = ~np.isnan(plate[..., 0])
-plate_raw = np.nan_to_num(plate)
+# where the person always sits the plate is unknown: fill it from its surroundings, so a
+# gap that opens there (a finger loop by the ear) is still recognised as background
+plate_raw = cv2.inpaint(np.nan_to_num(plate).clip(0, 255).astype(np.uint8), (~known).astype(np.uint8), 9,
+                        cv2.INPAINT_TELEA).astype(np.float32)
+known[:] = True
 plate = cv2.GaussianBlur(plate_raw, (0, 0), 2)
 del smp, bgm
 rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", f"crop={w}:{h}:{x}:{y}", "-f", "rawvideo",
@@ -95,6 +99,11 @@ while True:
             if pd[sel].mean() > 25 and (prev[sel].mean() > 0.85 or
                                         ((mx - mn)[sel].mean() > 18 and white[sel].mean() < 0.1)):
                 core[sel] = 1.0
+    # paper-white, colourless UI (a window seen through a finger loop) is never skin or an
+    # earbud (both darker and warmer): background, even where the segmenter is confident
+    ui = ((mn > 225) & (mx - mn < 9)).astype(np.uint8)
+    ui = cv2.dilate(cv2.morphologyEx(ui, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((7, 7), np.uint8))
+    core = core * (1 - ui.astype(np.float32))
     # the plate showing through where the segmenter is not certain (between fingers and ear)
     shows_plate = ((pd < 20) & (prev < 0.95)).astype(np.uint8)
     shows_plate = cv2.morphologyEx(shows_plate, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(np.float32)
