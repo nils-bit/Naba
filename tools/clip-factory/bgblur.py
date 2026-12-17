@@ -26,8 +26,13 @@ opts = mp.tasks.vision.ImageSegmenterOptions(
     base_options=mp.tasks.BaseOptions(model_asset_path=model),
     running_mode=mp.tasks.vision.RunningMode.IMAGE, output_confidence_masks=True)
 seg = mp.tasks.vision.ImageSegmenter.create_from_options(opts)
+FACE = None
+
+
 def person_conf(f):
+    global FACE
     res = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(f)))
+    FACE = cv2.resize(res.confidence_masks[3].numpy_view(), (w, h))  # 3 = face skin
     return cv2.resize(1.0 - res.confidence_masks[0].numpy_view(), (w, h))  # 0 = background class
 
 
@@ -102,8 +107,14 @@ while True:
     # paper-white, colourless UI (a window seen through a finger loop) is never skin or an
     # earbud (both darker and warmer): background, even where the segmenter is confident
     ui = ((mn > 225) & (mx - mn < 9)).astype(np.uint8)
-    ui = cv2.dilate(cv2.morphologyEx(ui, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((7, 7), np.uint8))
+    ui = cv2.dilate(cv2.morphologyEx(ui, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((11, 11), np.uint8))
     core = core * (1 - ui.astype(np.float32))
+    # blue-tinted screen content glued to a hand or ear: skin always has more red than blue and
+    # the dark shirt is below the brightness floor; the face itself (eyes, glasses) is protected
+    fi = f.astype(np.int16)
+    blue = ((fi[..., 2] - (fi[..., 0] + fi[..., 1]) // 2 > 8) & (fi.mean(2) > 80) & (FACE < 0.5)).astype(np.uint8)
+    blue = cv2.dilate(cv2.morphologyEx(blue, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((5, 5), np.uint8))
+    core = core * (1 - blue.astype(np.float32))
     # the plate showing through where the segmenter is not certain (between fingers and ear)
     shows_plate = ((pd < 20) & (prev < 0.95)).astype(np.uint8)
     shows_plate = cv2.morphologyEx(shows_plate, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(np.float32)
