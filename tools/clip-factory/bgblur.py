@@ -62,7 +62,12 @@ while True:
     for i in range(1, k):
         bx, by, bw, bh, area = st[i]
         if area < HOLE * w * h and bx > 0 and by > 0 and bx + bw < w and by + bh < h:
-            core[lab == i] = 1.0
+            sel = lab == i
+            # fill where the segmenter is sure it is the person (a skin highlight the white-UI rule
+            # cut out) or the hole is skin-coloured; a grey or white gap between fingers, where it
+            # is unsure, is real background and stays blurred
+            if prev[sel].mean() > 0.85 or ((mx - mn)[sel].mean() > 18 and white[sel].mean() < 0.1):
+                core[sel] = 1.0
     m = cv2.GaussianBlur(core, (0, 0), FEATHER)[..., None]
     bg = cv2.GaussianBlur(f, (0, 0), 22).astype(np.float32) * DARK
     o = (f.astype(np.float32) * m + bg * (1 - m)).astype(np.uint8)

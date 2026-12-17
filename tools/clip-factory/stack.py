@@ -13,6 +13,8 @@ fix, extra, out_fix, tail, upscale):
   streamer="ohnePixel"                        credit pill text
   bg="/path/reel.mp4", bg_start=12.0          background reel (any size; cropped to 1080x1020)
   optional: H (else W*900/1080), punch=1.08 (zoom on every other cut, 1.0 = off),
+            punch_segs=[...] (seg indices to zoom instead of every other one, e.g. to keep
+            a very short seg from flashing the zoom in and out),
             punch_c=(x, y) source point the zoom keeps fixed (default crop centre),
             cap_y (default 1130), hook_y (default 150)
 """
@@ -228,7 +230,8 @@ def render(name, c, out):
          f"[0:a]asplit={n}" + "".join(f"[a{i}]" for i in range(n))]
     for i, (s, e) in enumerate(segs):
         zoom = ""
-        if i % 2 == 1 and z > 1.0:
+        zoomed = (i in c["punch_segs"]) if "punch_segs" in c else (i % 2 == 1)
+        if zoomed and z > 1.0:
             cx = px if px is not None else (fw / 2)
             cyy = py if py is not None else (Y + H / 2)
             zoom = (f",crop={fw / z:.0f}:{fh / z:.0f}:{cx * (1 - 1 / z):.0f}:{cyy * (1 - 1 / z):.0f}"
