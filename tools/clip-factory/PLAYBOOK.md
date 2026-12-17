@@ -90,7 +90,11 @@ to learn:
 - **Busy background behind the streamer** (window, screen, text, a room): blur it
   before rendering: `python3 -I bgblur.py src.mp4 clean.mp4 X Y W H` (region in
   source px that the top panel shows; people stay sharp, the rest is blurred and
-  darkened). Then use `clean.mp4` as `src`.
+  darkened). Then use `clean.mp4` as `src`. It builds a clean plate (median of the
+  static desktop) and blurs that, so gaps between fingers show a soft backdrop. Before
+  QA, zoom in on the hands and ears in every fast hand move: look for sharp desktop,
+  white UI or blue screen content in finger loops, grey blots on skin, and an eaten
+  earbud cable. `BGBLUR_DEBUG=<frame numbers>` dumps the matte maps for those frames.
 - **Overlays**: set `chat_box=[x0, y1]` so the crop never enters chat; keep burned-in
   captions, alerts and donation pop-ups out of the crop.
 - **Hook** (`hook`): one sentence-case line, max ~40 characters, 1 emoji at the end
