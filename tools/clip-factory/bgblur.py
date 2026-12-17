@@ -112,7 +112,8 @@ while True:
     # blue-tinted screen content glued to a hand or ear: skin always has more red than blue and
     # the dark shirt is below the brightness floor; the face itself (eyes, glasses) is protected
     fi = f.astype(np.int16)
-    blue = ((fi[..., 2] - (fi[..., 0] + fi[..., 1]) // 2 > 8) & (fi.mean(2) > 80) & (FACE < 0.5)).astype(np.uint8)
+    blue = ((fi[..., 2] - (fi[..., 0] + fi[..., 1]) // 2 > 8) & (fi.mean(2) > 80) & (mx - mn > 22)  # real colour:
+             & (FACE < 0.5)).astype(np.uint8)  # the near-white earbud cable has a cool tint but no chroma
     blue = cv2.dilate(cv2.morphologyEx(blue, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((5, 5), np.uint8))
     core = core * (1 - blue.astype(np.float32))
     # the plate showing through where the segmenter is not certain (between fingers and ear)
