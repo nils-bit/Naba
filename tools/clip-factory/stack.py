@@ -27,6 +27,8 @@ BG_H = 1920 - TOP_H
 CAP_FS = 92
 CAP_MAXW = 940
 YEL, WHITE = "&H0019E6FF&", "&H00FFFFFF&"
+GREEN = "&H0047F23A&"  # default spoken-word colour: reads on yellow coins and train windows
+MIN_HL = 0.12
 EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 BOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 BLACK = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
@@ -52,10 +54,7 @@ def _emoji(ch, h):
     return im.resize((max(1, int(im.width * h / im.height)), h), Image.LANCZOS)
 
 
-def hook_card(text, path, size=50, maxw=900):
-    """White rounded card with black text (+ colour emoji), drop shadow. Returns (w, h)."""
-    font = ImageFont.truetype(BOLD, size)
-    eh = int(size * 1.1)
+def _line_parts(text, font, eh):
     parts, tw = [], 0
     for kind, s in _runs(text):
         if kind == "t":
@@ -63,35 +62,57 @@ def hook_card(text, path, size=50, maxw=900):
         else:
             im = _emoji(s, eh); w = im.width + 6; parts.append((kind, im, w))
         tw += w
-    padx, pady = 34, 22
+    return parts, tw
+
+
+def hook_card(text, path, size=60, maxw=960):
+    """White rounded card with black text (+ colour emoji), drop shadow; wraps to two
+    balanced lines before it shrinks the font. Returns (w, h)."""
+    font = ImageFont.truetype(BOLD, size)
+    eh = int(size * 1.1)
+    padx, pady, gap = 36, 22, int(size * 0.18)
+    lines = [text]
+    if _line_parts(text, font, eh)[1] + 2 * padx > maxw:
+        words = text.split(" ")
+        best = None
+        for k in range(1, len(words)):
+            l1, l2 = " ".join(words[:k]), " ".join(words[k:])
+            wmax = max(_line_parts(l1, font, eh)[1], _line_parts(l2, font, eh)[1])
+            if best is None or wmax < best[0]:
+                best = (wmax, [l1, l2])
+        lines = best[1]
+    laid = [_line_parts(l, font, eh) for l in lines]
+    tw = max(w for _, w in laid)
     if tw + 2 * padx > maxw and size > 34:
         return hook_card(text, path, size - 2, maxw)
-    cw, ch = tw + 2 * padx, eh + 2 * pady
+    cw, ch = tw + 2 * padx, len(laid) * eh + (len(laid) - 1) * gap + 2 * pady
     W, H = cw + 40, ch + 40
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((20, 26, 20 + cw, 26 + ch), 26, fill=(0, 0, 0, 150))
+    ImageDraw.Draw(shadow).rounded_rectangle((20, 26, 20 + cw, 26 + ch), 28, fill=(0, 0, 0, 150))
     out = shadow.filter(ImageFilter.GaussianBlur(8))
     card = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(card)
-    d.rounded_rectangle((20, 20, 20 + cw, 20 + ch), 26, fill=(255, 255, 255, 255))
-    x = 20 + padx
-    ty = 20 + pady + (eh - size) // 2 - int(size * 0.14)
-    for kind, obj, w in parts:
-        if kind == "t":
-            d.text((x, ty), obj, font=font, fill=(10, 10, 10, 255))
-        else:
-            card.alpha_composite(obj, (x + 3, 20 + pady))
-        x += w
+    d.rounded_rectangle((20, 20, 20 + cw, 20 + ch), 28, fill=(255, 255, 255, 255))
+    for li, (parts, lw) in enumerate(laid):
+        x = 20 + padx + (tw - lw) // 2
+        top = 20 + pady + li * (eh + gap)
+        ty = top + (eh - size) // 2 - int(size * 0.14)
+        for kind, obj, w in parts:
+            if kind == "t":
+                d.text((x, ty), obj, font=font, fill=(10, 10, 10, 255))
+            else:
+                card.alpha_composite(obj, (x + 3, top))
+            x += w
     out = Image.alpha_composite(out, card)
     out.save(path)
     return W, H
 
 
 def credit_pill(streamer, path):
-    f1, f2 = ImageFont.truetype(BLACK, 34), ImageFont.truetype(BOLD, 30)
+    f1, f2 = ImageFont.truetype(BLACK, 39), ImageFont.truetype(BOLD, 34)
     a, b = streamer, "  on Twitch"
     w1, w2 = int(f1.getlength(a)), int(f2.getlength(b))
-    dot, padx, h = 18, 26, 64
+    dot, padx, h = 20, 30, 74
     cw = padx + dot + 14 + w1 + w2 + padx
     im = Image.new("RGBA", (cw, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -110,7 +131,7 @@ def chunk3(words, gap=0.55, min_dur=0.30):
     for w in words:
         line = " ".join(x[2] for x in cur + [w]).replace("~", "").replace("|", "")
         if cur and (len(cur) >= 3 or w[0] - cur[-1][1] > gap or w[2].startswith("*")
-                    or E.text_w(line, CAP_FS) > CAP_MAXW
+                    or (E.text_w(line, CAP_FS) > CAP_MAXW and not cur[-1][2].endswith("~"))  # ~ glue wins; make_ass shrinks the font
                     or (cur[-1][2][-1:] in ".?!,—" and not cur[-1][2].endswith("~")) or cur[-1][2].endswith("|")):
             out.append(cur); cur = []
         cur.append(w)
@@ -157,29 +178,46 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         cs = ch[0][0]
         nxt = chs[ci + 1][0][0] if ci + 1 < len(chs) else dur
         ce = min(max(ch[-1][1] + 0.25, cs + 0.45), nxt - 0.01, dur)
+        if nxt - ce < 0.25:  # bridge short blank gaps so captions never flicker off and on
+            ce = min(nxt - 0.01, dur)
         line = " ".join(x[2] for x in ch)
         fs = CAP_FS
         while E.text_w(line, fs) > CAP_MAXW and fs > 60:
             fs -= 2
+        # highlight spans: word starts, each at least MIN_HL long (borrowing from the next word)
+        hs = [cs] + [max(w[0], cs) for w in ch[1:]] + [ce]
+        for j in range(1, len(ch)):
+            hs[j] = min(max(hs[j], hs[j - 1] + MIN_HL), ce - MIN_HL * (len(ch) - j))
+        hl = c.get("hl_color", GREEN)
+        glow = "\\h".join(x[2] for x in ch)
+        ev.append(f"Dialogue: 2,{E.ass_time(cs)},{E.ass_time(ce)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}\\1a&HFF&\\3c&H000000&\\3a&H40&\\bord18\\blur12\\shad0}}" + glow)
         for j, w in enumerate(ch):
-            st = cs if j == 0 else max(w[0], cs)
-            en = ch[j + 1][0] if j + 1 < len(ch) else ce
+            st, en = hs[j], hs[j + 1]
             if en - st < 0.04:
                 continue
-            parts = [f"{{\\1c{YEL}}}{x[2]}{{\\1c{WHITE}}}" if k == j else x[2] for k, x in enumerate(ch)]
+            parts = [f"{{\\1c{hl}}}{x[2]}{{\\1c{WHITE}}}" if k == j else x[2] for k, x in enumerate(ch)]
             pop = "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)" if j == 0 else ""
             ev.append(f"Dialogue: 3,{E.ass_time(st)},{E.ass_time(en)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}{pop}}}" + "\\h".join(parts))
     open(f"{out}/{name}.ass", "w").write(hdr + "\n".join(ev) + "\n")
 
 
 def render(name, c, out):
+    # snap every cut to the 30 fps output grid and take source frames at a fixed step: with
+    # cuts on the 60 fps grid every other frame sits on a rounding tie in fps=30, which picks
+    # frames 2-3-1 apart and makes the face judder
+    rate = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                           "stream=r_frame_rate", "-of", "csv=p=0", c["src"]], capture_output=True, text=True).stdout.strip()
+    num, den = (rate.split("/") + ["1"])[:2]
+    src_fps = float(num) / float(den)
+    step = round(src_fps / 30) if abs(src_fps / 30 - round(src_fps / 30)) < 0.01 and src_fps >= 30 else 0
+    c["segs"] = [(round(s * 30) / 30, round(e * 30) / 30) for s, e in c["segs"]]
     segs, W, Y = c["segs"], c["W"], c["Y"]
     H = c.get("H") or round(W * TOP_H / 1080 / 2) * 2
     fw, fh = c.get("frame_w", 2560), c.get("frame_h", 1440)
     dur = E.total(segs)
     total_dur = dur + c.get("tail", 0)
     make_ass(name, c, dur, out)
-    hw, hh = hook_card(c["hook"], f"{out}/{name}.hook.png")
+    hw, hh = hook_card(c["hook"], f"{out}/{name}.hook.png", c.get("hook_size", 60))
     pw, ph = credit_pill(c["streamer"], f"{out}/{name}.pill.png")
     xexpr = E.crop_expr(E.keys_out(c["keys"], segs), W, Y, H, c)
     z = c.get("punch", 1.08)
@@ -195,7 +233,12 @@ def render(name, c, out):
             cyy = py if py is not None else (Y + H / 2)
             zoom = (f",crop={fw / z:.0f}:{fh / z:.0f}:{cx * (1 - 1 / z):.0f}:{cyy * (1 - 1 / z):.0f}"
                     f",scale={fw}:{fh}:flags=lanczos,setsar=1")
-        f.append(f"[v{i}]trim={s}:{e},setpts=PTS-STARTPTS{zoom}[vs{i}]")
+        if step:
+            a, b = round(s * 30) * step, round(e * 30) * step
+            f.append(f"[v{i}]trim=start_frame={a}:end_frame={b},select='not(mod(n,{step}))',"
+                     f"setpts=N/30/TB{zoom}[vs{i}]")
+        else:
+            f.append(f"[v{i}]trim={s}:{e},setpts=PTS-STARTPTS{zoom}[vs{i}]")
         f.append(f"[a{i}]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e - s - 0.03:.3f}:d=0.03[as{i}]")
     f.append("".join(f"[vs{i}][as{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv0][ca0]")
     if c.get("tail"):

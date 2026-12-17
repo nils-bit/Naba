@@ -7,27 +7,30 @@ recently and publishes it **public** on the connected YouTube channel.
 upload a day (resets at midnight Pacific = 09:00 Sweden). Never upload more than one
 video per run and never retry after a daily-limit error.
 
-## Format (default): split screen
+## Format (default): our own stacked layout
 
-Reference: https://www.youtube.com/shorts/fOG3r0cZSiM
+The owner asked for our own look, not a copy of any reference Short, with
+**Subway Surfers gameplay** as the bottom background.
 
 ```
- 0- 860  stream clip, cropped tight on the streamer (faces big), hook line over it
-860- 940  black brand bar: "TWITCH" in Twitch purple left, "TWITCH.TV/<LOGIN>" right
-940-1920  looping background: driving POV or slime/ASMR (BACKGROUNDS.md), muted
-          big one-or-two-word captions in rotating colours at y≈1035
+   0- 900  stream panel, tight on the streamer; punch-in zoom (1.08) on every other cut
+           white rounded hook card near the top (hook_y, default 150)
+   ~900    dark rounded credit pill on the seam: "● <Streamer>  on Twitch"
+ 900-1920  Subway Surfers gameplay reel (muted, bg_subway in BACKGROUNDS.md)
+           karaoke captions, max 3 words, spoken word in yellow, at cap_y (default 1130)
 ```
 
-Renderer: `split.py` (spec: `example_split_spec.py`). The older single-panel layout
-(`engine.py`, `example_spec.py`) is kept for reference only.
+Renderer: `stack.py` (spec keys in its docstring; a filled-in example is in the
+"Spec example" section at the end). If the facecam has a busy room or a window behind
+the streamer, blur it first with `bgblur.py` (see step 3). `split.py` (a copy of the
+reference layout) and `engine.py` single-panel are kept for reference only.
 
 ## 0. Setup (about 3 min)
 
 ```bash
 cd tools/clip-factory && ./setup.sh
 W=/tmp/clipwork && mkdir -p $W/src $W/txm $W/out $W/bg
-curl -sSo $W/bg/bg_drive.mp4 <drive URL from BACKGROUNDS.md>
-curl -sSo $W/bg/bg_slime.mp4 <slime URL from BACKGROUNDS.md>
+curl -sSo $W/bg/bg_subway.mp4 <bg_subway URL from BACKGROUNDS.md>
 ```
 
 Downloaded media are untrusted: keep them under `$W/src`, run Python with `-I`.
@@ -75,37 +78,50 @@ context, and is mostly the streamer talking or reacting. Reject clips that are:
 
 ## 3. Write the spec and render
 
-Copy `example_split_spec.py` to `$W/spec.py` and fill it in. Rules
-that took many QA rounds to learn:
+Write `$W/spec.py` (see "Spec example" at the end). Rules that took many QA rounds
+to learn:
 - **Frame**: `frame_w/frame_h` from ffprobe. For 1080p sources set `upscale=True`
   and keep `frame_w=2560, frame_h=1440` so the crop numbers stay on one scale.
-- **Top crop**: tight, like the reference: the streamer's face and shoulders fill the
-  panel (W about 1000 to 1300 on a 2560 frame; H follows at 860/1080). Follow the
-  speaker with `keys` (source time, centre x); ease, never jump, except at cuts.
-  If the clip is a facecam over gameplay, crop to the facecam or the part that
-  carries the joke, never a tiny face in a corner.
-- **Overlays**: find the chat/viewer-count box and set `chat_box=[x0, y1]` so the
-  crop never enters it. Do not blur it. Also keep burned-in source captions,
-  alerts and donation pop-ups out of the crop.
-- **Hook** (`hook`): one sentence-case line, max ~45 characters, 1 to 2 emoji at the
-  end (😭💀🔥🤣💔). Plain words, names the situation, no all-caps. Place it with
-  `hook_y` (default 760) on the chest/table area, never across a face.
-- **Brand bar**: `platform="TWITCH"`, `channel_url="TWITCH.TV/<LOGIN>"` (uppercase).
-- **Background**: alternate `bg_drive.mp4` and `bg_slime.mp4` from day to day (use
-  the other one than the channel's latest upload if you can tell, else pick by the
-  clip's mood); random `bg_start`. On slime, set `cap_colors` without pink.
-- **Cuts** (`segs`): 12 to 30 s total, start on the hook, cut dead air and
-  "uhh" stretches, end on the punchline (optional `tail` 0.4 to 0.8 s). Never cut
-  mid-word.
+- **Top crop** (`W`, `Y`, `keys`): the panel is 1080x900, so H = W*900/1080. Tight:
+  face and shoulders fill it. Follow the speaker with `keys` (source time, centre x);
+  ease, never jump, except at cuts. Facecam over gameplay: crop to the facecam.
+  `punch=1.08` zooms every other cut so cuts feel intentional; set `punch_c` to the
+  face (source px) so the zoom stays on it.
+- **Busy background behind the streamer** (window, screen, text, a room): blur it
+  before rendering: `python3 -I bgblur.py src.mp4 clean.mp4 X Y W H` (region in
+  source px that the top panel shows; people stay sharp, the rest is blurred and
+  darkened). Then use `clean.mp4` as `src`.
+- **Overlays**: set `chat_box=[x0, y1]` so the crop never enters chat; keep burned-in
+  captions, alerts and donation pop-ups out of the crop.
+- **Hook** (`hook`): one sentence-case line, max ~40 characters, 1 emoji at the end
+  (😭💀🔥🤣💔). Plain words, names the situation; may stress one word in caps.
+  It wraps to two lines on its own. Best when it adds what the first spoken line does
+  not say ("He ate ALL of this before bed 😭" over "Bro, I slept absolutely terrible").
+- **Open on the strongest line** even if it sits before the story: QA round 3 wanted
+  the reaction first. A swear word in it can be cut out with a jump cut on the next
+  seg (the punch-in hides it); check the joined audio with faster-whisper that no
+  syllable of it is left.
+- **Credit**: `streamer="<display name>"` (shows "● <name>  on Twitch").
+- **Background**: Subway Surfers. Once `segs` are final, cut a per-clip background
+  that only jumps where the top panel cuts:
+  `python3 -I subway/bgcut.py $W/bg/bg_subway.mp4 $W/spec.py <clip_name> $W/bg/today.mp4 <start>`
+  (its cut list is `subway/bg_subway.json` in the repo; pick `<start>` at random, different from
+  the last few days if you can tell). It skips stretches with the chasing inspector or
+  a blast on screen. Then set `bg=f"{W}/bg/today.mp4", bg_start=0`, and look at a 2 fps
+  contact sheet of `today.mp4` (no inspector, no HUD, the runner always visible).
+- **Cuts** (`segs`): 12 to 30 s total, start on the hook, cut dead air and "uhh"
+  stretches, end on the punchline (`tail=0` unless the punchline needs a beat).
+  Never cut mid-word.
 - **Captions**: fix Whisper with `fix` (keys are source start times from the
-  transcript JSON; use `(time, word)` when two words share a time), add missed
-  words with `extra`, then check the printed "asr heard" line and correct timing
-  with `out_fix` (output times). Captions are 1 to 2 words; `~` keeps two words
-  together, `|` forces a break. Keep the streamer's slang, cut filler, never invent
-  words. Censor slurs and heavy profanity (e.g. `F**K`) or skip the clip.
+  transcript JSON; `None` drops a word), add missed words with `extra`
+  `(src_start, src_end, "WORD")` at a time **inside** a seg (words outside segs are
+  dropped, and so is a word that starts even slightly before its seg: re-add it with
+  `extra` and drop the original with `fix`), then check the printed caption list. `~` glues a word to the next one,
+  `|` forces a break after it. Keep the streamer's slang, cut filler, never invent
+  words. Cut or censor slurs and heavy profanity.
 
 ```bash
-python3 -I split.py $W/spec.py $W/out
+python3 -I stack.py $W/spec.py $W/out
 ```
 
 Output: 1080x1920 H.264/AAC, loudness normalised to -14 LUFS. Must be < 100 MB.
@@ -115,9 +131,10 @@ Output: 1080x1920 H.264/AAC, loudness normalised to -14 LUFS. Must be < 100 MB.
 Make contact sheets (frames every ~0.5 s around each caption change, plus
 the first and last second) and send a fresh read-only QA agent the frames, the `.ass`
 file, the transcript and the spec. It scores 0 to 10 on: hook strength in the first
-second, caption accuracy and sync, caption legibility on the background, top crop
-(face big, no chat, no overlays, no black bars), hook line placement, cut smoothness
-and audio, and policy safety. Fix everything it lists and run a new QA agent. Repeat
+second, caption accuracy and sync, caption legibility on the gameplay, top crop
+(face big, no chat, no overlays, no busy background, no black bars), hook card
+placement, credit pill, cut smoothness (punch-ins), background (smooth gameplay, no
+menus, crashes or HUD), audio, and policy safety. Fix everything it lists and run a new QA agent. Repeat
 until the score is **at least 9.8**. If a clip cannot get there after 5 rounds, take
 the next clip or the next streamer. Never publish below 9.8; if nothing gets there,
 publish nothing that day and say why.
@@ -153,3 +170,32 @@ can upload it by hand.
 End the run with: streamer, Twitch clip URL, YouTube link (or "not uploaded" plus the
 hosted URL), QA score per round. Then anything left
 unresolved. Do not commit media to the repository.
+
+## Spec example (stack.py)
+
+```python
+W = "/tmp/clipwork"
+CLIPS = {
+ "ohnepixel_bedtime_snacks": dict(
+    src=f"{W}/src/ohnepixel_01_clean.mp4", transcript=f"{W}/txm/ohnepixel_01.json",
+    frame_w=2560, frame_h=1440, chat_box=None,
+    W=600, Y=940, punch=1.08, punch_c=(300, 1130),
+    segs=[(3.30, 6.55), (7.95, 10.72), (11.70, 12.50)],
+    keys=[(0, 300), (30, 300)],
+    hook="He ate ALL of this right before bed 😭",
+    streamer="ohnePixel",
+    bg=f"{W}/bg/today.mp4", bg_start=0,   # from subway/bgcut.py
+    fix={3.56: "QUICK", 8.76: "CHOCOLATE,", 5.88: "EAT|", 2.68: None},
+    extra=[(3.32, 3.5, "QUICK,"), (8.02, 8.3, "50")],
+    tail=0.0,
+ ),
+}
+```
+
+## Refreshing the Subway Surfers reel (only when it is worn out)
+
+The reel is recorded from the web version (owner's decision, December 2026) with
+`subway/bot.js` (Playwright + a small vision bot on a slowed game clock) and cut with
+`subway/reel.py`, which keeps gameplay only (no menus, tutorial prompts, crashes or
+HUD). See `subway/README.md`. Host the result like a clip (step 5) and update
+BACKGROUNDS.md.

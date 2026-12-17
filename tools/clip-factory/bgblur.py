@@ -15,6 +15,8 @@ src, out = sys.argv[1], sys.argv[2]
 x, y, w, h = map(int, sys.argv[3:7])
 w -= w % 2; h -= h % 2
 model = sys.argv[7] if len(sys.argv) > 7 else "/tmp/clipwork/models/selfie_multiclass_256x256.tflite"
+ERODE, FEATHER, DARK = 5, 3, 0.62  # matte erosion (px), edge feather (sigma), background brightness
+HOLE = 0.004  # enclosed holes smaller than this share of the region are filled
 fps = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",
                       "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip()
 opts = mp.tasks.vision.ImageSegmenterOptions(
@@ -37,8 +39,32 @@ while True:
     person = 1.0 - res.confidence_masks[0].numpy_view()          # 0 = background class
     person = cv2.resize(person, (w, h))
     prev = person if prev is None else 0.55 * person + 0.45 * prev  # damp flicker
-    m = cv2.GaussianBlur(np.clip((prev - 0.3) / 0.4, 0, 1), (0, 0), 3)[..., None]
-    bg = cv2.GaussianBlur(f, (0, 0), 18).astype(np.float32) * 0.55
+    # tighter matte: higher threshold, eroded by a few px and feathered, so no halo of the
+    # sharp original background (window edges, wall) survives around hair and hands
+    core = np.clip((prev - 0.35) / 0.3, 0, 1).astype(np.float32)
+    core = cv2.erode(core, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ERODE, ERODE)))
+    # flat near-white UI (window bars, status lines) is never part of a person, even when the
+    # segmenter glues it to a hand: push it to the background
+    mn, mx = f.min(2).astype(np.int16), f.max(2).astype(np.int16)
+    white = ((mn > 205) & (mx - mn < 12)).astype(np.uint8)
+    white = cv2.morphologyEx(white, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    white = cv2.dilate(white, np.ones((9, 9), np.uint8)).astype(np.float32)
+    # neutral grey wall/monitor patches the segmenter half-believes are person (motion-blurred
+    # hands): drop them where its confidence is not high; teeth and eyes (high confidence) stay
+    neutral = ((mn > 105) & (mx - mn < 16)).astype(np.uint8)
+    neutral = cv2.morphologyEx(neutral, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    neutral = cv2.dilate(neutral, np.ones((5, 5), np.uint8)).astype(np.float32) * (prev < 0.9)
+    core = core * (1 - white) * (1 - neutral)
+    # small enclosed holes in the person (a highlight on a hand the segmenter doubts) would show
+    # the dark blurred background as a grey blot: fill them back with the sharp source
+    inv = (core < 0.5).astype(np.uint8)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(inv, connectivity=4)
+    for i in range(1, k):
+        bx, by, bw, bh, area = st[i]
+        if area < HOLE * w * h and bx > 0 and by > 0 and bx + bw < w and by + bh < h:
+            core[lab == i] = 1.0
+    m = cv2.GaussianBlur(core, (0, 0), FEATHER)[..., None]
+    bg = cv2.GaussianBlur(f, (0, 0), 22).astype(np.float32) * DARK
     o = (f.astype(np.float32) * m + bg * (1 - m)).astype(np.uint8)
     wr.stdin.write(o.tobytes()); n += 1
 wr.stdin.close(); wr.wait(); rd.wait()
