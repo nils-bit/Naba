@@ -137,7 +137,7 @@ def chunk3(words, gap=0.55, min_dur=0.30):
     out, cur = [], []
     for w in words:
         line = " ".join(x[2] for x in cur + [w]).replace("~", "").replace("|", "")
-        if cur and (len(cur) >= 3 or w[0] - cur[-1][1] > gap or w[2].startswith("*")
+        if cur and ((len(cur) >= 3 and not (len(cur) == 3 and cur[-1][2].endswith("~"))) or w[0] - cur[-1][1] > gap or w[2].startswith("*")
                     or (E.text_w(line, CAP_FS) > CAP_MAXW and not cur[-1][2].endswith("~"))  # ~ glue wins; make_ass shrinks the font
                     or (cur[-1][2][-1:] in ".?!,—" and not cur[-1][2].endswith("~")) or cur[-1][2].endswith("|")):
             out.append(cur); cur = []
@@ -210,7 +210,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         hl = c.get("hl_color", GREEN)
         glow = "\\h".join(x[2] for x in ch)
         ev.append(f"Dialogue: 2,{E.ass_time(sh)},{E.ass_time(ce)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}\\1a&HFF&\\3c&H000000&\\3a&H40&\\bord18\\blur12\\shad0}}" + glow)
-        if cs - sh >= 0.04:
+        if cs - sh > 0.005:  # any lead, even 0.04 s: a skipped fill line left one frame of bare glow
             ev.append(f"Dialogue: 3,{E.ass_time(sh)},{E.ass_time(cs)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}"
                       "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)}" + "\\h".join(x[2] for x in ch))
         for j, w in enumerate(ch):
@@ -218,7 +218,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if en - st < 0.04:
                 continue
             parts = [f"{{\\1c{hl}}}{x[2]}{{\\1c{WHITE}}}" if k == j else x[2] for k, x in enumerate(ch)]
-            pop = "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)" if j == 0 and cs - sh < 0.04 else ""
+            pop = "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)" if j == 0 and cs - sh <= 0.005 else ""
             ev.append(f"Dialogue: 3,{E.ass_time(st)},{E.ass_time(en)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}{pop}}}" + "\\h".join(parts))
     open(f"{out}/{name}.ass", "w").write(hdr + "\n".join(ev) + "\n")
 
