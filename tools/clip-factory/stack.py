@@ -11,6 +11,8 @@ Spec keys on top of engine.py's (src, transcript, frame_w/h, chat_box, W, Y, seg
 fix, extra, out_fix, tail, upscale):
   hook="He ate ALL of this before bed 😭"     sentence case, emoji OK
   streamer="ohnePixel"                        credit pill text
+  pill_y=924                                  optional: pill top in output px (default: on the seam;
+                                              move it below when the mouth sits low in the panel)
   bg="/path/reel.mp4", bg_start=12.0          background reel (any size; cropped to 1080x1020)
   optional: H (else W*900/1080), punch=1.08 (zoom on every other cut, 1.0 = off),
             punch_segs=[...] (seg indices to zoom instead of every other one, e.g. to keep
@@ -261,7 +263,7 @@ def render(name, c, out):
     f.append("[base][top]overlay=0:0:shortest=1[t1]")
     f.append(f"[t1][bot]overlay=0:{BG_Y}:shortest=1[t2]")
     f.append(f"[t2][2:v]overlay={(1080 - hw) // 2}:{c.get('hook_y', 150) - 20}[t3]")
-    f.append(f"[t3][3:v]overlay={(1080 - pw) // 2}:{TOP_H - ph // 2}[t4]")
+    f.append(f"[t3][3:v]overlay={(1080 - pw) // 2}:{c.get('pill_y', TOP_H - ph // 2)}[t4]")
     f.append(f"[t4]subtitles={out}/{name}.ass:fontsdir=/usr/share/fonts[outv]")
     f.append("[ca]highpass=f=70,acompressor=threshold=-24dB:ratio=2.5:attack=15:release=250:makeup=3,aresample=48000[outa]")
     open(f"{out}/{name}.filter.txt", "w").write(";\n".join(f))
