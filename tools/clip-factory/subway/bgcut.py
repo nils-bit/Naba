@@ -51,6 +51,12 @@ for d in durs:
             k2 = next(j for j in range(len(ends)) if ends[j] - starts[j] >= d + 0.1)
         k, t = k2, starts[k2] + 0.05
     chunks.append((round(t, 3), round(t + d, 3))); t += d
+# a chunk that follows on directly from the previous one plays as one trim, so it never skips a frame
+merged = []
+for a, b in chunks:
+    if merged and abs(merged[-1][1] - a) < 1e-3: merged[-1] = (merged[-1][0], b)
+    else: merged.append((a, b))
+chunks = merged
 print('chunks', chunks)
 f = ';'.join(f'[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]' for i, (a, b) in enumerate(chunks))
 f += ';' + ''.join(f'[v{i}]' for i in range(len(chunks))) + f'concat=n={len(chunks)}:v=1:a=0,crop=iw:ih*0.965:0:0,scale=1080:1020:flags=lanczos[v]'
