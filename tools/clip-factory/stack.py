@@ -13,6 +13,7 @@ fix, extra, out_fix, tail, upscale):
   streamer="ohnePixel"                        credit pill text
   lead=[("NO,", 3.56, 3.39)]                   optional: show that caption from 3.39 (a cut), all white,
                                               and light its first word at 3.56 when it is spoken
+  min_hl=0.08                                 optional: shortest word highlight (default 0.12 s); lower it for fast talkers
   cap_fs=76, cap_maxw=900                     optional: caption font size and max line width
   pill_y=924                                  optional: pill top in output px (default: on the seam;
                                               move it below when the mouth sits low in the panel)
@@ -204,7 +205,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             fs -= 2
         # highlight spans: word starts, each at least MIN_HL long (borrowing from the next word)
         hs = [cs] + [max(w[0], cs) for w in ch[1:]] + [ce]
-        mh = min(MIN_HL, (ce - cs) / len(ch))  # a fast line still lights every word
+        mh = min(c.get("min_hl", MIN_HL), (ce - cs) / len(ch))  # a fast line still lights every word
         for j in range(1, len(ch)):
             hs[j] = min(max(hs[j], hs[j - 1] + mh), ce - mh * (len(ch) - j))
         hl = c.get("hl_color", GREEN)
