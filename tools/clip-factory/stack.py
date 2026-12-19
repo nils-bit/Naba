@@ -270,7 +270,7 @@ def render(name, c, out):
            "-stream_loop", "-1", "-ss", f"{c.get('bg_start', 0):.2f}", "-i", c["bg"],
            "-loop", "1", "-i", f"{out}/{name}.hook.png", "-loop", "1", "-i", f"{out}/{name}.pill.png",
            "-filter_complex_script", f"{out}/{name}.filter.txt", "-map", "[outv]", "-map", "[outa]",
-           "-t", f"{total_dur:.3f}", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high",
+           "-t", f"{total_dur:.3f}", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", mov]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
