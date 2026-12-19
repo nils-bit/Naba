@@ -16,7 +16,7 @@ fix, extra, out_fix, tail, upscale):
             punch_segs=[...] (seg indices to zoom instead of every other one, e.g. to keep
             a very short seg from flashing the zoom in and out),
             punch_c=(x, y) source point the zoom keeps fixed (default crop centre),
-            cap_y (default 1130), hook_y (default 150)
+            cap_y (default 1130), hook_y (default 150), cap_maxw (caption line width, default 940)
 """
 import os, re, subprocess, sys, runpy
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -159,6 +159,8 @@ def chunk3(words, gap=0.55, min_dur=0.30):
 
 
 def make_ass(name, c, dur, out):
+    global CAP_MAXW
+    CAP_MAXW = c.get("cap_maxw", CAP_MAXW)  # keep lines clear of the Shorts buttons on the right
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -188,8 +190,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             fs -= 2
         # highlight spans: word starts, each at least MIN_HL long (borrowing from the next word)
         hs = [cs] + [max(w[0], cs) for w in ch[1:]] + [ce]
+        mh = min(MIN_HL, (ce - cs) / len(ch))  # a fast line still lights every word
         for j in range(1, len(ch)):
-            hs[j] = min(max(hs[j], hs[j - 1] + MIN_HL), ce - MIN_HL * (len(ch) - j))
+            hs[j] = min(max(hs[j], hs[j - 1] + mh), ce - mh * (len(ch) - j))
         hl = c.get("hl_color", GREEN)
         glow = "\\h".join(x[2] for x in ch)
         ev.append(f"Dialogue: 2,{E.ass_time(cs)},{E.ass_time(ce)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}\\1a&HFF&\\3c&H000000&\\3a&H40&\\bord18\\blur12\\shad0}}" + glow)
