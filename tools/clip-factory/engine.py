@@ -61,7 +61,9 @@ def crop_expr(pts, W, Y, H, c):
         if t1 - t0 < 0.01:
             continue
         seg = f"{a:.1f}" if abs(a - b) < 0.5 else f"({a:.1f}+({b - a:.1f})*(1-cos(PI*(t-{t0:.3f})/{t1 - t0:.3f}))/2)"
-        expr = f"if(lt(t\\,{t1:.3f})\\,{seg}\\,{expr})"
+        # switch 10 ms early: t1 printed to 3 decimals can land just after a frame at a cut,
+        # which then showed the previous seg's crop for one frame
+        expr = f"if(lt(t\\,{t1 - 0.01:.3f})\\,{seg}\\,{expr})"
     return expr
 
 def ass_time(t):
