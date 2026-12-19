@@ -13,6 +13,7 @@ fix, extra, out_fix, tail, upscale):
   streamer="ohnePixel"                        credit pill text
   lead=[("NO,", 3.56, 3.39)]                   optional: show that caption from 3.39 (a cut), all white,
                                               and light its first word at 3.56 when it is spoken
+  cap_fs=76, cap_maxw=900                     optional: caption font size and max line width
   pill_y=924                                  optional: pill top in output px (default: on the seam;
                                               move it below when the mouth sits low in the panel)
   bg="/path/reel.mp4", bg_start=12.0          background reel (any size; cropped to 1080x1020)
@@ -163,8 +164,9 @@ def chunk3(words, gap=0.55, min_dur=0.30):
 
 
 def make_ass(name, c, dur, out):
-    global CAP_MAXW
+    global CAP_MAXW, CAP_FS
     CAP_MAXW = c.get("cap_maxw", CAP_MAXW)  # keep lines clear of the Shorts buttons on the right
+    CAP_FS = c.get("cap_fs", CAP_FS)  # one size for every line: a smaller cap_fs keeps 3-word lines from shrinking
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
