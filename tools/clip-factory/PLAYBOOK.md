@@ -123,6 +123,19 @@ to learn:
   `extra` and drop the original with `fix`), then check the printed caption list. `~` glues a word to the next one,
   `|` forces a break after it. Keep the streamer's slang, cut filler, never invent
   words. Cut or censor slurs and heavy profanity.
+- **Captions at cuts**: a caption that runs over a cut looks stale on the new shot.
+  Move the first word after each cut onto the cut with `out_fix`
+  `("WORD", old_output_time, cut_output_time)` (nearest match wins). On fast lines set
+  `cap_maxw=860` so three short words still fit one row at full size.
+- **Long segs and bgcut**: the clean stretches of the Subway reel are at most about
+  4.8 s, so a seg longer than that cannot be served. Split it into two segs at a
+  pause (a zoom cut there looks intentional) and rerun bgcut.
+- **Dead beats**: a pause over ~0.3 s between lines (for example after a question)
+  costs retention. Split the seg around it and land the next line on a punch-in.
+- **Limits of bgblur**: it treats white things as UI, so it eats white headphones
+  and white clothing. Then use the raw source; a dark, static room is fine.
+- **Burned-in source captions** (the streamer's own subtitles): keep the crop's
+  bottom edge above them; it limits how low `Y + H` can go.
 
 ```bash
 python3 -I stack.py $W/spec.py $W/out
