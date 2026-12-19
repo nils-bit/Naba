@@ -76,6 +76,14 @@ context, and is mostly the streamer talking or reacting. Reject clips that are:
   If it states a fact (e.g. "ended his stream"), check it (VOD end time vs. clip
   creation time in info.json, chat, later footage).
 
+Facecam quality sets the ceiling. Prefer a sharp, large facecam (full-frame or a
+webcam box at least ~1000 px wide in the source). On 2026-12-19 a small low-res cam
+(CaseOh, 13 rounds) and a soft webcam box (Pokimane, 6 rounds) both stalled at
+8.8 to 9.2 however well the edit was tuned. If two or three rounds stay below 9.4
+and the reviewer blames the source, switch clips early instead of polishing.
+Also prefer clips whose joke lands in the first second without a hook card to
+explain it, and avoid hooks that touch skin colour, body or ethnicity even as a joke.
+
 ## 3. Write the spec and render
 
 Write `$W/spec.py` (see "Spec example" at the end). Rules that took many QA rounds
@@ -208,6 +216,12 @@ CLIPS = {
  ),
 }
 ```
+
+Optional keys: `cap_fs` (caption font size), `cap_maxw` (max line width in px),
+`min_hl` (shortest word highlight, default 0.12 s; lower it for fast talkers),
+`pill_y` (credit pill y, to move it off the seam), `lead=[(word, out_t, show_t)]`
+(show a caption group white a moment before its first word lights, e.g. at a cut),
+and `~` after a word in `fix` to glue it to the next one (allows a 4-word group).
 
 ## Refreshing the Subway Surfers reel (only when it is worn out)
 
