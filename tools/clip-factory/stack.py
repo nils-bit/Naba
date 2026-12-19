@@ -11,6 +11,8 @@ Spec keys on top of engine.py's (src, transcript, frame_w/h, chat_box, W, Y, seg
 fix, extra, out_fix, tail, upscale):
   hook="He ate ALL of this before bed 😭"     sentence case, emoji OK
   streamer="ohnePixel"                        credit pill text
+  lead=[("NO,", 3.56, 3.39)]                   optional: show that caption from 3.39 (a cut), all white,
+                                              and light its first word at 3.56 when it is spoken
   pill_y=924                                  optional: pill top in output px (default: on the seam;
                                               move it below when the mouth sits low in the panel)
   bg="/path/reel.mp4", bg_start=12.0          background reel (any size; cropped to 1080x1020)
@@ -180,9 +182,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev = []
     chs = chunk3(E.align(c, E.build_words(c)))
     cy = c.get("cap_y", 1130)
+    # lead: (word, its output time, show time) shows a caption from show time (e.g. on a cut)
+    # with every word white, and lights the first word only when it is spoken
+    def show_t(ch):
+        for txt, t, sh in c.get("lead", []):
+            if ch[0][2].replace("~", "").replace("|", "") == txt and abs(ch[0][0] - t) < 0.2:
+                return min(sh, ch[0][0])
+        return ch[0][0]
     for ci, ch in enumerate(chs):
         cs = ch[0][0]
-        nxt = chs[ci + 1][0][0] if ci + 1 < len(chs) else dur
+        sh = show_t(ch)
+        nxt = show_t(chs[ci + 1]) if ci + 1 < len(chs) else dur
         ce = min(max(ch[-1][1] + 0.25, cs + 0.45), nxt, dur)
         if nxt - ce < 0.25:  # bridge short blank gaps so captions never flicker off and on
             ce = min(nxt, dur)  # end == next start: a 10 ms gap showed one blank frame at 30 fps
@@ -197,13 +207,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             hs[j] = min(max(hs[j], hs[j - 1] + mh), ce - mh * (len(ch) - j))
         hl = c.get("hl_color", GREEN)
         glow = "\\h".join(x[2] for x in ch)
-        ev.append(f"Dialogue: 2,{E.ass_time(cs)},{E.ass_time(ce)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}\\1a&HFF&\\3c&H000000&\\3a&H40&\\bord18\\blur12\\shad0}}" + glow)
+        ev.append(f"Dialogue: 2,{E.ass_time(sh)},{E.ass_time(ce)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}\\1a&HFF&\\3c&H000000&\\3a&H40&\\bord18\\blur12\\shad0}}" + glow)
+        if cs - sh >= 0.04:
+            ev.append(f"Dialogue: 3,{E.ass_time(sh)},{E.ass_time(cs)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}"
+                      "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)}" + "\\h".join(x[2] for x in ch))
         for j, w in enumerate(ch):
             st, en = hs[j], hs[j + 1]
             if en - st < 0.04:
                 continue
             parts = [f"{{\\1c{hl}}}{x[2]}{{\\1c{WHITE}}}" if k == j else x[2] for k, x in enumerate(ch)]
-            pop = "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)" if j == 0 else ""
+            pop = "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)" if j == 0 and cs - sh < 0.04 else ""
             ev.append(f"Dialogue: 3,{E.ass_time(st)},{E.ass_time(en)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}{pop}}}" + "\\h".join(parts))
     open(f"{out}/{name}.ass", "w").write(hdr + "\n".join(ev) + "\n")
 
