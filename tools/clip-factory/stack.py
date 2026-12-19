@@ -245,7 +245,10 @@ def render(name, c, out):
                      f"setpts=N/30/TB{zoom}[vs{i}]")
         else:
             f.append(f"[v{i}]trim={s}:{e},setpts=PTS-STARTPTS{zoom}[vs{i}]")
-        f.append(f"[a{i}]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e - s - 0.03:.3f}:d=0.03[as{i}]")
+        # no fades where a seg follows on directly in the source (a punch-in cut): they dip mid-word
+        fin = "" if i > 0 and abs(segs[i - 1][1] - s) < 1e-3 else ",afade=t=in:d=0.02"
+        fout = "" if i + 1 < n and abs(segs[i + 1][0] - e) < 1e-3 else f",afade=t=out:st={e - s - 0.03:.3f}:d=0.03"
+        f.append(f"[a{i}]atrim={s}:{e},asetpts=PTS-STARTPTS{fin}{fout}[as{i}]")
     f.append("".join(f"[vs{i}][as{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv0][ca0]")
     if c.get("tail"):
         f.append(f"[cv0]tpad=stop_mode=clone:stop_duration={c['tail']}[cv]")
