@@ -181,9 +181,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for ci, ch in enumerate(chs):
         cs = ch[0][0]
         nxt = chs[ci + 1][0][0] if ci + 1 < len(chs) else dur
-        ce = min(max(ch[-1][1] + 0.25, cs + 0.45), nxt - 0.01, dur)
+        ce = min(max(ch[-1][1] + 0.25, cs + 0.45), nxt, dur)
         if nxt - ce < 0.25:  # bridge short blank gaps so captions never flicker off and on
-            ce = min(nxt - 0.01, dur)
+            ce = min(nxt, dur)  # end == next start: a 10 ms gap showed one blank frame at 30 fps
         line = " ".join(x[2] for x in ch)
         fs = CAP_FS
         while E.text_w(line, fs) > CAP_MAXW and fs > 60:
