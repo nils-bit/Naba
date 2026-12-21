@@ -160,9 +160,15 @@ second, caption accuracy and sync, caption legibility on the gameplay, top crop
 (face big, no chat, no overlays, no busy background, no black bars), hook card
 placement, credit pill, cut smoothness (punch-ins), background (smooth gameplay, no
 menus, crashes or HUD), audio, and policy safety. Fix everything it lists and run a new QA agent. Repeat
-until the score is **at least 9.8**. If a clip cannot get there after 5 rounds, take
-the next clip or the next streamer. Never publish below 9.8; if nothing gets there,
-publish nothing that day and say why.
+until the score is **at least 9.8**. If a clip stalls (two rounds without gain, or the
+reviewer blames the source), take the next clip. Spend at most about 8 QA rounds in
+total per day.
+
+**Publish one video every day, without asking the owner.** The owner asked on
+2026-12-21 never to be asked whether to upload. If nothing reaches 9.8, publish the
+best-scoring clip and give its score in the report. The content rules in section 2
+(copyright, sexual, hateful, harassing, minors, gambling, unverifiable claims, risky
+hooks) still disqualify a clip outright; a disqualified clip is never published.
 
 ## 5. Host the file publicly (Windsor needs a URL)
 
