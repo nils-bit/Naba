@@ -15,6 +15,8 @@ fix, extra, out_fix, tail, upscale):
                                               and light its first word at 3.56 when it is spoken
   min_hl=0.08                                 optional: shortest word highlight (default 0.12 s); lower it for fast talkers
   cap_fs=76, cap_maxw=900                     optional: caption font size and max line width
+  other=[(t0, t1)]                            optional: output time ranges spoken by someone off camera
+                                              (italic captions with a gold highlight)
   pill_y=924                                  optional: pill top in output px (default: on the seam;
                                               move it below when the mouth sits low in the panel)
   bg="/path/reel.mp4", bg_start=12.0          background reel (any size; cropped to 1080x1020)
@@ -211,10 +213,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for j in range(1, len(ch)):
             hs[j] = min(max(hs[j], hs[j - 1] + mh), ce - mh * (len(ch) - j))
         hl = c.get("hl_color", GREEN)
+        # other=[(t0, t1)] output times spoken by someone else (off camera): italic, gold highlight
+        it = ""
+        if any(t0 - 0.05 <= cs < t1 for t0, t1 in c.get("other", [])):
+            hl, it = "&H0000D7FF&", "\\i1"
         glow = "\\h".join(x[2] for x in ch)
-        ev.append(f"Dialogue: 2,{E.ass_time(sh)},{E.ass_time(ce)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}\\1a&HFF&\\3c&H000000&\\3a&H40&\\bord18\\blur12\\shad0}}" + glow)
+        ev.append(f"Dialogue: 2,{E.ass_time(sh)},{E.ass_time(ce)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}{it}\\1a&HFF&\\3c&H000000&\\3a&H40&\\bord18\\blur12\\shad0}}" + glow)
         if cs - sh > 0.005:  # any lead, even 0.04 s: a skipped fill line left one frame of bare glow
-            ev.append(f"Dialogue: 3,{E.ass_time(sh)},{E.ass_time(cs)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}"
+            ev.append(f"Dialogue: 3,{E.ass_time(sh)},{E.ass_time(cs)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}{it}"
                       "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)}" + "\\h".join(x[2] for x in ch))
         for j, w in enumerate(ch):
             st, en = hs[j], hs[j + 1]
@@ -222,7 +228,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 continue
             parts = [f"{{\\1c{hl}}}{x[2]}{{\\1c{WHITE}}}" if k == j else x[2] for k, x in enumerate(ch)]
             pop = "\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)" if j == 0 and cs - sh <= 0.005 else ""
-            ev.append(f"Dialogue: 3,{E.ass_time(st)},{E.ass_time(en)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}{pop}}}" + "\\h".join(parts))
+            ev.append(f"Dialogue: 3,{E.ass_time(st)},{E.ass_time(en)},Cap,,0,0,0,,{{\\pos(540,{cy})\\fs{fs}{it}{pop}}}" + "\\h".join(parts))
     open(f"{out}/{name}.ass", "w").write(hdr + "\n".join(ev) + "\n")
 
 
