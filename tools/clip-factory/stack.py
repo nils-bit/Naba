@@ -22,6 +22,8 @@ fix, extra, out_fix, tail, upscale):
             punch_segs=[...] (seg indices to zoom instead of every other one, e.g. to keep
             a very short seg from flashing the zoom in and out),
             punch_c=(x, y) source point the zoom keeps fixed (default crop centre),
+            punch_z={seg: zoom}, punch_cs={seg: (x, y)} per-seg zoom and fixed point (e.g. to
+            tighten one wide seg where the streamer leans back),
             cap_y (default 1130), hook_y (default 150), cap_maxw (caption line width, default 940)
 """
 import os, re, subprocess, sys, runpy
@@ -252,10 +254,12 @@ def render(name, c, out):
     for i, (s, e) in enumerate(segs):
         zoom = ""
         zoomed = (i in c["punch_segs"]) if "punch_segs" in c else (i % 2 == 1)
-        if zoomed and z > 1.0:
-            cx = px if px is not None else (fw / 2)
-            cyy = py if py is not None else (Y + H / 2)
-            zoom = (f",crop={fw / z:.0f}:{fh / z:.0f}:{cx * (1 - 1 / z):.0f}:{cyy * (1 - 1 / z):.0f}"
+        zi = c.get("punch_z", {}).get(i, z if zoomed else 1.0)
+        if zi > 1.0:
+            qx, qy = c.get("punch_cs", {}).get(i, (px, py))
+            cx = qx if qx is not None else (fw / 2)
+            cyy = qy if qy is not None else (Y + H / 2)
+            zoom = (f",crop={fw / zi:.0f}:{fh / zi:.0f}:{cx * (1 - 1 / zi):.0f}:{cyy * (1 - 1 / zi):.0f}"
                     f",scale={fw}:{fh}:flags=lanczos,setsar=1")
         if step:
             a, b = round(s * 30) * step, round(e * 30) * step
