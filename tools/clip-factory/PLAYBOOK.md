@@ -229,6 +229,17 @@ Optional keys: `cap_fs` (caption font size), `cap_maxw` (max line width in px),
 (show a caption group white a moment before its first word lights, e.g. at a cut),
 and `~` after a word in `fix` to glue it to the next one (allows a 4-word group).
 
+Per-seg framing (added December 2026): `punch_z={seg: zoom}` and `punch_cs={seg: (x, y)}`
+set each seg's zoom and fixed point. A fixed point ABOVE the face (e.g. y 0 to 600)
+pushes the face down, which keeps the eyes clear of the hook card when the streamer
+sits up; a fixed point below the face pushes it up. Check the chat box after every
+change: the visible source top is `y + (Y - y) / zoom`. To change zoom mid-sentence
+without an audio seam, split a seg into two that touch (end of one == start of the
+next): stack.py joins those without a fade. `other=[(t0, t1)]` styles output ranges
+spoken by someone off camera (italic, gold highlight). Use `hook_y` about 100, not 16,
+so the card clears the Shorts top controls. Every seg change shifts the output times,
+so recompute `out_fix`, `lead` and `other` after each re-cut, never by hand.
+
 ## Refreshing the Subway Surfers reel (only when it is worn out)
 
 The reel is recorded from the web version (owner's decision, December 2026) with
