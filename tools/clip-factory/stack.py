@@ -154,7 +154,8 @@ def chunk3(words, gap=0.55, min_dur=0.30):
     while i < len(out) - 1:
         span = out[i + 1][0][0] - out[i][0][0]
         cand = out[i] + out[i + 1]
-        if span < min_dur and len(cand) <= 4 and E.text_w(" ".join(x[2] for x in cand), 76) <= CAP_MAXW:
+        if (span < min_dur and len(cand) <= 4 and E.text_w(" ".join(x[2] for x in cand), 76) <= CAP_MAXW
+                and out[i][-1][2].rstrip("~|")[-1:] not in ".?!"):  # never join two sentences
             out[i:i + 2] = [cand]; continue
         i += 1
     # a very short last caption (clip ends right after it) joins the one before
