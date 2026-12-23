@@ -1,5 +1,6 @@
 """Cut a per-clip background from the Subway Surfers reel so that it only jumps where
-the top panel cuts. usage: python3 -I bgcut.py reel.mp4 spec.py clip_name out.mp4 [start_s]
+the top panel cuts. usage: python3 -I bgcut.py reel.mp4 spec.py clip_name out.mp4 [start_s] [avoid]
+avoid: reel stretches QA flagged, e.g. "24.8:25.7,60:61" (runner off-frame, odd camera)
 Reads the reel's cut list from reel.json next to reel.mp4 (written by reel.py), else from
 bg_subway.json next to this script. Prints the chunks it used."""
 import sys, os, json, runpy, subprocess
@@ -22,6 +23,8 @@ guard = np.convolve(guard.astype(float), np.ones(9), 'same') > 0
 # orange blasts (hoverboard crash / power-up burst) and the second after them, when the runner can vanish
 burst = ((r > 200) & (g < 170) & (b < 90)).mean((1, 2)) > 0.06
 for i in np.where(burst)[0]: guard[max(0, i - 9):i + 45] = True
+for rng in (sys.argv[6].split(',') if len(sys.argv) > 6 and sys.argv[6] else []):
+    a, b = map(float, rng.split(':')); guard[int(a * 30):int(b * 30) + 1] = True
 cs, ce = [], []
 for a, e in zip(starts, ends):
     t = a
