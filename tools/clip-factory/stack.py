@@ -158,7 +158,8 @@ def chunk3(words, gap=0.55, min_dur=0.30):
             out[i:i + 2] = [cand]; continue
         i += 1
     # a very short last caption (clip ends right after it) joins the one before
-    if len(out) > 1 and words and words[-1][1] - out[-1][0][0] < min_dur + 0.1:
+    # (never across a sentence end: a closing one-word tag like "LITERALLY." stays on its own)
+    if len(out) > 1 and words and words[-1][1] - out[-1][0][0] < min_dur + 0.1 and out[-2][-1][2].rstrip("~|")[-1:] not in ".?!":
         cand = out[-2] + out[-1]
         if len(cand) <= 4 and E.text_w(" ".join(x[2] for x in cand), 76) <= CAP_MAXW:
             out[-2:] = [cand]
