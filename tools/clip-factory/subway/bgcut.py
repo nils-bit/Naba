@@ -43,17 +43,19 @@ def seg_of(t):
     for k, (a, b) in enumerate(zip(starts, ends)):
         if a <= t < b: return k
     return None
-t, chunks = start, []
+t, chunks, used = start, [], set()
 k = seg_of(t)
 if k is None:  # start inside a dropped stretch: move to the next clean segment
     k = next((j for j in range(len(starts)) if starts[j] >= t), 0); t = starts[k]
 for d in durs:
     if t + d > ends[k] - 0.05:  # does not fit: jump to the next reel segment that can hold it
-        k2 = next((j for j in range(k + 1, len(ends)) if ends[j] - starts[j] >= d + 0.1), None)
-        if k2 is None:
-            k2 = next(j for j in range(len(ends)) if ends[j] - starts[j] >= d + 0.1)
+        # prefer a reel segment this clip has not used yet, so no stretch plays twice
+        fits = lambda j: ends[j] - starts[j] >= d + 0.1
+        order = list(range(k + 1, len(ends))) + list(range(k + 1))
+        k2 = next((j for j in order if fits(j) and j not in used), None)
+        if k2 is None: k2 = next(j for j in order if fits(j))
         k, t = k2, starts[k2] + 0.05
-    chunks.append((round(t, 3), round(t + d, 3))); t += d
+    used.add(k); chunks.append((round(t, 3), round(t + d, 3))); t += d
 # a chunk that follows on directly from the previous one plays as one trim, so it never skips a frame
 merged = []
 for a, b in chunks:
