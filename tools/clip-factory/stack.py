@@ -154,7 +154,7 @@ def chunk3(words, gap=0.55, min_dur=0.30):
     while i < len(out) - 1:
         span = out[i + 1][0][0] - out[i][0][0]
         cand = out[i] + out[i + 1]
-        if (span < min_dur and len(cand) <= 4 and E.text_w(" ".join(x[2] for x in cand), 76) <= CAP_MAXW
+        if (span < min_dur and len(cand) <= 4 and E.text_w(" ".join(x[2] for x in cand), CAP_FS) <= CAP_MAXW
                 and out[i][-1][2].rstrip("~|")[-1:] not in ".?!"):  # never join two sentences
             out[i:i + 2] = [cand]; continue
         i += 1
@@ -162,7 +162,7 @@ def chunk3(words, gap=0.55, min_dur=0.30):
     # (never across a sentence end: a closing one-word tag like "LITERALLY." stays on its own)
     if len(out) > 1 and words and words[-1][1] - out[-1][0][0] < min_dur + 0.1 and out[-2][-1][2].rstrip("~|")[-1:] not in ".?!":
         cand = out[-2] + out[-1]
-        if len(cand) <= 4 and E.text_w(" ".join(x[2] for x in cand), 76) <= CAP_MAXW:
+        if len(cand) <= 4 and E.text_w(" ".join(x[2] for x in cand), CAP_FS) <= CAP_MAXW:
             out[-2:] = [cand]
     for ch in out:
         for w in ch:
