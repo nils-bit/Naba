@@ -252,3 +252,16 @@ BACKGROUNDS.md.
 
 **Lessons from day 7 (ExtraEmily, phone call).** `other` ranges are OUTPUT time: generate them from source ranges through the seg map (a small mkspec.py that writes spec.py and the cut list), never by hand. To tell a phone-speaker voice from the streamer's mic, compare bands: the phone voice has almost no energy under 300 Hz and a high share above 4.5 kHz. Never split a seg inside a drawn-out word ("Gooood", "Woooow"): QA heard the chop at once and the score fell from 8.9 to 8.6; check pitch and the RMS envelope before cutting a pause, and if the pause holds a stretched vowel keep it and let the caption row hold until the next one (lengthen the `extra` end). Keep the facts that make the hook true inside the clip: the hook said "Tesla", so the "I'm trading in my Tesla" line went back in, and "14k" got its "after trading it's like 15,900" context so viewers would not read it as the car's price. Use one `cap_fs` for the whole clip and measure merges at that size, so no row shrinks. Leads at cuts: floor the cut time to 0.01 s, or libass shows the old row on the new shot's first frame. A `fix` key shared by two words (same rounded start) needs the `(start, "word")` form.
 Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s before the voiced "la"); trial-cut the source and run whisper on each end point before trusting a seg edge on a key word. `bgcut.py` now prefers reel segments the clip has not used yet, but a seg longer than any other clean stretch still forces a reuse: split such a seg where it pauses and give the second half a clear punch-in (1.12 to 1.25). `hold=[(word, out_t, until)]` keeps a row on screen over a drawn-out sound. A hook card that wraps to two lines covers the eyes; keep it to one line.
+
+## Lessons from day 8 (JasonTheWeen, wide room camera)
+
+- Wide static room cams: the streamer stands up into the hook card's place. Use `hook_until` and end the fade at least one frame before the cut.
+- A chat the crop cannot avoid: `blur_boxes=[(x, y, w, h, feather)]`. Keep the box tight to the real chat extent (feather about 24 px). A wide, soft feather smears a face that comes close to it, and a crop edge inside an unfeathered box shows a hard grey strip.
+- Removed swear words: whisper-test the join. A cut 0.1 s early still leaves "-king" audible ("whole hulking environment"). Cut in the RMS dip between words, not on the transcript's word edge.
+- Medium alignment often puts the first word of a seg just before the cut. Move it with `out_fix` (m(source) maps source to output time in mkspec) so no row starts on the old shot.
+- mkleads: pick the earliest row start after each cut (allow 0.08 s before it), not the first in file order.
+- A seated face that sits low in a bottom-anchored zoom rises with more zoom (z 1.55 to 1.65), at the cost of softness.
+- A filler word that repeats a fact ("earthquake. Again.") can read as a second event. Cut it.
+- Check the very end for a trailing syllable of a cut word ("die-uh"), and keep `tail=0` unless the last row is held through it.
+- Limiter: `alimiter=limit=0.7:attack=1:release=50` keeps true peak at about -2 dBTP. 0.78 without fast attack let AAC overshoot to +0.1.
+- Full-file whisper can hallucinate around runs of "whoa" or hisses. Confirm odd words on short snippets.
