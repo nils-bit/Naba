@@ -333,7 +333,7 @@ def render(name, c, out):
         print(name, r.stderr[-2000:]); return
     I = E.lufs(mov)
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mov, "-c:v", "copy",
-                        "-af", f"volume={-14.0 - I:.2f}dB,alimiter=limit=0.78:level=false",
+                        "-af", f"volume={-14.0 - I:.2f}dB,alimiter=limit=0.7:attack=1:release=50:level=false",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{out}/{name}.mp4"],
                        capture_output=True, text=True)
     os.remove(mov)
