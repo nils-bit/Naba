@@ -27,6 +27,7 @@ fix, extra, out_fix, tail, upscale):
             punch_z={seg: zoom}, punch_cs={seg: (x, y)} per-seg zoom and fixed point (e.g. to
             tighten one wide seg where the streamer leans back),
             cap_y (default 1130), hook_y (default 150), cap_maxw (caption line width, default 940)
+  blur_boxes=[(0, 0, 780, 330)]               optional: blur source boxes (frame px) that no crop can avoid
   hook_until=8.2                              optional: fade the hook card out at this output time
                                               (when the streamer stands up into the card's place)
 """
@@ -263,7 +264,14 @@ def render(name, c, out):
     px, py = c.get("punch_c", (None, None))
     pre = f"scale={fw}:{fh}:flags=lanczos," if c.get("upscale") else ""
     n = len(segs)
-    f = [f"[0:v]{pre}setsar=1,split={n}" + "".join(f"[v{i}]" for i in range(n)),
+    # blur_boxes: [(x, y, w, h)] in frame_w x frame_h space, blurred before any crop or zoom
+    # (a stream chat that the crop cannot avoid while the streamer stands next to it)
+    bb = c.get("blur_boxes", [])
+    blur = ""
+    for j, (bx, by, bw, bh) in enumerate(bb):
+        blur += (f",split=2[bm{j}][bs{j}];[bs{j}]crop={bw}:{bh}:{bx}:{by},boxblur=24:2[bx{j}];"
+                 f"[bm{j}][bx{j}]overlay={bx}:{by}")
+    f = [f"[0:v]{pre}setsar=1{blur},split={n}" + "".join(f"[v{i}]" for i in range(n)),
          f"[0:a]asplit={n}" + "".join(f"[a{i}]" for i in range(n))]
     for i, (s, e) in enumerate(segs):
         zoom = ""
