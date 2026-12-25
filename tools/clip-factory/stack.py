@@ -27,6 +27,8 @@ fix, extra, out_fix, tail, upscale):
             punch_z={seg: zoom}, punch_cs={seg: (x, y)} per-seg zoom and fixed point (e.g. to
             tighten one wide seg where the streamer leans back),
             cap_y (default 1130), hook_y (default 150), cap_maxw (caption line width, default 940)
+  hook_until=8.2                              optional: fade the hook card out at this output time
+                                              (when the streamer stands up into the card's place)
 """
 import os, re, subprocess, sys, runpy
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -294,7 +296,12 @@ def render(name, c, out):
     f.append(f"color=c=black:s=1080x1920:r=30:d={total_dur:.3f}[base]")
     f.append("[base][top]overlay=0:0:shortest=1[t1]")
     f.append(f"[t1][bot]overlay=0:{BG_Y}:shortest=1[t2]")
-    f.append(f"[t2][2:v]overlay={(1080 - hw) // 2}:{c.get('hook_y', 150) - 20}[t3]")
+    hu = c.get("hook_until")  # optional: hide the hook card after this output time (s), with a short fade
+    if hu:
+        f.append(f"[2:v]format=rgba,fade=t=out:st={hu - 0.2:.3f}:d=0.2:alpha=1[hk]")
+        f.append(f"[t2][hk]overlay={(1080 - hw) // 2}:{c.get('hook_y', 150) - 20}:eof_action=pass[t3]")
+    else:
+        f.append(f"[t2][2:v]overlay={(1080 - hw) // 2}:{c.get('hook_y', 150) - 20}[t3]")
     f.append(f"[t3][3:v]overlay={(1080 - pw) // 2}:{c.get('pill_y', TOP_H - ph // 2)}[t4]")
     f.append(f"[t4]subtitles={out}/{name}.ass:fontsdir=/usr/share/fonts[outv]")
     f.append("[ca]highpass=f=70,acompressor=threshold=-24dB:ratio=2.5:attack=15:release=250:makeup=3,aresample=48000[outa]")
