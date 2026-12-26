@@ -265,3 +265,13 @@ Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s b
 - Check the very end for a trailing syllable of a cut word ("die-uh"), and keep `tail=0` unless the last row is held through it.
 - Limiter: `alimiter=limit=0.7:attack=1:release=50` keeps true peak at about -2 dBTP. 0.78 without fast attack let AAC overshoot to +0.1.
 - Full-file whisper can hallucinate around runs of "whoa" or hisses. Confirm odd words on short snippets.
+
+## Lessons from day 9 (StableRonaldo, webcam with burned-in stream captions)
+
+- Streams with their own burned-in captions: set Y so the crop bottom stays above them (check one full frame with a drawn box).
+- A clip that starts mid-word: start seg 0 a few frames in and re-add the first full word via `extra` (its transcript start is before the seg and gets dropped).
+- Medium alignment snaps repeated words ("I will, I will") and short words at cuts to the wrong copy. Lock them with `out_fix` written as `m(source_time)` in mkspec, never as hard output times: every seg change shifts output times.
+- A word that should open the next row after a cut needs a `|` on the word before it, or the row keeps it and it never lights.
+- mkleads: show the row 0.01 s before the cut so the old row never lingers on the cut frame.
+- Desk mic rumble: check the share of energy below 100 Hz per seg. Default low cut is now 4th-order 90 Hz; raise it per clip with `highpass=130`.
+- bgcut can still reuse a reel stretch inside one video when a seg is long. Check its printed chunks for repeats and try other start values (0, 40, 130).
