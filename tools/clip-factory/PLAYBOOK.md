@@ -84,6 +84,25 @@ and the reviewer blames the source, switch clips early instead of polishing.
 Also prefer clips whose joke lands in the first second without a hook card to
 explain it, and avoid hooks that touch skin colour, body or ethnicity even as a joke.
 
+### Funny first (owner's request, 2026-12-27)
+
+The owner asked for clips that are actually **funny**, not just pleasant. Day 10
+(shroud explaining a one hour stream, "I have a date") was charming but not funny.
+Before rendering anything:
+- Shortlist at least 8 clips across 3 or more streamers from the pool (widen to
+  `14d` if this week is thin). Favour clips whose title or chat reacts with
+  laughter (LMAO, 😭, 💀, "bro", "NAHH"), and clips where the streamer or someone
+  near them visibly or audibly loses it.
+- Look for a real comedic beat: a fail or mishap on camera, a savage one-liner, an
+  absurd situation, a jumpscare or overreaction, a contradiction caught live, or a
+  roast. A calm explanation or a sweet moment is not enough.
+- Send the top 3 candidates (transcript, 4 frames each, clip title and views) to a
+  fresh agent that scores each 0 to 10 on "would a stranger scrolling Shorts laugh
+  out loud". Render the highest one, and only if it scores **8 or more**; if none
+  does, widen the shortlist (other streamers, 14 days) once and score again, then
+  take the best available.
+- The QA loop in section 4 adds an eleventh score, **funny**, and the report names it.
+
 ## 3. Write the spec and render
 
 Write `$W/spec.py` (see "Spec example" at the end). Rules that took many QA rounds
@@ -159,7 +178,7 @@ file, the transcript and the spec. It scores 0 to 10 on: hook strength in the fi
 second, caption accuracy and sync, caption legibility on the gameplay, top crop
 (face big, no chat, no overlays, no busy background, no black bars), hook card
 placement, credit pill, cut smoothness (punch-ins), background (smooth gameplay, no
-menus, crashes or HUD), audio, and policy safety. Fix everything it lists and run a new QA agent. Repeat
+menus, crashes or HUD), audio, policy safety, and funny (does the edit land the laugh, does the ending punch). Fix everything it lists and run a new QA agent. Repeat
 until the score is **at least 9.8**. If a clip stalls (two rounds without gain, or the
 reviewer blames the source), take the next clip. Spend at most about 8 QA rounds in
 total per day.
