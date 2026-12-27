@@ -320,7 +320,7 @@ def render(name, c, out):
     f.append(f"[t3][3:v]overlay={(1080 - pw) // 2}:{c.get('pill_y', TOP_H - ph // 2)}[t4]")
     f.append(f"[t4]subtitles={out}/{name}.ass:fontsdir=/usr/share/fonts[outv]")
     hp = c.get("highpass", 90)  # 4th-order low cut; raise it (e.g. 130) for a mic with desk rumble
-    f.append(f"[ca]highpass=f={hp}:poles=2,highpass=f={hp}:poles=2,acompressor=threshold=-24dB:ratio=2.5:attack=15:release=250:makeup=3,aresample=48000[outa]")
+    f.append(f"[ca]highpass=f={hp}:poles=2,highpass=f={hp}:poles=2,acompressor={c.get("comp", "threshold=-24dB:ratio=2.5:attack=15:release=250:makeup=3")},aresample=48000[outa]")
     open(f"{out}/{name}.filter.txt", "w").write(";\n".join(f))
     mov = f"{out}/{name}.tmp.mov"
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", c["src"],
@@ -334,7 +334,7 @@ def render(name, c, out):
         print(name, r.stderr[-2000:]); return
     I = E.lufs(mov)
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mov, "-c:v", "copy",
-                        "-af", f"volume={-14.0 - I:.2f}dB,alimiter=limit=0.7:attack=1:release=50:level=false",
+                        "-af", f"volume={-14.0 - I:.2f}dB,alimiter=limit={c.get("limit", 0.7)}:attack=1:release=50:level=false",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{out}/{name}.mp4"],
                        capture_output=True, text=True)
     os.remove(mov)

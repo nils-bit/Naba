@@ -275,3 +275,15 @@ Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s b
 - mkleads: show the row 0.01 s before the cut so the old row never lingers on the cut frame.
 - Desk mic rumble: check the share of energy below 100 Hz per seg. Default low cut is now 4th-order 90 Hz; raise it per clip with `highpass=130`.
 - bgcut can still reuse a reel stretch inside one video when a seg is long. Check its printed chunks for repeats and try other start values (0, 40, 130).
+
+## Lessons from day 10 (shroud, native 1440p cam inside a stream frame)
+
+- A 2560x1440 source needs no upscale; keep the crop inside the cam frame's border (check one full frame).
+- Peaky mics (sharp transients, noise gate) end below -14 LUFS because the final limiter eats the gain. Use `comp="threshold=-30dB:ratio=6:attack=6:release=150:makeup=4"` and `limit=0.84` (true peak stays near -1.3 dBTP). An attack of 2 ms made "s" sounds harsh.
+- A row starts when its first word lights, so a row that shows before a cut means that word is aligned too early: fix the word with `out_fix`, not with `lead` or `hold`.
+- A word whose small-transcript start falls just before a seg start is dropped: re-add it with `extra`. When a later seg change brings the transcript's own word back inside, remove the `extra` or the word shows twice.
+- Snippet whisper and RMS beat the whole-file alignment for first words after a cut (the "I have to go" row was 0.4 s late).
+- Cut a repeated line even when it is the setup: the payoff should land by about 6 s.
+- Zoom: alternate two levels (1.0 and 1.12) and save one bigger punch (1.3) for the payoff; four levels in a row reads frantic.
+- Keep the title from quoting the payoff when the hook card builds a curiosity gap.
+- bgcut fails with StopIteration when a seg is longer than every clean reel stretch: split it at a silent dip into two touching segs.
