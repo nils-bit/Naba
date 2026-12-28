@@ -306,3 +306,17 @@ Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s b
 - Zoom: alternate two levels (1.0 and 1.12) and save one bigger punch (1.3) for the payoff; four levels in a row reads frantic.
 - Keep the title from quoting the payoff when the hook card builds a curiosity gap.
 - bgcut fails with StopIteration when a seg is longer than every clean reel stretch: split it at a silent dip into two touching segs.
+
+**Lessons from day 11 (PlaqueBoyMax, friend's apartment on Discord).**
+- **Funny gate in practice.** 28 clips from 10 streamers, then a 14-day widening with 14 more, and nothing reached 8. The best was a 6, so per the rule we took it. Funny in QA rose 7.0, 7.8, 8.3 as the edit tightened. What paid off:
+  - Open cold on the funniest question.
+  - Cut the reassurance line down to its punch.
+  - End on a tight close-up of the streamer doubled over laughing.
+  - Clips titled "LMAO" or "😭" are often inside jokes. Weigh whether a stranger can see the cause on screen; laughing at something off camera scored 3.
+- **Discord and phone-feed layouts.**
+  - Use W=1728, Y=0 (full 1440 height) for the whole clip and frame each seg with `punch_z` and `punch_cs`. With a fixed point (cx, cy) and zoom z, the visible source rows run from cy*(1-1/z) to cy+(1440-cy)/z.
+  - A 600 px wide portrait phone feed needs z of about 2.8 to fill the panel width. Use z 1.3 on a cam grid so the Discord control bar and the black bands drop out. Use z 3.0 to close up on one cam tile. Nudge cy by about 12 px if the green speaking border shows.
+  - To jump the crop at a cut, give `keys` two points 0.0001 s apart, for example (31.4333, 1276), (31.4334, 1660).
+- **Slurs.** Cut segs around them; never bleep. Check every seg edge with snippet whisper: a word that ends at 6.36 needs the seg to start at 6.40 or later. Caption "fuck" as F*** through `fix`, and expect QA to flag the audible word as an ad-suitability risk.
+- **Mumbled payoff lines.** When models disagree ("sold" or "told"), caption the reading that fits the context. Leave laughter-only stretches uncaptioned, and drop any `extra` word that nobody can hear.
+- **mkspec gotcha.** Any expression that uses `m()` inside the spec f-string must sit in single braces, for example `hook_until={round(m(30.4), 2) - 0.05}`. Otherwise stack.py fails with NameError.
