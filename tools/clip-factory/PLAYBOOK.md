@@ -320,3 +320,14 @@ Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s b
 - **Slurs.** Cut segs around them; never bleep. Check every seg edge with snippet whisper: a word that ends at 6.36 needs the seg to start at 6.40 or later. Caption "fuck" as F*** through `fix`, and expect QA to flag the audible word as an ad-suitability risk.
 - **Mumbled payoff lines.** When models disagree ("sold" or "told"), caption the reading that fits the context. Leave laughter-only stretches uncaptioned, and drop any `extra` word that nobody can hear.
 - **mkspec gotcha.** Any expression that uses `m()` inside the spec f-string must sit in single braces, for example `hook_until={round(m(30.4), 2) - 0.05}`. Otherwise stack.py fails with NameError.
+
+## Lessons from day 12 (YourRAGE, IRL age guess in a store)
+
+- **Funny gate, second pass.** The first 16 clips scored at most 6. Widening to 14 days and a further 30 streamers added nothing better. Take the cleanest setup-and-payoff exchange (question, roast, a second punchline) over a louder clip with a slur in the punchline.
+- **Hooks must match who speaks.** Find out which person is the streamer before writing the hook. "He asked him…" was ambiguous. "Never ask him to guess your age 💀" works whoever is talking.
+- **Moving seg edges silently drops words.** A word whose small-transcript start falls outside the new seg disappears ("SEVEN", "OKAY"). After every seg change, diff the words.py rows against the script. Re-add a dropped word with `extra`, and drop its old entry with `fix`.
+- **out_fix matches the nearest word with the same text.** Two out_fix entries for the same word can cancel each other (two "YOU"s). Keep one entry per word occurrence.
+- **Rows.** Glueing with `~` can push the last word onto a row of its own. A `|` break right after a short word can flash a row for 0.1 s. Check row durations in words.py and keep each row at 0.3 s or more.
+- **Ending.** Do not end on `tail` padding: it drops to digital silence. Extend the last seg through room tone up to the next spoken word, and `hold` the payoff row to the end. A 1.5× zoom plus a keys jump onto the speaker makes a dry last word land harder.
+- **Reviewer disagreement.** Reviewers flipped on IF timing and on seg end points (the clipped "91" against a stray "Oh"). Settle it with RMS and a snippet whisper on the source, then pick the reading that both support.
+- **Result.** QA 8.5, 9.13, 9.40, 9.13. Funny peaked at 8.6 and the reviewers blamed the source ("Close." is dry). Published after the stop rule.
