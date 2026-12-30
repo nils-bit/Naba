@@ -331,3 +331,13 @@ Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s b
 - **Ending.** Do not end on `tail` padding: it drops to digital silence. Extend the last seg through room tone up to the next spoken word, and `hold` the payoff row to the end. A 1.5× zoom plus a keys jump onto the speaker makes a dry last word land harder.
 - **Reviewer disagreement.** Reviewers flipped on IF timing and on seg end points (the clipped "91" against a stray "Oh"). Settle it with RMS and a snippet whisper on the source, then pick the reading that both support.
 - **Result.** QA 8.5, 9.13, 9.40, 9.13. Funny peaked at 8.6 and the reviewers blamed the source ("Close." is dry). Published after the stop rule.
+
+## Lessons from day 13 (Lacy, calm then a scream)
+
+- **Funny gate.** Two batches, 22 clips from about 70 streamers. The winner was a pure contrast beat: calm talk, then a sudden scream. These work even without context, so the hook should name the contrast ("0 to 100 in one second 💀") rather than guess at a cause that chat only hints at.
+- **Short sources.** When the laugh is a single beat, a 4.5–6 s Short is fine. Cut the dead air before the payoff, and keep about 0.9 s of stunned face after it for the loop. Never pad with the silence that follows.
+- **Scream dynamics.** The calm part was 16 LU below the scream. `comp='threshold=-36dB:ratio=3:attack=5:release=200:makeup=6'` brought it to about 12 LU with no pumping. `limit` is not wired into the filter chain, so leave it out.
+- **Crop around chat.** Measure where the chat really ends in the source frames (it reached x≈530, not 420). Keep 15 px or more of margin.
+- **Trimming the first seg shifts every literal out_fix target.** Write targets as `m(source_t)`, never as output numbers, and re-add any word whose transcript start now falls before the seg with `extra` plus `fix None`.
+- **Glue across a cut is risky.** `~` across a seg boundary pulled "MY-" early and showed the scream row before the scream. Prefer two short rows to a spoiled payoff.
+- **Result.** QA 8.57, 9.59, 9.38 (funny 8.3, 9.2, 8.5). Stop rule applied; published after three clear fixes.
