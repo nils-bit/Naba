@@ -341,3 +341,15 @@ Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s b
 - **Trimming the first seg shifts every literal out_fix target.** Write targets as `m(source_t)`, never as output numbers, and re-add any word whose transcript start now falls before the seg with `extra` plus `fix None`.
 - **Glue across a cut is risky.** `~` across a seg boundary pulled "MY-" early and showed the scream row before the scream. Prefer two short rows to a spoiled payoff.
 - **Result.** QA 8.57, 9.59, 9.38 (funny 8.3, 9.2, 8.5). Stop rule applied; published after three clear fixes.
+
+## Lessons from day 14 (Kai Cenat, the gift that erupts)
+
+- **IRL clips with a visual payoff beat talking heads for "funny".** Praise turns into disaster: Kai called a party cannon "the most creative gift I have ever seen" and it went off in his hands. Hook on the irony ("He called it the most creative gift ever... seconds later 😭") and quote his words exactly, because reviewers flag paraphrases.
+- **bgcut needs every seg shorter than the longest clean stretch of the Subway reel** (about 3–4 s). Split long continuous segs into contiguous pieces (`(19.17, 21.5), (21.5, 23.67)`); the joins are seamless. A StopIteration in bgcut means a seg is too long.
+- **Get to the payoff by about 3.5 s.** Cut everything between the last setup line and the boom, including a reaction that comes before anything visible happens. Each round that shortened the setup raised the score.
+- **Loud payoffs (roar, explosion) need explicit ducking.** A compressor alone leaves 8–10 LU between speech and roar. The `comp` string is a filter chain, so you can append `volume=volume=1-0.70*clip((t-A)/0.01\\,0\\,1)*clip((B-t)/0.15\\,0\\,1):eval=frame` with A and B from `m()` in mkspec. Ramp every gain change (120–150 ms): hard `enable=` steps are audible. Result: LRA about 2.
+- **Source UI (viewer counter) at the top edge:** either crop it out with a small punch-in anchored at the bottom (`punch_z 1.07` around `(cx, 1440)`), or blur it. `blur_boxes` need a height of about 110 px or more, or boxblur fails ("chroma radius").
+- **Punch-in anchor sets where the subject lands.** For the floor ending, anchor at y=200, not on the subject: anchoring on the subject pushed his head and torso out of the panel top. Work out the visible source range `[P-P/z, P+(1250-P)/z]` before rendering.
+- **A caption row that spans a cut shows the next row at the cut.** mkleads pre-shows the next row there. Put `|` breaks on the last word before each cut (`fix` on the small-transcript start) so every row starts after its cut.
+- **A digital-silence dropout inside a seg reads as a stutter.** Find dropouts with RMS (below −50 dB) and trim seg edges around them.
+- **Result.** QA 8.2, 7.6, 8.7, 8.4 (funny 8.3, 7.5, 8.5, 8.0). The reviewer blamed the source (no face, saturated mic, smoke), so the stop rule applied: final clear fixes, then publish.
