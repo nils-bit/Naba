@@ -353,3 +353,15 @@ Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s b
 - **A caption row that spans a cut shows the next row at the cut.** mkleads pre-shows the next row there. Put `|` breaks on the last word before each cut (`fix` on the small-transcript start) so every row starts after its cut.
 - **A digital-silence dropout inside a seg reads as a stutter.** Find dropouts with RMS (below −50 dB) and trim seg edges around them.
 - **Result.** QA 8.2, 7.6, 8.7, 8.4 (funny 8.3, 7.5, 8.5, 8.0). The reviewer blamed the source (no face, saturated mic, smoke), so the stop rule applied: final clear fixes, then publish.
+
+## Lessons from day 15 (Jerma, "talking dog" Glade ad)
+
+- Search wide before you commit. Keyword-filtered scans ("scared", "lmao") turned up mostly rule breakers (n-word, rape joke, in-game nudity). A plain "top 4 clips per streamer over 14 days" list across about 40 streamers found the day's winner.
+- Visual-only IRL slapstick with no speech (Fanum's "Davis runs through the Grinch") capped at 7.6 and then 6.8. The hit is a motion-blurred 0.4 s, nobody reacts out loud, and the replay read as a glitch. Skip clips where the payoff has no voice reaction.
+- Slow-mo replay: stack.py has no speed control. Build a derived source (the original plus `trim,setpts=2*PTS` of the hit) and cut from that. Also set `fps=60` on the slowed part, or it judders at 15 fps.
+- Tiny facecam (about 350 px): build a derived 1080x900 top-panel source with ffmpeg (frame_w=1080, frame_h=900, W=1080, Y=0). Use the content under a blurred strip with a white-bordered webcam inset, then switch to a full-height webcam over a blurred background (`overlay=enable='gte(t,T)'`) when the reaction starts. Keep the inset clear of the thing that carries the joke (here the dog's mouth).
+- Patch source UI in the derived copy with `delogo` (YouTube title, play-icon flash, mouse cursor), with enable windows where needed.
+- Caption rows hold at most 3 tokens. A `~` on the 3rd word allows a 4th ("THAT WAS A~ REAL"). `|` forces a break. Don't split a brand name across rows.
+- Paused-video gaps are true digital silence. Start each seg no more than about 0.05 s before the first word so the dropout is too short to hear.
+- The hook should set up the joke, not explain it. "Jerma paused a 90s ad to say this 😭" beat "Jerma is convinced this dog can talk".
+- Day 15 QA: Grinch 7.6 then 6.8 (dropped). Jerma 7.9 and 7.9, then defect fixes and published under the stop rule.
