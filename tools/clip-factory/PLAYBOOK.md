@@ -365,3 +365,13 @@ Later the same day: a reviewer heard "Tesla" cut to "Tess" (seg ended in the s b
 - Paused-video gaps are true digital silence. Start each seg no more than about 0.05 s before the first word so the dropout is too short to hear.
 - The hook should set up the joke, not explain it. "Jerma paused a 90s ad to say this 😭" beat "Jerma is convinced this dog can talk".
 - Day 15 QA: Grinch 7.6 then 6.8 (dropped). Jerma 7.9 and 7.9, then defect fixes and published under the stop rule.
+
+## Lessons from day 16 (IShowSpeed, NPC lookalike)
+
+- Game clips with a moving in-game camera need a tracked crop. Sample frames every 0.5 s on a gridline sheet, note the head centre per time, smooth with a 1-2-1 average, and put it into ffmpeg `crop=...:x='if(lt(t,a),...)'` as a piecewise-linear expression (escape commas as `\,`; write the graph to a file and pass `-filter_complex_script`). Clamp x so the source webcam never enters from the left (`max(395,expr)`).
+- Masking source UI: `maskedmerge` with a grey PNG did nothing visible (chat stayed readable). What worked: crop a heavily blurred copy (`boxblur=40:3`) for each UI area, `alphamerge` it with a small feathered PNG mask (feather only the sides that face the picture), and overlay it back. Keep patches as small as the UI itself, because big patches read as beige smears over the subject.
+- A source that fades to black at the end: freeze the last sharp frame with `trim` + `loop` + `setpts=PTS+T/TB` + `overlay=enable='gte(t,T)'`, and let the audio finish the last word.
+- Move the webcam inset per segment (`overlay=...:enable='lt(t,T)'`, then a second overlay with `gte`) so it never covers the visual gag. Here the NPC's neck scratch was hidden behind the bottom-left inset until the inset moved right.
+- A silent visual beat needs a short editorial label on one row ("SAME NECK SCRATCH"). A label split across two rows left the second half on screen for 0.3 s.
+- A blurred top strip under the hook card gets a 36 px alpha ramp on the content's top edge, so the seam doesn't show.
+- Day 16 QA: 7.4, 7.6, 7.9, then defect fixes and published under the stop rule. Reviewers again put the ceiling of a deadpan, no-escalation clip at about 8.5 to 9 on "funny".
